@@ -1,0 +1,5 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,actorId,eventType,occurredAt,subjectId,subjectType
+0.1.0,workflow_event,7ae86dcf-77ce-52af-a54f-fa5cbc364501,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,43dc41d8-0a10-5d81-86d4-17c7815ef688,received,2026-11-02T10:00:00Z,1204717c-02ce-55fb-bfec-065cc524898b,evidence
+0.1.0,workflow_event,f5787d32-637e-548a-aa39-d8f3f30da429,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,43dc41d8-0a10-5d81-86d4-17c7815ef688,processing_started,2026-11-03T10:10:00Z,1204717c-02ce-55fb-bfec-065cc524898b,evidence
+0.1.0,workflow_event,1e3aaf34-77f8-55b5-8697-b57cc29dd50e,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,43dc41d8-0a10-5d81-86d4-17c7815ef688,processing_completed,2026-11-03T11:00:00Z,1204717c-02ce-55fb-bfec-065cc524898b,evidence
+0.1.0,workflow_event,e5bfe4a1-d523-5a9b-9c1f-ab4c5cf1c837,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,43dc41d8-0a10-5d81-86d4-17c7815ef688,reporting_started,2026-11-04T09:00:00Z,1204717c-02ce-55fb-bfec-065cc524898b,evidence

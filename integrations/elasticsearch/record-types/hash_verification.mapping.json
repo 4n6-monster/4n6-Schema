@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "hash_verification",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "algorithm": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "computedValue": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "dataObjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "expectedValue": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "matched": {
+      "type": "boolean"
+    },
+    "method": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "remarks": {
+      "type": "text"
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    },
+    "verifiedAt": {
+      "type": "date"
+    },
+    "verifiedById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    }
+  }
+}

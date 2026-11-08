@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "citation",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "artifactId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "dataObjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "description": {
+      "type": "text"
+    },
+    "evidenceId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "findingId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "locator": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "kind": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "path": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "containerPath": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "database": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "table": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "recordKey": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "offsetBytes": {
+          "type": "long"
+        },
+        "lengthBytes": {
+          "type": "long"
+        },
+        "startTime": {
+          "type": "date"
+        },
+        "endTime": {
+          "type": "date"
+        },
+        "uri": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "description": {
+          "type": "text"
+        }
+      }
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "reportId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

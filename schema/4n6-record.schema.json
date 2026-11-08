@@ -1,0 +1,4136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:4n6schema:schema:record:0.2.0",
+  "title": "4n6Schema Evidence & Forensic Artifact Record v0.2.0",
+  "description": "4n6Schema v0.2.0; backward-compatible validation of v0.1.0 records and typed forensic artifact categories/subtypes.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/actor"
+    },
+    {
+      "$ref": "#/$defs/authority"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    },
+    {
+      "$ref": "#/$defs/custody_event"
+    },
+    {
+      "$ref": "#/$defs/acquisition"
+    },
+    {
+      "$ref": "#/$defs/data_object"
+    },
+    {
+      "$ref": "#/$defs/hash_verification"
+    },
+    {
+      "$ref": "#/$defs/processing_run"
+    },
+    {
+      "$ref": "#/$defs/work_item"
+    },
+    {
+      "$ref": "#/$defs/workflow_event"
+    },
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/finding"
+    },
+    {
+      "$ref": "#/$defs/report"
+    },
+    {
+      "$ref": "#/$defs/citation"
+    },
+    {
+      "$ref": "#/$defs/note"
+    },
+    {
+      "$ref": "#/$defs/audit_event"
+    }
+  ],
+  "$defs": {
+    "externalId": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "value": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uninterpreted_value"
+        }
+      },
+      "required": [
+        "system",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "version": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "report_version"
+        },
+        "vendor": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "configuration": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "profile": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "hash": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256",
+            "sha512",
+            "md5",
+            "sha1",
+            "blake3",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "value": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uninterpreted_value"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "whole_object",
+            "segment",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "computedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "computedById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "algorithm": {
+                "const": "sha256"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^[A-Fa-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "algorithm": {
+                "const": "sha512"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^[A-Fa-f0-9]{128}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "algorithm": {
+                "const": "md5"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^[A-Fa-f0-9]{32}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "algorithm": {
+                "const": "sha1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^[A-Fa-f0-9]{40}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "model": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "serialNumber": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "serial_number"
+        },
+        "imei": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "imei"
+        },
+        "assetTag": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "asset_tag"
+        },
+        "poweredState": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off",
+            "unknown"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "lockState": {
+          "type": "string",
+          "enum": [
+            "locked",
+            "unlocked",
+            "unknown"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "condition": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "observedTime": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceLocator": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "path",
+            "database_row",
+            "byte_range",
+            "time_range",
+            "uri",
+            "record",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "path": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "file_path"
+        },
+        "containerPath": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "file_path"
+        },
+        "database": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "table": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "recordKey": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_key"
+        },
+        "offsetBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "x-4n6-type": "long",
+          "x-4n6-semantic-type": "byte_count"
+        },
+        "lengthBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "x-4n6-type": "long",
+          "x-4n6-semantic-type": "byte_count"
+        },
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "uri": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uri"
+        },
+        "description": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "artifactTime": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "valueUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "originalValue": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "original_timestamp"
+        },
+        "originalTimezone": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "timezone"
+        },
+        "precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "millisecond",
+            "microsecond",
+            "minute",
+            "day",
+            "unknown"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "interpretation": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "case",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "caseNumber": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "case_number"
+        },
+        "title": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative",
+          "x-4n6-keyword-subfield": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "on_hold",
+            "closed",
+            "archived"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "openedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "closedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "organization": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "classification": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "description": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "leadExaminerId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "caseNumber",
+        "title",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Investigation/case root. caseId must equal id."
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "actor",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "displayName": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string",
+          "x-4n6-keyword-subfield": true
+        },
+        "organization": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "role": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "employeeReference": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "employee_reference"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "displayName"
+      ],
+      "additionalProperties": false,
+      "description": "Person or service account with a stable identity."
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "authority",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "authorityType": {
+          "type": "string",
+          "enum": [
+            "warrant",
+            "consent",
+            "subpoena",
+            "court_order",
+            "administrative",
+            "voluntary_production",
+            "exigent",
+            "engagement",
+            "other",
+            "unknown"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "referenceNumber": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "external_reference"
+        },
+        "issuingAuthority": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "signedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "documentDataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "notes": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "authorityType"
+      ],
+      "additionalProperties": false,
+      "description": "Authority to collect, acquire, or examine; distinct from evidence collection method."
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "evidence",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceNumber": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "evidence_number"
+        },
+        "description": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "device",
+            "storage_media",
+            "dataset",
+            "cloud_account",
+            "account",
+            "document",
+            "physical_item",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "collectionMethod": {
+          "type": "string",
+          "enum": [
+            "seized",
+            "submitted",
+            "provided",
+            "remotely_collected",
+            "identified",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "collectedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "collectedById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceLocation": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "sourceDescription": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "authorityIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "device": {
+          "$ref": "#/$defs/device",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_record"
+        },
+        "packaging": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "sealIdentifier": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "seal_identifier"
+        },
+        "propertyTag": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "property_tag"
+        },
+        "condition": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "assignedExaminerId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceNumber",
+        "description",
+        "category"
+      ],
+      "additionalProperties": false,
+      "description": "Logical item in evidence inventory; does not itself imply a hashable byte sequence."
+    },
+    "custody_event": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "custody_event",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "collected",
+            "received",
+            "transferred",
+            "checked_out",
+            "returned",
+            "stored",
+            "sealed",
+            "unsealed",
+            "released",
+            "disposed",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "eventAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "fromActorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "toActorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "location": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "sealIdentifier": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "seal_identifier"
+        },
+        "documentedById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "receiptReference": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "remarks": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceId",
+        "eventType",
+        "eventAt"
+      ],
+      "additionalProperties": false,
+      "description": "Append-only chain-of-custody transaction; retain historical transfers."
+    },
+    "acquisition": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "acquisition",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "authorityId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "physical_image",
+            "logical_image",
+            "filesystem",
+            "backup",
+            "cloud_export",
+            "manual_capture",
+            "live_response",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "tool": {
+          "$ref": "#/$defs/tool",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_record"
+        },
+        "operatorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "running",
+            "succeeded",
+            "partial",
+            "failed",
+            "cancelled"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "alterationsDocumented": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceId",
+        "method",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "A capture/extraction event associated with evidence."
+    },
+    "data_object": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "data_object",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "acquisitionId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "parentDataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "source_file",
+            "forensic_image",
+            "extraction",
+            "logical_export",
+            "derived_export",
+            "tool_log",
+            "report_attachment",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "filename": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "filename",
+          "x-4n6-keyword-subfield": true
+        },
+        "storageUri": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "media_type"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "x-4n6-type": "long",
+          "x-4n6-semantic-type": "byte_count"
+        },
+        "hashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hash"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "originalPath": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "file_path"
+        },
+        "accessClassification": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceId",
+        "role",
+        "filename"
+      ],
+      "additionalProperties": false,
+      "description": "Actual byte object; hash values must refer to these bytes, not the abstract evidence item."
+    },
+    "hash_verification": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "hash_verification",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "dataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256",
+            "sha512",
+            "md5",
+            "sha1",
+            "blake3",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "expectedValue": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "computedValue": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "matched": {
+          "type": "boolean",
+          "x-4n6-type": "boolean",
+          "x-4n6-semantic-type": "boolean"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "verifiedById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "method": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "remarks": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "dataObjectId",
+        "algorithm",
+        "expectedValue",
+        "computedValue",
+        "matched",
+        "verifiedAt"
+      ],
+      "additionalProperties": false,
+      "description": "A verification attempt; mismatches are retained, never silently overwritten."
+    },
+    "processing_run": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "processing_run",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "acquisitionId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "tool": {
+          "$ref": "#/$defs/tool",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_record"
+        },
+        "operatorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "succeeded",
+            "partial",
+            "failed",
+            "cancelled"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "inputDataObjectIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "outputDataObjectIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "logDataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceId",
+        "tool",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "A reproducible execution of a forensic tool and its inputs/outputs."
+    },
+    "work_item": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "work_item",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "subjectType": {
+          "type": "string",
+          "enum": [
+            "case",
+            "evidence",
+            "report",
+            "processing_run"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "subjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "request",
+            "assignment",
+            "processing",
+            "analysis",
+            "reporting",
+            "review",
+            "administrative",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "title": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative",
+          "x-4n6-keyword-subfield": true
+        },
+        "description": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "pending",
+            "in_progress",
+            "blocked",
+            "completed",
+            "cancelled"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "requestedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "requestedById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "assignedToId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "category",
+        "title",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Assignment or requested task; may link to case, evidence, or a report."
+    },
+    "workflow_event": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "workflow_event",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "subjectType": {
+          "type": "string",
+          "enum": [
+            "case",
+            "evidence",
+            "work_item",
+            "processing_run",
+            "report"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "subjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "requested",
+            "received",
+            "processing_started",
+            "processing_completed",
+            "reporting_started",
+            "reporting_completed",
+            "review_started",
+            "review_completed",
+            "assigned",
+            "status_changed",
+            "released",
+            "reopened",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "reason": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "details": {
+          "type": "object",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "subjectType",
+        "subjectId",
+        "eventType",
+        "occurredAt"
+      ],
+      "additionalProperties": false,
+      "description": "Append-only operational milestone; use to compute Shadow Matrix stage dates."
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "artifact",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceDataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "processingRunId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "artifactType": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "sourceLocator": {
+          "$ref": "#/$defs/sourceLocator",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_record"
+        },
+        "timestamps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifactTime"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "properties": {
+          "type": "object",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "parserRecordId": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "parser_record_id"
+        },
+        "parentArtifactId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "artifactCategory": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "artifact_category",
+          "enum": [
+            "file",
+            "email",
+            "message",
+            "browser",
+            "location",
+            "call",
+            "contact",
+            "media",
+            "system",
+            "network"
+          ],
+          "description": "Primary standardized forensic category. Required for artifact records published with schemaVersion 0.2.0."
+        },
+        "artifactSubtype": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "artifact_subtype",
+          "enum": [
+            "file.regular",
+            "file.directory",
+            "file.deleted",
+            "email.message",
+            "email.attachment",
+            "message.chat",
+            "message.sms",
+            "message.mms",
+            "browser.visit",
+            "browser.bookmark",
+            "browser.download",
+            "browser.search",
+            "location.coordinate",
+            "location.route_point",
+            "call.record",
+            "call.voicemail",
+            "contact.person",
+            "contact.organization",
+            "media.image",
+            "media.video",
+            "media.audio",
+            "system.event",
+            "system.application",
+            "system.user",
+            "network.connection",
+            "network.dns",
+            "network.wifi"
+          ],
+          "description": "Registered forensic subtype; must belong to artifactCategory."
+        },
+        "file": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "filename"
+            },
+            "path": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "file_path"
+            },
+            "extension": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "byte_count",
+              "minimum": 0
+            },
+            "mediaType": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "media_type"
+            },
+            "hash": {
+              "type": "object",
+              "properties": {
+                "sha256": {
+                  "type": "string",
+                  "x-4n6-type": "keyword",
+                  "x-4n6-semantic-type": "sha256",
+                  "pattern": "^[0-9a-fA-F]{64}$",
+                  "description": "SHA-256 of the logical file bytes represented by this artifact; not the source image unless it is the same byte stream."
+                },
+                "md5": {
+                  "type": "string",
+                  "x-4n6-type": "keyword",
+                  "x-4n6-semantic-type": "md5",
+                  "pattern": "^[0-9a-fA-F]{32}$",
+                  "description": "MD5 of the logical file bytes; not a substitute for stronger integrity validation."
+                }
+              },
+              "additionalProperties": false,
+              "x-4n6-type": "object",
+              "x-4n6-semantic-type": "structured_object",
+              "description": "Content hashes of this individual file, not implicitly hashes of an evidence device, container or extraction."
+            },
+            "createdAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "modifiedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "accessedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "isDeleted": {
+              "type": "boolean",
+              "x-4n6-type": "boolean",
+              "x-4n6-semantic-type": "deletion_state"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Filesystem file, directory, or recovered file properties; original timestamp representations remain in artifact.timestamps."
+        },
+        "email": {
+          "type": "object",
+          "properties": {
+            "sender": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "email_address"
+            },
+            "to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "email_addresses"
+            },
+            "cc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "email_addresses"
+            },
+            "bcc": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "email_addresses"
+            },
+            "subject": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "body": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "internetMessageId": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "message_id"
+            },
+            "sentAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "receivedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "attachmentNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "filenames"
+            },
+            "mailbox": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "mailbox_identifier"
+            },
+            "headers": {
+              "type": "object",
+              "x-4n6-type": "object",
+              "x-4n6-semantic-type": "source_headers",
+              "description": "Raw provider-specific headers. Kept opaque; never treated as authoritative normalized fields.",
+              "x-4n6-index": false
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Email message or email attachment metadata."
+        },
+        "message": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "application_name"
+            },
+            "conversationId": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "conversation_id"
+            },
+            "sender": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "account_identifier"
+            },
+            "recipients": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "account_identifiers"
+            },
+            "body": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "direction": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "controlled_vocabulary",
+              "enum": [
+                "incoming",
+                "outgoing",
+                "unknown"
+              ]
+            },
+            "sentAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "receivedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "isDeleted": {
+              "type": "boolean",
+              "x-4n6-type": "boolean",
+              "x-4n6-semantic-type": "deletion_state"
+            },
+            "attachmentNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "filenames"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Application messages, chats, SMS or MMS."
+        },
+        "browser": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "url"
+            },
+            "title": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "domain": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "hostname"
+            },
+            "browserName": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "application_name"
+            },
+            "profile": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "browser_profile"
+            },
+            "visitCount": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "count",
+              "minimum": 0
+            },
+            "visitedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "referrerUrl": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "url"
+            },
+            "downloadPath": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "file_path"
+            },
+            "searchQuery": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Browser visit, bookmark, download, or search."
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "x-4n6-type": "double",
+              "x-4n6-semantic-type": "latitude_degrees",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "x-4n6-type": "double",
+              "x-4n6-semantic-type": "longitude_degrees",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "x-4n6-type": "double",
+                  "x-4n6-semantic-type": "latitude_degrees",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": "number",
+                  "x-4n6-type": "double",
+                  "x-4n6-semantic-type": "longitude_degrees",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "additionalProperties": false,
+              "x-4n6-type": "geo_point",
+              "x-4n6-semantic-type": "wgs84_point",
+              "required": [
+                "lat",
+                "lon"
+              ],
+              "description": "Elasticsearch-ready WGS84 point; must match latitude/longitude when both representations are present."
+            },
+            "accuracyMeters": {
+              "type": "number",
+              "x-4n6-type": "double",
+              "x-4n6-semantic-type": "distance_meters",
+              "minimum": 0
+            },
+            "altitudeMeters": {
+              "type": "number",
+              "x-4n6-type": "double",
+              "x-4n6-semantic-type": "altitude_meters"
+            },
+            "recordedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "source": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "location_source"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Geographic observation, not proof that a person was at this location."
+        },
+        "call": {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "controlled_vocabulary",
+              "enum": [
+                "incoming",
+                "outgoing",
+                "missed",
+                "unknown"
+              ]
+            },
+            "caller": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "phone_or_account"
+            },
+            "callee": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "phone_or_account"
+            },
+            "startedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "endedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "durationMilliseconds": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "duration_milliseconds",
+              "minimum": 0
+            },
+            "status": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Call or voicemail metadata; no inference of speaker identity."
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "organizationName": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "phoneNumbers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "phone_numbers"
+            },
+            "emailAddresses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "email_addresses"
+            },
+            "contactId": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "source_contact_id"
+            },
+            "createdAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "modifiedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Source-supplied address-book entry; not verified identity."
+        },
+        "media": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "filename"
+            },
+            "mediaType": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "media_type"
+            },
+            "durationMilliseconds": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "duration_milliseconds",
+              "minimum": 0
+            },
+            "widthPixels": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "pixel_count",
+              "minimum": 0
+            },
+            "heightPixels": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "pixel_count",
+              "minimum": 0
+            },
+            "capturedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "cameraMake": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "cameraModel": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "description": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Image, video, or audio media metadata."
+        },
+        "system": {
+          "type": "object",
+          "properties": {
+            "eventId": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "system_event_id"
+            },
+            "provider": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "system_provider"
+            },
+            "computerName": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "hostname"
+            },
+            "accountName": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "account_identifier"
+            },
+            "processName": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "filename"
+            },
+            "message": {
+              "type": "string",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            },
+            "occurredAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "applicationName": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "application_name"
+            },
+            "applicationVersion": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Operating-system event, application, and account records."
+        },
+        "network": {
+          "type": "object",
+          "properties": {
+            "sourceIp": {
+              "type": "string",
+              "x-4n6-type": "ip",
+              "x-4n6-semantic-type": "ip_address",
+              "description": "IPv4 or IPv6 textual address"
+            },
+            "destinationIp": {
+              "type": "string",
+              "x-4n6-type": "ip",
+              "x-4n6-semantic-type": "ip_address"
+            },
+            "sourcePort": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "port_number",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "destinationPort": {
+              "type": "integer",
+              "x-4n6-type": "long",
+              "x-4n6-semantic-type": "port_number",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "protocol": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "domain": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "hostname"
+            },
+            "ssid": {
+              "type": "string",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "observedAt": {
+              "type": "string",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime",
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_object",
+          "description": "Network connection, DNS, or Wi-Fi observation."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "evidenceId",
+        "artifactType",
+        "sourceLocator"
+      ],
+      "additionalProperties": false,
+      "description": "Parsed digital artifact with durable provenance and typed source locator.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "const": "0.2.0"
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "required": [
+              "artifactCategory",
+              "artifactSubtype"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "file"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "file"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "file.regular",
+                  "file.directory",
+                  "file.deleted"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "email"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "email"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "email.message",
+                  "email.attachment"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "message"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "message.chat",
+                  "message.sms",
+                  "message.mms"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "browser"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "browser"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "browser.visit",
+                  "browser.bookmark",
+                  "browser.download",
+                  "browser.search"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "location"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "location"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "location.coordinate",
+                  "location.route_point"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "call"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "call"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "call.record",
+                  "call.voicemail"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "contact"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "contact"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "contact.person",
+                  "contact.organization"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "media"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "media"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "media.image",
+                  "media.video",
+                  "media.audio"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "system"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "system"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "system.event",
+                  "system.application",
+                  "system.user"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifactCategory": {
+                "const": "network"
+              }
+            },
+            "required": [
+              "artifactCategory"
+            ]
+          },
+          "then": {
+            "required": [
+              "network"
+            ],
+            "properties": {
+              "artifactSubtype": {
+                "enum": [
+                  "network.connection",
+                  "network.dns",
+                  "network.wifi"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "finding",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "title": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative",
+          "x-4n6-keyword-subfield": true
+        },
+        "summary": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "analysis": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "conclusion": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved",
+            "excluded"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "artifactIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "authorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "title",
+        "summary",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Examiner interpretation; must be separately supported by evidence/artifacts."
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "report",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "reportNumber": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "title": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative",
+          "x-4n6-keyword-subfield": true
+        },
+        "purpose": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "requestorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "authorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "issued",
+            "amended",
+            "withdrawn"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "x-4n6-type": "long",
+          "x-4n6-semantic-type": "integer"
+        },
+        "requestedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "approverId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "methodology": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "scope": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "findingIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "disposition": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "sourceReportId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "finalDocumentObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "reportNumber",
+        "title",
+        "status",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "Versioned examination report. An amended report references the prior report."
+    },
+    "citation": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "citation",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "reportId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "findingId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "artifactId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "evidenceId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "dataObjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "locator": {
+          "$ref": "#/$defs/sourceLocator",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "structured_record"
+        },
+        "description": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "reportId"
+      ],
+      "additionalProperties": false,
+      "description": "Traceable source citation used by Artifact Matrix reporting.",
+      "anyOf": [
+        {
+          "required": [
+            "artifactId"
+          ]
+        },
+        {
+          "required": [
+            "evidenceId"
+          ]
+        },
+        {
+          "required": [
+            "dataObjectId"
+          ]
+        }
+      ]
+    },
+    "note": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "note",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "subjectType": {
+          "type": "string",
+          "enum": [
+            "case",
+            "evidence",
+            "work_item",
+            "finding",
+            "report",
+            "processing_run"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "subjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "content": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "case_team",
+            "restricted",
+            "internal_only"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "authorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "subjectType",
+        "subjectId",
+        "content"
+      ],
+      "additionalProperties": false,
+      "description": "Separate authored note, rather than a mutable long-form notes field."
+    },
+    "audit_event": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.1.0",
+            "0.2.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "audit_event",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "subjectType": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "subjectId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "created",
+            "updated",
+            "deleted",
+            "imported",
+            "exported",
+            "accessed",
+            "approved",
+            "other"
+          ],
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary"
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "changeSummary": {
+          "type": "string",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "changedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "requestId": {
+          "type": "string",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "request_id"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "subjectType",
+        "subjectId",
+        "action",
+        "occurredAt"
+      ],
+      "additionalProperties": false,
+      "description": "Append-only application audit record (not equivalent to a cryptographic tamper-proof audit log)."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,caseNumber,leadExaminerId,openedAt,organization,status,title
+0.1.0,case,f3fcca06-2c56-565a-9edb-81102b225872,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,DEMO-2026-001,43dc41d8-0a10-5d81-86d4-17c7815ef688,2026-11-01T14:00:00Z,Example Agency,open,Demonstration mobile-device examination

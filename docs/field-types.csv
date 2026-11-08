@@ -1,0 +1,528 @@
+recordType,field,fieldPath,dataType,semanticType,jsonType,cardinality,required,indexed,keywordSubfield,jsonFormat,sqlServerType,sharePointType,description
+case,schemaVersion,case.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,recordType,case.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,id,case.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+case,caseId,case.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+case,createdAt,case.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+case,updatedAt,case.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+case,createdById,case.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+case,sourceSystem,case.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+case,externalIds,case.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+case,externalIds[].system,case.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,externalIds[].value,case.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,extensions,case.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+case,caseNumber,case.caseNumber,keyword,case_number,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,title,case.title,text,narrative,string,one,True,True,True,,NVARCHAR(MAX),Multiple lines of text (plain),
+case,status,case.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,openedAt,case.openedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+case,closedAt,case.closedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+case,organization,case.organization,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,classification,case.classification,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+case,description,case.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+case,leadExaminerId,case.leadExaminerId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+actor,schemaVersion,actor.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,recordType,actor.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,id,actor.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+actor,caseId,actor.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+actor,createdAt,actor.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+actor,updatedAt,actor.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+actor,createdById,actor.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+actor,sourceSystem,actor.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+actor,externalIds,actor.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+actor,externalIds[].system,actor.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,externalIds[].value,actor.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,extensions,actor.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+actor,displayName,actor.displayName,keyword,string,string,one,True,True,True,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,organization,actor.organization,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,role,actor.role,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,employeeReference,actor.employeeReference,keyword,employee_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,schemaVersion,authority.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,recordType,authority.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,id,authority.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+authority,caseId,authority.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+authority,createdAt,authority.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+authority,updatedAt,authority.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+authority,createdById,authority.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+authority,sourceSystem,authority.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+authority,externalIds,authority.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+authority,externalIds[].system,authority.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,externalIds[].value,authority.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,extensions,authority.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+authority,authorityType,authority.authorityType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,referenceNumber,authority.referenceNumber,keyword,external_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,issuingAuthority,authority.issuingAuthority,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+authority,signedAt,authority.signedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+authority,effectiveFrom,authority.effectiveFrom,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+authority,expiresAt,authority.expiresAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+authority,scope,authority.scope,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+authority,restrictions,authority.restrictions,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+authority,documentDataObjectId,authority.documentDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+authority,notes,authority.notes,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,schemaVersion,evidence.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,recordType,evidence.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,id,evidence.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+evidence,caseId,evidence.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+evidence,createdAt,evidence.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+evidence,updatedAt,evidence.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+evidence,createdById,evidence.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+evidence,sourceSystem,evidence.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+evidence,externalIds,evidence.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+evidence,externalIds[].system,evidence.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,externalIds[].value,evidence.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,extensions,evidence.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+evidence,evidenceNumber,evidence.evidenceNumber,keyword,evidence_number,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,description,evidence.description,text,narrative,string,one,True,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,category,evidence.category,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,collectionMethod,evidence.collectionMethod,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,collectedAt,evidence.collectedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+evidence,collectedById,evidence.collectedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+evidence,sourceLocation,evidence.sourceLocation,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,sourceDescription,evidence.sourceDescription,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,authorityIds,evidence.authorityIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+evidence,device,evidence.device,object,structured_record,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+evidence,device.manufacturer,evidence.device.manufacturer,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.model,evidence.device.model,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.serialNumber,evidence.device.serialNumber,keyword,serial_number,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.imei,evidence.device.imei,keyword,imei,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.assetTag,evidence.device.assetTag,keyword,asset_tag,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.poweredState,evidence.device.poweredState,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.lockState,evidence.device.lockState,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.condition,evidence.device.condition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,device.observedTime,evidence.device.observedTime,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,packaging,evidence.packaging,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,sealIdentifier,evidence.sealIdentifier,keyword,seal_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,propertyTag,evidence.propertyTag,keyword,property_tag,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,condition,evidence.condition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+evidence,assignedExaminerId,evidence.assignedExaminerId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,schemaVersion,custody_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,recordType,custody_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,id,custody_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,caseId,custody_event.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,createdAt,custody_event.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+custody_event,updatedAt,custody_event.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+custody_event,createdById,custody_event.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,sourceSystem,custody_event.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+custody_event,externalIds,custody_event.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+custody_event,externalIds[].system,custody_event.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,externalIds[].value,custody_event.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,extensions,custody_event.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+custody_event,evidenceId,custody_event.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,eventType,custody_event.eventType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,eventAt,custody_event.eventAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+custody_event,fromActorId,custody_event.fromActorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,toActorId,custody_event.toActorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,location,custody_event.location,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+custody_event,sealIdentifier,custody_event.sealIdentifier,keyword,seal_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,documentedById,custody_event.documentedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+custody_event,receiptReference,custody_event.receiptReference,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+custody_event,remarks,custody_event.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+acquisition,schemaVersion,acquisition.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,recordType,acquisition.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,id,acquisition.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,caseId,acquisition.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,createdAt,acquisition.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+acquisition,updatedAt,acquisition.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+acquisition,createdById,acquisition.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,sourceSystem,acquisition.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+acquisition,externalIds,acquisition.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+acquisition,externalIds[].system,acquisition.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,externalIds[].value,acquisition.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,extensions,acquisition.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+acquisition,evidenceId,acquisition.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,authorityId,acquisition.authorityId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,method,acquisition.method,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,tool,acquisition.tool,object,structured_record,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+acquisition,tool.name,acquisition.tool.name,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,tool.version,acquisition.tool.version,keyword,report_version,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,tool.vendor,acquisition.tool.vendor,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,tool.configuration,acquisition.tool.configuration,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+acquisition,tool.profile,acquisition.tool.profile,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,operatorId,acquisition.operatorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+acquisition,startedAt,acquisition.startedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+acquisition,completedAt,acquisition.completedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+acquisition,status,acquisition.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,limitations,acquisition.limitations,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+acquisition,alterationsDocumented,acquisition.alterationsDocumented,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,schemaVersion,data_object.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,recordType,data_object.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,id,data_object.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,caseId,data_object.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,createdAt,data_object.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+data_object,updatedAt,data_object.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+data_object,createdById,data_object.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,sourceSystem,data_object.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+data_object,externalIds,data_object.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+data_object,externalIds[].system,data_object.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,externalIds[].value,data_object.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,extensions,data_object.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+data_object,evidenceId,data_object.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,acquisitionId,data_object.acquisitionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,parentDataObjectId,data_object.parentDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,role,data_object.role,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,filename,data_object.filename,keyword,filename,string,one,True,True,True,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,storageUri,data_object.storageUri,keyword,uri,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+data_object,mediaType,data_object.mediaType,keyword,media_type,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,sizeBytes,data_object.sizeBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+data_object,hashes,data_object.hashes,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+data_object,hashes[].algorithm,data_object.hashes[].algorithm,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,hashes[].value,data_object.hashes[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,hashes[].scope,data_object.hashes[].scope,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,hashes[].computedAt,data_object.hashes[].computedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+data_object,hashes[].computedById,data_object.hashes[].computedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,originalPath,data_object.originalPath,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+data_object,accessClassification,data_object.accessClassification,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,schemaVersion,hash_verification.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,recordType,hash_verification.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,id,hash_verification.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+hash_verification,caseId,hash_verification.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+hash_verification,createdAt,hash_verification.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+hash_verification,updatedAt,hash_verification.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+hash_verification,createdById,hash_verification.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+hash_verification,sourceSystem,hash_verification.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+hash_verification,externalIds,hash_verification.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+hash_verification,externalIds[].system,hash_verification.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,externalIds[].value,hash_verification.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,extensions,hash_verification.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+hash_verification,dataObjectId,hash_verification.dataObjectId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+hash_verification,algorithm,hash_verification.algorithm,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,expectedValue,hash_verification.expectedValue,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,computedValue,hash_verification.computedValue,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,matched,hash_verification.matched,boolean,boolean,boolean,one,True,True,False,,BIT,Yes/No,
+hash_verification,verifiedAt,hash_verification.verifiedAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+hash_verification,verifiedById,hash_verification.verifiedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+hash_verification,method,hash_verification.method,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+hash_verification,remarks,hash_verification.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+processing_run,schemaVersion,processing_run.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,recordType,processing_run.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,id,processing_run.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,caseId,processing_run.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,createdAt,processing_run.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+processing_run,updatedAt,processing_run.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+processing_run,createdById,processing_run.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,sourceSystem,processing_run.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+processing_run,externalIds,processing_run.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+processing_run,externalIds[].system,processing_run.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,externalIds[].value,processing_run.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,extensions,processing_run.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+processing_run,evidenceId,processing_run.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,acquisitionId,processing_run.acquisitionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,tool,processing_run.tool,object,structured_record,object,one,True,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+processing_run,tool.name,processing_run.tool.name,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,tool.version,processing_run.tool.version,keyword,report_version,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,tool.vendor,processing_run.tool.vendor,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,tool.configuration,processing_run.tool.configuration,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+processing_run,tool.profile,processing_run.tool.profile,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,operatorId,processing_run.operatorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,status,processing_run.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+processing_run,startedAt,processing_run.startedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+processing_run,completedAt,processing_run.completedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+processing_run,inputDataObjectIds,processing_run.inputDataObjectIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+processing_run,outputDataObjectIds,processing_run.outputDataObjectIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+processing_run,logDataObjectId,processing_run.logDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+processing_run,warnings,processing_run.warnings,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+work_item,schemaVersion,work_item.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,recordType,work_item.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,id,work_item.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,caseId,work_item.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,createdAt,work_item.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+work_item,updatedAt,work_item.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+work_item,createdById,work_item.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,sourceSystem,work_item.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+work_item,externalIds,work_item.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+work_item,externalIds[].system,work_item.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,externalIds[].value,work_item.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,extensions,work_item.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+work_item,subjectType,work_item.subjectType,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,subjectId,work_item.subjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,category,work_item.category,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,title,work_item.title,text,narrative,string,one,True,True,True,,NVARCHAR(MAX),Multiple lines of text (plain),
+work_item,description,work_item.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+work_item,priority,work_item.priority,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,status,work_item.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+work_item,requestedAt,work_item.requestedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+work_item,dueAt,work_item.dueAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+work_item,completedAt,work_item.completedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+work_item,requestedById,work_item.requestedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,assignedToId,work_item.assignedToId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,schemaVersion,workflow_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,recordType,workflow_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,id,workflow_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,caseId,workflow_event.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,createdAt,workflow_event.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+workflow_event,updatedAt,workflow_event.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+workflow_event,createdById,workflow_event.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,sourceSystem,workflow_event.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+workflow_event,externalIds,workflow_event.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+workflow_event,externalIds[].system,workflow_event.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,externalIds[].value,workflow_event.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,extensions,workflow_event.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+workflow_event,subjectType,workflow_event.subjectType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,subjectId,workflow_event.subjectId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,eventType,workflow_event.eventType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+workflow_event,occurredAt,workflow_event.occurredAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+workflow_event,actorId,workflow_event.actorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+workflow_event,reason,workflow_event.reason,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+workflow_event,details,workflow_event.details,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,schemaVersion,artifact.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,recordType,artifact.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,id,artifact.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,caseId,artifact.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,createdAt,artifact.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+artifact,updatedAt,artifact.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+artifact,createdById,artifact.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceSystem,artifact.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+artifact,externalIds,artifact.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,externalIds[].system,artifact.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,externalIds[].value,artifact.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,extensions,artifact.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+artifact,evidenceId,artifact.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceDataObjectId,artifact.sourceDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,processingRunId,artifact.processingRunId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,artifactType,artifact.artifactType,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceLocator,artifact.sourceLocator,object,structured_record,object,one,True,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,sourceLocator.kind,artifact.sourceLocator.kind,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceLocator.path,artifact.sourceLocator.path,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,sourceLocator.containerPath,artifact.sourceLocator.containerPath,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,sourceLocator.database,artifact.sourceLocator.database,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceLocator.table,artifact.sourceLocator.table,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceLocator.recordKey,artifact.sourceLocator.recordKey,keyword,record_key,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,sourceLocator.offsetBytes,artifact.sourceLocator.offsetBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,sourceLocator.lengthBytes,artifact.sourceLocator.lengthBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,sourceLocator.startTime,artifact.sourceLocator.startTime,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+artifact,sourceLocator.endTime,artifact.sourceLocator.endTime,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+artifact,sourceLocator.uri,artifact.sourceLocator.uri,keyword,uri,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,sourceLocator.description,artifact.sourceLocator.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,timestamps,artifact.timestamps,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,timestamps[].name,artifact.timestamps[].name,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,timestamps[].valueUtc,artifact.timestamps[].valueUtc,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+artifact,timestamps[].originalValue,artifact.timestamps[].originalValue,keyword,original_timestamp,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,timestamps[].originalTimezone,artifact.timestamps[].originalTimezone,keyword,timezone,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,timestamps[].precision,artifact.timestamps[].precision,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,timestamps[].interpretation,artifact.timestamps[].interpretation,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,properties,artifact.properties,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,parserRecordId,artifact.parserRecordId,keyword,parser_record_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,parentArtifactId,artifact.parentArtifactId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+artifact,artifactCategory,artifact.artifactCategory,keyword,artifact_category,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Primary standardized forensic category. Required for artifact records published with schemaVersion 0.2.0.
+artifact,artifactSubtype,artifact.artifactSubtype,keyword,artifact_subtype,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Registered forensic subtype; must belong to artifactCategory.
+artifact,file,artifact.file,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Filesystem file, directory, or recovered file properties; original timestamp representations remain in artifact.timestamps."
+artifact,file.name,artifact.file.name,keyword,filename,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,file.path,artifact.file.path,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,file.extension,artifact.file.extension,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,file.sizeBytes,artifact.file.sizeBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,file.mediaType,artifact.file.mediaType,keyword,media_type,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,file.hash,artifact.file.hash,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Content hashes of this individual file, not implicitly hashes of an evidence device, container or extraction."
+artifact,file.hash.sha256,artifact.file.hash.sha256,keyword,sha256,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,SHA-256 of the logical file bytes represented by this artifact; not the source image unless it is the same byte stream.
+artifact,file.hash.md5,artifact.file.hash.md5,keyword,md5,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,MD5 of the logical file bytes; not a substitute for stronger integrity validation.
+artifact,file.createdAt,artifact.file.createdAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,file.modifiedAt,artifact.file.modifiedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,file.accessedAt,artifact.file.accessedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,file.isDeleted,artifact.file.isDeleted,boolean,deletion_state,boolean,one,False,True,False,,BIT,Yes/No,
+artifact,email,artifact.email,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Email message or email attachment metadata.
+artifact,email.sender,artifact.email.sender,keyword,email_address,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,email.to,artifact.email.to,keyword,email_addresses,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,email.cc,artifact.email.cc,keyword,email_addresses,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,email.bcc,artifact.email.bcc,keyword,email_addresses,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,email.subject,artifact.email.subject,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,email.body,artifact.email.body,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,email.internetMessageId,artifact.email.internetMessageId,keyword,message_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,email.sentAt,artifact.email.sentAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,email.receivedAt,artifact.email.receivedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,email.attachmentNames,artifact.email.attachmentNames,keyword,filenames,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,email.mailbox,artifact.email.mailbox,keyword,mailbox_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,email.headers,artifact.email.headers,object,source_headers,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Raw provider-specific headers. Kept opaque; never treated as authoritative normalized fields.
+artifact,message,artifact.message,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Application messages, chats, SMS or MMS."
+artifact,message.platform,artifact.message.platform,keyword,application_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,message.conversationId,artifact.message.conversationId,keyword,conversation_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,message.sender,artifact.message.sender,keyword,account_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,message.recipients,artifact.message.recipients,keyword,account_identifiers,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,message.body,artifact.message.body,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,message.direction,artifact.message.direction,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,message.sentAt,artifact.message.sentAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,message.receivedAt,artifact.message.receivedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,message.isDeleted,artifact.message.isDeleted,boolean,deletion_state,boolean,one,False,True,False,,BIT,Yes/No,
+artifact,message.attachmentNames,artifact.message.attachmentNames,keyword,filenames,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,browser,artifact.browser,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Browser visit, bookmark, download, or search."
+artifact,browser.url,artifact.browser.url,keyword,url,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,browser.title,artifact.browser.title,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,browser.domain,artifact.browser.domain,keyword,hostname,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,browser.browserName,artifact.browser.browserName,keyword,application_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,browser.profile,artifact.browser.profile,keyword,browser_profile,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,browser.visitCount,artifact.browser.visitCount,long,count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,browser.visitedAt,artifact.browser.visitedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,browser.referrerUrl,artifact.browser.referrerUrl,keyword,url,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,browser.downloadPath,artifact.browser.downloadPath,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,browser.searchQuery,artifact.browser.searchQuery,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,location,artifact.location,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Geographic observation, not proof that a person was at this location."
+artifact,location.latitude,artifact.location.latitude,double,latitude_degrees,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.longitude,artifact.location.longitude,double,longitude_degrees,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.geo,artifact.location.geo,geo_point,wgs84_point,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Elasticsearch-ready WGS84 point; must match latitude/longitude when both representations are present.
+artifact,location.geo.lat,artifact.location.geo.lat,double,latitude_degrees,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.geo.lon,artifact.location.geo.lon,double,longitude_degrees,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.accuracyMeters,artifact.location.accuracyMeters,double,distance_meters,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.altitudeMeters,artifact.location.altitudeMeters,double,altitude_meters,number,one,False,True,False,,FLOAT(53),Number,
+artifact,location.recordedAt,artifact.location.recordedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,location.source,artifact.location.source,keyword,location_source,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,call,artifact.call,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Call or voicemail metadata; no inference of speaker identity.
+artifact,call.direction,artifact.call.direction,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,call.caller,artifact.call.caller,keyword,phone_or_account,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,call.callee,artifact.call.callee,keyword,phone_or_account,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,call.startedAt,artifact.call.startedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,call.endedAt,artifact.call.endedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,call.durationMilliseconds,artifact.call.durationMilliseconds,long,duration_milliseconds,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,call.status,artifact.call.status,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,contact,artifact.contact,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Source-supplied address-book entry; not verified identity.
+artifact,contact.displayName,artifact.contact.displayName,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,contact.organizationName,artifact.contact.organizationName,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,contact.phoneNumbers,artifact.contact.phoneNumbers,keyword,phone_numbers,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,contact.emailAddresses,artifact.contact.emailAddresses,keyword,email_addresses,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+artifact,contact.contactId,artifact.contact.contactId,keyword,source_contact_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,contact.createdAt,artifact.contact.createdAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,contact.modifiedAt,artifact.contact.modifiedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,media,artifact.media,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Image, video, or audio media metadata."
+artifact,media.filename,artifact.media.filename,keyword,filename,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,media.mediaType,artifact.media.mediaType,keyword,media_type,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,media.durationMilliseconds,artifact.media.durationMilliseconds,long,duration_milliseconds,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,media.widthPixels,artifact.media.widthPixels,long,pixel_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,media.heightPixels,artifact.media.heightPixels,long,pixel_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,media.capturedAt,artifact.media.capturedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,media.cameraMake,artifact.media.cameraMake,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,media.cameraModel,artifact.media.cameraModel,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,media.description,artifact.media.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,system,artifact.system,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Operating-system event, application, and account records."
+artifact,system.eventId,artifact.system.eventId,keyword,system_event_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.provider,artifact.system.provider,keyword,system_provider,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.computerName,artifact.system.computerName,keyword,hostname,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.accountName,artifact.system.accountName,keyword,account_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.processName,artifact.system.processName,keyword,filename,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.message,artifact.system.message,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+artifact,system.occurredAt,artifact.system.occurredAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,system.applicationName,artifact.system.applicationName,keyword,application_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,system.applicationVersion,artifact.system.applicationVersion,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,network,artifact.network,object,structured_object,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Network connection, DNS, or Wi-Fi observation."
+artifact,network.sourceIp,artifact.network.sourceIp,ip,ip_address,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,IPv4 or IPv6 textual address
+artifact,network.destinationIp,artifact.network.destinationIp,ip,ip_address,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,network.sourcePort,artifact.network.sourcePort,long,port_number,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,network.destinationPort,artifact.network.destinationPort,long,port_number,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+artifact,network.protocol,artifact.network.protocol,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,network.domain,artifact.network.domain,keyword,hostname,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,network.ssid,artifact.network.ssid,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+artifact,network.observedAt,artifact.network.observedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+finding,schemaVersion,finding.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,recordType,finding.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,id,finding.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+finding,caseId,finding.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+finding,createdAt,finding.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+finding,updatedAt,finding.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+finding,createdById,finding.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+finding,sourceSystem,finding.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+finding,externalIds,finding.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,externalIds[].system,finding.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,externalIds[].value,finding.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,extensions,finding.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+finding,title,finding.title,text,narrative,string,one,True,True,True,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,summary,finding.summary,text,narrative,string,one,True,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,analysis,finding.analysis,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,conclusion,finding.conclusion,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,status,finding.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,evidenceIds,finding.evidenceIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,artifactIds,finding.artifactIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,limitations,finding.limitations,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,authorId,finding.authorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,schemaVersion,report.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,recordType,report.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,id,report.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,caseId,report.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,createdAt,report.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+report,updatedAt,report.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+report,createdById,report.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,sourceSystem,report.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+report,externalIds,report.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,externalIds[].system,report.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,externalIds[].value,report.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,extensions,report.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+report,reportNumber,report.reportNumber,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,title,report.title,text,narrative,string,one,True,True,True,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,purpose,report.purpose,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,requestorId,report.requestorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,authorId,report.authorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,status,report.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,version,report.version,long,integer,integer,one,True,True,False,,BIGINT,Text for exact large integers,
+report,requestedAt,report.requestedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+report,issuedAt,report.issuedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+report,approverId,report.approverId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,approvedAt,report.approvedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+report,methodology,report.methodology,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,scope,report.scope,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,limitations,report.limitations,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,findingIds,report.findingIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,disposition,report.disposition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,sourceReportId,report.sourceReportId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,finalDocumentObjectId,report.finalDocumentObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,schemaVersion,citation.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,recordType,citation.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,id,citation.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,caseId,citation.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,createdAt,citation.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+citation,updatedAt,citation.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+citation,createdById,citation.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,sourceSystem,citation.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+citation,externalIds,citation.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+citation,externalIds[].system,citation.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,externalIds[].value,citation.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,extensions,citation.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+citation,reportId,citation.reportId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,findingId,citation.findingId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,artifactId,citation.artifactId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,evidenceId,citation.evidenceId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,dataObjectId,citation.dataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+citation,locator,citation.locator,object,structured_record,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+citation,locator.kind,citation.locator.kind,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,locator.path,citation.locator.path,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+citation,locator.containerPath,citation.locator.containerPath,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+citation,locator.database,citation.locator.database,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,locator.table,citation.locator.table,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,locator.recordKey,citation.locator.recordKey,keyword,record_key,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+citation,locator.offsetBytes,citation.locator.offsetBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+citation,locator.lengthBytes,citation.locator.lengthBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,
+citation,locator.startTime,citation.locator.startTime,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+citation,locator.endTime,citation.locator.endTime,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+citation,locator.uri,citation.locator.uri,keyword,uri,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+citation,locator.description,citation.locator.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+citation,description,citation.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+note,schemaVersion,note.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,recordType,note.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,id,note.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+note,caseId,note.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+note,createdAt,note.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+note,updatedAt,note.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+note,createdById,note.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+note,sourceSystem,note.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+note,externalIds,note.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+note,externalIds[].system,note.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,externalIds[].value,note.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,extensions,note.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+note,subjectType,note.subjectType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,subjectId,note.subjectId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+note,content,note.content,text,narrative,string,one,True,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+note,visibility,note.visibility,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+note,authorId,note.authorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,schemaVersion,audit_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,recordType,audit_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,id,audit_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,caseId,audit_event.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,createdAt,audit_event.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+audit_event,updatedAt,audit_event.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+audit_event,createdById,audit_event.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,sourceSystem,audit_event.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+audit_event,externalIds,audit_event.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+audit_event,externalIds[].system,audit_event.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,externalIds[].value,audit_event.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,extensions,audit_event.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+audit_event,subjectType,audit_event.subjectType,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,subjectId,audit_event.subjectId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,action,audit_event.action,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,occurredAt,audit_event.occurredAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+audit_event,actorId,audit_event.actorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,changeSummary,audit_event.changeSummary,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+audit_event,changedFields,audit_event.changedFields,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+audit_event,requestId,audit_event.requestId,keyword,request_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,

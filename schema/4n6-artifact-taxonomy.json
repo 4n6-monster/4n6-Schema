@@ -1,0 +1,198 @@
+{
+  "taxonomyVersion": "0.2.0",
+  "dataContractVersion": "0.2.0",
+  "namespace": "4n6",
+  "status": "draft",
+  "sourceSchemaId": "urn:4n6schema:schema:record:0.2.0",
+  "description": "Controlled artifact categories and subtypes; canonical field definitions and types are in schema/4n6-record.schema.json. Not a CASE/UCO or ECS ontology.",
+  "categories": [
+    {
+      "id": "file",
+      "label": "File",
+      "facet": "artifact.file",
+      "description": "Filesystem file, directory, or recovered file properties; original timestamp representations remain in artifact.timestamps.",
+      "subtypes": [
+        {
+          "id": "file.regular",
+          "description": "Ordinary filesystem file"
+        },
+        {
+          "id": "file.directory",
+          "description": "Filesystem directory"
+        },
+        {
+          "id": "file.deleted",
+          "description": "Deleted or recovered filesystem entry"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "facet": "artifact.email",
+      "description": "Email message or email attachment metadata.",
+      "subtypes": [
+        {
+          "id": "email.message",
+          "description": "Individual email message"
+        },
+        {
+          "id": "email.attachment",
+          "description": "Attachment metadata associated with email"
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "label": "Message",
+      "facet": "artifact.message",
+      "description": "Application messages, chats, SMS or MMS.",
+      "subtypes": [
+        {
+          "id": "message.chat",
+          "description": "Instant or application chat message"
+        },
+        {
+          "id": "message.sms",
+          "description": "Short Message Service message"
+        },
+        {
+          "id": "message.mms",
+          "description": "Multimedia Messaging Service message"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "facet": "artifact.browser",
+      "description": "Browser visit, bookmark, download, or search.",
+      "subtypes": [
+        {
+          "id": "browser.visit",
+          "description": "Browser history visit"
+        },
+        {
+          "id": "browser.bookmark",
+          "description": "Stored bookmark"
+        },
+        {
+          "id": "browser.download",
+          "description": "Recorded browser download"
+        },
+        {
+          "id": "browser.search",
+          "description": "Recorded browser search"
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "label": "Location",
+      "facet": "artifact.location",
+      "description": "Geographic observation, not proof that a person was at this location.",
+      "subtypes": [
+        {
+          "id": "location.coordinate",
+          "description": "Geographic coordinate fix"
+        },
+        {
+          "id": "location.route_point",
+          "description": "Point on tracked route"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "label": "Call",
+      "facet": "artifact.call",
+      "description": "Call or voicemail metadata; no inference of speaker identity.",
+      "subtypes": [
+        {
+          "id": "call.record",
+          "description": "Call log record"
+        },
+        {
+          "id": "call.voicemail",
+          "description": "Voicemail metadata"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "facet": "artifact.contact",
+      "description": "Source-supplied address-book entry; not verified identity.",
+      "subtypes": [
+        {
+          "id": "contact.person",
+          "description": "Person or address-book contact"
+        },
+        {
+          "id": "contact.organization",
+          "description": "Organization contact"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "facet": "artifact.media",
+      "description": "Image, video, or audio media metadata.",
+      "subtypes": [
+        {
+          "id": "media.image",
+          "description": "Image metadata"
+        },
+        {
+          "id": "media.video",
+          "description": "Video metadata"
+        },
+        {
+          "id": "media.audio",
+          "description": "Audio metadata"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "label": "System",
+      "facet": "artifact.system",
+      "description": "Operating-system event, application, and account records.",
+      "subtypes": [
+        {
+          "id": "system.event",
+          "description": "Operating-system event"
+        },
+        {
+          "id": "system.application",
+          "description": "Installed application metadata"
+        },
+        {
+          "id": "system.user",
+          "description": "Account or user metadata"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Network",
+      "facet": "artifact.network",
+      "description": "Network connection, DNS, or Wi-Fi observation.",
+      "subtypes": [
+        {
+          "id": "network.connection",
+          "description": "Network connection metadata"
+        },
+        {
+          "id": "network.dns",
+          "description": "DNS observation"
+        },
+        {
+          "id": "network.wifi",
+          "description": "Wireless network observation"
+        }
+      ]
+    }
+  ]
+}

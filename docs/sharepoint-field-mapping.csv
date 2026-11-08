@@ -1,0 +1,528 @@
+List,RecordType,Field,SharePointType,SQLType,Required,Notes
+Cases,case,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Cases,case,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Cases,case,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Cases,case,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Cases,case,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Cases,case,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Cases,case,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Cases,case,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Cases,case,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Cases,case,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Cases,case,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Cases,case,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Cases,case,caseNumber,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Cases,case,title,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+Cases,case,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Cases,case,openedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Cases,case,closedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Cases,case,organization,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Cases,case,classification,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Cases,case,description,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Cases,case,leadExaminerId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Actors,actor,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Actors,actor,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Actors,actor,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Actors,actor,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Actors,actor,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Actors,actor,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Actors,actor,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Actors,actor,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Actors,actor,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Actors,actor,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Actors,actor,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Actors,actor,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Actors,actor,displayName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Actors,actor,organization,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Actors,actor,role,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Actors,actor,employeeReference,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+LegalAuthorities,authority,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+LegalAuthorities,authority,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+LegalAuthorities,authority,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+LegalAuthorities,authority,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+LegalAuthorities,authority,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+LegalAuthorities,authority,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+LegalAuthorities,authority,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+LegalAuthorities,authority,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+LegalAuthorities,authority,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+LegalAuthorities,authority,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+LegalAuthorities,authority,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+LegalAuthorities,authority,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+LegalAuthorities,authority,authorityType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+LegalAuthorities,authority,referenceNumber,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+LegalAuthorities,authority,issuingAuthority,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+LegalAuthorities,authority,signedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+LegalAuthorities,authority,effectiveFrom,Date and Time (UTC),DATETIMEOFFSET(7),No,
+LegalAuthorities,authority,expiresAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+LegalAuthorities,authority,scope,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+LegalAuthorities,authority,restrictions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+LegalAuthorities,authority,documentDataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+LegalAuthorities,authority,notes,Multiple lines of text (plain),NVARCHAR(MAX),No,
+EvidenceInventory,evidence,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+EvidenceInventory,evidence,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+EvidenceInventory,evidence,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+EvidenceInventory,evidence,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+EvidenceInventory,evidence,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+EvidenceInventory,evidence,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+EvidenceInventory,evidence,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+EvidenceInventory,evidence,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+EvidenceInventory,evidence,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+EvidenceInventory,evidence,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+EvidenceInventory,evidence,evidenceNumber,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+EvidenceInventory,evidence,description,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+EvidenceInventory,evidence,category,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+EvidenceInventory,evidence,collectionMethod,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+EvidenceInventory,evidence,collectedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+EvidenceInventory,evidence,collectedById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+EvidenceInventory,evidence,sourceLocation,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+EvidenceInventory,evidence,sourceDescription,Multiple lines of text (plain),NVARCHAR(MAX),No,
+EvidenceInventory,evidence,authorityIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+EvidenceInventory,evidence,device,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+EvidenceInventory,evidence,device.manufacturer,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.model,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.serialNumber,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.imei,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.assetTag,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.poweredState,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.lockState,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.condition,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,device.observedTime,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+EvidenceInventory,evidence,packaging,Multiple lines of text (plain),NVARCHAR(MAX),No,
+EvidenceInventory,evidence,sealIdentifier,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+EvidenceInventory,evidence,propertyTag,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+EvidenceInventory,evidence,condition,Multiple lines of text (plain),NVARCHAR(MAX),No,
+EvidenceInventory,evidence,assignedExaminerId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+CustodyEvents,custody_event,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+CustodyEvents,custody_event,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+CustodyEvents,custody_event,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+CustodyEvents,custody_event,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+CustodyEvents,custody_event,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+CustodyEvents,custody_event,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+CustodyEvents,custody_event,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+CustodyEvents,custody_event,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+CustodyEvents,custody_event,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+CustodyEvents,custody_event,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+CustodyEvents,custody_event,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+CustodyEvents,custody_event,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+CustodyEvents,custody_event,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+CustodyEvents,custody_event,eventType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+CustodyEvents,custody_event,eventAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+CustodyEvents,custody_event,fromActorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+CustodyEvents,custody_event,toActorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+CustodyEvents,custody_event,location,Multiple lines of text (plain),NVARCHAR(MAX),No,
+CustodyEvents,custody_event,sealIdentifier,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+CustodyEvents,custody_event,documentedById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+CustodyEvents,custody_event,receiptReference,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+CustodyEvents,custody_event,remarks,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Acquisitions,acquisition,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Acquisitions,acquisition,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Acquisitions,acquisition,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Acquisitions,acquisition,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Acquisitions,acquisition,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Acquisitions,acquisition,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Acquisitions,acquisition,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Acquisitions,acquisition,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Acquisitions,acquisition,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Acquisitions,acquisition,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Acquisitions,acquisition,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Acquisitions,acquisition,authorityId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Acquisitions,acquisition,method,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Acquisitions,acquisition,tool,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Acquisitions,acquisition,tool.name,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,tool.version,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,tool.vendor,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,tool.configuration,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,tool.profile,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Acquisitions,acquisition,operatorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Acquisitions,acquisition,startedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Acquisitions,acquisition,completedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Acquisitions,acquisition,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Acquisitions,acquisition,limitations,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Acquisitions,acquisition,alterationsDocumented,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+DataObjects,data_object,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+DataObjects,data_object,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+DataObjects,data_object,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+DataObjects,data_object,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+DataObjects,data_object,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+DataObjects,data_object,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+DataObjects,data_object,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+DataObjects,data_object,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+DataObjects,data_object,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+DataObjects,data_object,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+DataObjects,data_object,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+DataObjects,data_object,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+DataObjects,data_object,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+DataObjects,data_object,acquisitionId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+DataObjects,data_object,parentDataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+DataObjects,data_object,role,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+DataObjects,data_object,filename,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+DataObjects,data_object,storageUri,Multiple lines of text (plain),NVARCHAR(MAX),No,
+DataObjects,data_object,mediaType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+DataObjects,data_object,sizeBytes,Text for exact large integers,BIGINT,No,
+DataObjects,data_object,hashes,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+DataObjects,data_object,hashes[].algorithm,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+DataObjects,data_object,hashes[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+DataObjects,data_object,hashes[].scope,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+DataObjects,data_object,hashes[].computedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+DataObjects,data_object,hashes[].computedById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,Nested path: use JSON or a related child list
+DataObjects,data_object,originalPath,Multiple lines of text (plain),NVARCHAR(MAX),No,
+DataObjects,data_object,accessClassification,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+HashVerifications,hash_verification,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+HashVerifications,hash_verification,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+HashVerifications,hash_verification,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+HashVerifications,hash_verification,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+HashVerifications,hash_verification,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+HashVerifications,hash_verification,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+HashVerifications,hash_verification,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+HashVerifications,hash_verification,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+HashVerifications,hash_verification,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+HashVerifications,hash_verification,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+HashVerifications,hash_verification,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+HashVerifications,hash_verification,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+HashVerifications,hash_verification,dataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+HashVerifications,hash_verification,algorithm,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+HashVerifications,hash_verification,expectedValue,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+HashVerifications,hash_verification,computedValue,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+HashVerifications,hash_verification,matched,Yes/No,BIT,Yes,
+HashVerifications,hash_verification,verifiedAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+HashVerifications,hash_verification,verifiedById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+HashVerifications,hash_verification,method,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+HashVerifications,hash_verification,remarks,Multiple lines of text (plain),NVARCHAR(MAX),No,
+ProcessingRuns,processing_run,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+ProcessingRuns,processing_run,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+ProcessingRuns,processing_run,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+ProcessingRuns,processing_run,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+ProcessingRuns,processing_run,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+ProcessingRuns,processing_run,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+ProcessingRuns,processing_run,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+ProcessingRuns,processing_run,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+ProcessingRuns,processing_run,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+ProcessingRuns,processing_run,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+ProcessingRuns,processing_run,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+ProcessingRuns,processing_run,acquisitionId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+ProcessingRuns,processing_run,tool,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,Yes,
+ProcessingRuns,processing_run,tool.name,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,tool.version,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,tool.vendor,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,tool.configuration,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,tool.profile,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+ProcessingRuns,processing_run,operatorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+ProcessingRuns,processing_run,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+ProcessingRuns,processing_run,startedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+ProcessingRuns,processing_run,completedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+ProcessingRuns,processing_run,inputDataObjectIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+ProcessingRuns,processing_run,outputDataObjectIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+ProcessingRuns,processing_run,logDataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+ProcessingRuns,processing_run,warnings,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+WorkItems,work_item,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkItems,work_item,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkItems,work_item,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+WorkItems,work_item,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+WorkItems,work_item,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+WorkItems,work_item,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+WorkItems,work_item,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkItems,work_item,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+WorkItems,work_item,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+WorkItems,work_item,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+WorkItems,work_item,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+WorkItems,work_item,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+WorkItems,work_item,subjectType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+WorkItems,work_item,subjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkItems,work_item,category,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkItems,work_item,title,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+WorkItems,work_item,description,Multiple lines of text (plain),NVARCHAR(MAX),No,
+WorkItems,work_item,priority,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+WorkItems,work_item,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkItems,work_item,requestedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+WorkItems,work_item,dueAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+WorkItems,work_item,completedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+WorkItems,work_item,requestedById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkItems,work_item,assignedToId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkflowEvents,workflow_event,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkflowEvents,workflow_event,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkflowEvents,workflow_event,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+WorkflowEvents,workflow_event,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+WorkflowEvents,workflow_event,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+WorkflowEvents,workflow_event,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+WorkflowEvents,workflow_event,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkflowEvents,workflow_event,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+WorkflowEvents,workflow_event,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+WorkflowEvents,workflow_event,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+WorkflowEvents,workflow_event,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+WorkflowEvents,workflow_event,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+WorkflowEvents,workflow_event,subjectType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkflowEvents,workflow_event,subjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+WorkflowEvents,workflow_event,eventType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+WorkflowEvents,workflow_event,occurredAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+WorkflowEvents,workflow_event,actorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+WorkflowEvents,workflow_event,reason,Multiple lines of text (plain),NVARCHAR(MAX),No,
+WorkflowEvents,workflow_event,details,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Artifacts,artifact,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Artifacts,artifact,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Artifacts,artifact,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Artifacts,artifact,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Artifacts,artifact,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Artifacts,artifact,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Artifacts,artifact,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Artifacts,artifact,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Artifacts,artifact,sourceDataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Artifacts,artifact,processingRunId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Artifacts,artifact,artifactType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Artifacts,artifact,sourceLocator,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,Yes,
+Artifacts,artifact,sourceLocator.kind,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.path,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.containerPath,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.database,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.table,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.recordKey,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.offsetBytes,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.lengthBytes,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.startTime,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.endTime,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.uri,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,sourceLocator.description,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,timestamps[].name,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps[].valueUtc,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps[].originalValue,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps[].originalTimezone,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps[].precision,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,timestamps[].interpretation,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,properties,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,parserRecordId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Artifacts,artifact,parentArtifactId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Artifacts,artifact,artifactCategory,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Artifacts,artifact,artifactSubtype,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Artifacts,artifact,file,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,file.name,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.path,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.extension,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.sizeBytes,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.mediaType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.hash,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.hash.sha256,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.hash.md5,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.createdAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.modifiedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.accessedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,file.isDeleted,Yes/No,BIT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,email,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,email.sender,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.to,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.cc,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.bcc,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.subject,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.body,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.internetMessageId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.sentAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.receivedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.attachmentNames,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.mailbox,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,email.headers,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,message,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,message.platform,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.conversationId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.sender,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.recipients,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.body,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.direction,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.sentAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.receivedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.isDeleted,Yes/No,BIT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,message.attachmentNames,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,browser.url,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.title,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.domain,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.browserName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.profile,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.visitCount,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.visitedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.referrerUrl,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.downloadPath,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,browser.searchQuery,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,location.latitude,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.longitude,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.geo,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.geo.lat,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.geo.lon,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.accuracyMeters,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.altitudeMeters,Number,FLOAT(53),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.recordedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,location.source,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,call.direction,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.caller,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.callee,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.startedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.endedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.durationMilliseconds,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,call.status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,contact.displayName,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.organizationName,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.phoneNumbers,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.emailAddresses,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.contactId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.createdAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,contact.modifiedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,media.filename,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.mediaType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.durationMilliseconds,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.widthPixels,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.heightPixels,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.capturedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.cameraMake,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.cameraModel,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,media.description,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,system.eventId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.provider,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.computerName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.accountName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.processName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.message,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.occurredAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.applicationName,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,system.applicationVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Artifacts,artifact,network.sourceIp,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.destinationIp,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.sourcePort,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.destinationPort,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.protocol,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.domain,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.ssid,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Artifacts,artifact,network.observedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Findings,finding,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Findings,finding,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Findings,finding,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Findings,finding,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Findings,finding,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Findings,finding,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Findings,finding,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Findings,finding,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Findings,finding,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Findings,finding,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Findings,finding,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Findings,finding,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Findings,finding,title,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+Findings,finding,summary,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+Findings,finding,analysis,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Findings,finding,conclusion,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Findings,finding,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Findings,finding,evidenceIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Findings,finding,artifactIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Findings,finding,limitations,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Findings,finding,authorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Reports,report,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Reports,report,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Reports,report,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Reports,report,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Reports,report,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Reports,report,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Reports,report,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Reports,report,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Reports,report,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Reports,report,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Reports,report,reportNumber,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Reports,report,title,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+Reports,report,purpose,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Reports,report,requestorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,authorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,status,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Reports,report,version,Text for exact large integers,BIGINT,Yes,
+Reports,report,requestedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Reports,report,issuedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Reports,report,approverId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,approvedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Reports,report,methodology,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Reports,report,scope,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Reports,report,limitations,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Reports,report,findingIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Reports,report,disposition,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Reports,report,sourceReportId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Reports,report,finalDocumentObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Citations,citation,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Citations,citation,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Citations,citation,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Citations,citation,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Citations,citation,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Citations,citation,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Citations,citation,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Citations,citation,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Citations,citation,reportId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Citations,citation,findingId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,artifactId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,evidenceId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,dataObjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Citations,citation,locator,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Citations,citation,locator.kind,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.path,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.containerPath,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.database,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.table,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.recordKey,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.offsetBytes,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Citations,citation,locator.lengthBytes,Text for exact large integers,BIGINT,No,Nested path: use JSON or a related child list
+Citations,citation,locator.startTime,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Citations,citation,locator.endTime,Date and Time (UTC),DATETIMEOFFSET(7),No,Nested path: use JSON or a related child list
+Citations,citation,locator.uri,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,locator.description,Multiple lines of text (plain),NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Citations,citation,description,Multiple lines of text (plain),NVARCHAR(MAX),No,
+Notes,note,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Notes,note,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Notes,note,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Notes,note,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Notes,note,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+Notes,note,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+Notes,note,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+Notes,note,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Notes,note,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Notes,note,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Notes,note,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+Notes,note,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+Notes,note,subjectType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+Notes,note,subjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+Notes,note,content,Multiple lines of text (plain),NVARCHAR(MAX),Yes,
+Notes,note,visibility,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+Notes,note,authorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+AuditEvents,audit_event,schemaVersion,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+AuditEvents,audit_event,recordType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+AuditEvents,audit_event,id,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+AuditEvents,audit_event,caseId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+AuditEvents,audit_event,createdAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+AuditEvents,audit_event,updatedAt,Date and Time (UTC),DATETIMEOFFSET(7),No,
+AuditEvents,audit_event,createdById,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+AuditEvents,audit_event,sourceSystem,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,
+AuditEvents,audit_event,externalIds,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+AuditEvents,audit_event,externalIds[].system,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+AuditEvents,audit_event,externalIds[].value,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,Nested path: use JSON or a related child list
+AuditEvents,audit_event,extensions,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+AuditEvents,audit_event,subjectType,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+AuditEvents,audit_event,subjectId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,Yes,
+AuditEvents,audit_event,action,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),Yes,
+AuditEvents,audit_event,occurredAt,Date and Time (UTC),DATETIMEOFFSET(7),Yes,
+AuditEvents,audit_event,actorId,Single line of text (<=255 chars); otherwise multiline,UNIQUEIDENTIFIER,No,
+AuditEvents,audit_event,changeSummary,Multiple lines of text (plain),NVARCHAR(MAX),No,
+AuditEvents,audit_event,changedFields,Multiple lines of text (JSON),NVARCHAR(MAX) /* JSON */,No,
+AuditEvents,audit_event,requestId,Single line of text (<=255 chars); otherwise multiline,NVARCHAR(MAX),No,

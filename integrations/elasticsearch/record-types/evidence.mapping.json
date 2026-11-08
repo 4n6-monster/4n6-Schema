@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "evidence",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "assignedExaminerId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "authorityIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "category": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "collectedAt": {
+      "type": "date"
+    },
+    "collectedById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "collectionMethod": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "condition": {
+      "type": "text"
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "description": {
+      "type": "text"
+    },
+    "device": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "manufacturer": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "model": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "serialNumber": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "imei": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "assetTag": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "poweredState": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "lockState": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "condition": {
+          "type": "text"
+        },
+        "observedTime": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "evidenceNumber": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "packaging": {
+      "type": "text"
+    },
+    "propertyTag": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sealIdentifier": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceDescription": {
+      "type": "text"
+    },
+    "sourceLocation": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

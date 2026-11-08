@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "0.1.0",
+  "exportedAt": "2026-11-08T15:30:00Z",
+  "exportedBy": "4n6schema-demo-exporter",
+  "purpose": "Fictional, demonstration-only cross-application interchange",
+  "records": [
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "actor",
+      "id": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "displayName": "Alex Examiner",
+      "organization": "Example Forensic Unit",
+      "role": "examiner"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "actor",
+      "id": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "displayName": "Jordan Submitter",
+      "organization": "Example Investigations",
+      "role": "investigator"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "case",
+      "id": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "caseNumber": "DEMO-2026-001",
+      "title": "Demonstration mobile-device examination",
+      "status": "open",
+      "openedAt": "2026-11-01T14:00:00Z",
+      "organization": "Example Agency",
+      "leadExaminerId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "authority",
+      "id": "edfcc73f-47db-5f3d-915e-ba0349b78038",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "authorityType": "warrant",
+      "referenceNumber": "DEMO-W-01",
+      "scope": [
+        "Mobile-device contents relevant to example investigation"
+      ],
+      "signedAt": "2026-11-01T12:00:00Z"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "evidence",
+      "id": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "evidenceNumber": "E-001",
+      "description": "Example smartphone",
+      "category": "device",
+      "collectionMethod": "seized",
+      "collectedAt": "2026-11-01T15:00:00Z",
+      "collectedById": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "authorityIds": [
+        "edfcc73f-47db-5f3d-915e-ba0349b78038"
+      ],
+      "sourceLocation": "Example evidence intake",
+      "sealIdentifier": "EX-1001",
+      "device": {
+        "manufacturer": "ExampleCo",
+        "model": "ExamplePhone",
+        "serialNumber": "DEMO-0001",
+        "poweredState": "off",
+        "lockState": "unknown"
+      }
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "custody_event",
+      "id": "2af7cc23-1319-5e4a-afa4-81cf91578903",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "collected",
+      "eventAt": "2026-11-01T15:00:00Z",
+      "toActorId": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "location": "Example collection scene",
+      "documentedById": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "custody_event",
+      "id": "5b443424-a553-569e-92ee-4ab6f3c0ea11",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "received",
+      "eventAt": "2026-11-02T10:00:00Z",
+      "fromActorId": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "toActorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "location": "Evidence laboratory",
+      "documentedById": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "receiptReference": "REC-42"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "acquisition",
+      "id": "4fb4ba8c-e554-5303-9e1b-abe43cd81d08",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "authorityId": "edfcc73f-47db-5f3d-915e-ba0349b78038",
+      "method": "backup",
+      "tool": {
+        "name": "Example Acquisition Tool",
+        "version": "1.2"
+      },
+      "operatorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "startedAt": "2026-11-03T09:00:00Z",
+      "completedAt": "2026-11-03T10:00:00Z",
+      "status": "succeeded"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "data_object",
+      "id": "36026d85-e5c5-53af-be2f-c35e02fb54cc",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "acquisitionId": "4fb4ba8c-e554-5303-9e1b-abe43cd81d08",
+      "role": "extraction",
+      "filename": "E001_demo_backup.zip",
+      "storageUri": "evidence://DEMO-2026-001/E-001/E001_demo_backup.zip",
+      "mediaType": "application/zip",
+      "sizeBytes": 1048576,
+      "hashes": [
+        {
+          "algorithm": "sha256",
+          "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "scope": "whole_object"
+        },
+        {
+          "algorithm": "md5",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "scope": "whole_object"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "hash_verification",
+      "id": "22d2a2f5-fe3e-568b-977b-9dd0272a05cb",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "dataObjectId": "36026d85-e5c5-53af-be2f-c35e02fb54cc",
+      "algorithm": "sha256",
+      "expectedValue": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "computedValue": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "matched": true,
+      "verifiedAt": "2026-11-03T10:05:00Z",
+      "verifiedById": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "method": "Recomputed SHA-256 over extraction bytes"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "processing_run",
+      "id": "ff1a90bc-0f7c-53e7-8f05-78209f168f8e",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "acquisitionId": "4fb4ba8c-e554-5303-9e1b-abe43cd81d08",
+      "tool": {
+        "name": "Example Parser",
+        "version": "0.9",
+        "profile": "standard"
+      },
+      "operatorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "status": "succeeded",
+      "startedAt": "2026-11-03T10:10:00Z",
+      "completedAt": "2026-11-03T11:00:00Z",
+      "inputDataObjectIds": [
+        "36026d85-e5c5-53af-be2f-c35e02fb54cc"
+      ],
+      "warnings": []
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "work_item",
+      "id": "1c4610ae-0e06-51eb-b933-8481898a2488",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "category": "reporting",
+      "title": "Prepare examination report for E-001",
+      "priority": "normal",
+      "status": "in_progress",
+      "requestedAt": "2026-11-02T10:15:00Z",
+      "requestedById": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "assignedToId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "workflow_event",
+      "id": "7ae86dcf-77ce-52af-a54f-fa5cbc364501",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "received",
+      "occurredAt": "2026-11-02T10:00:00Z",
+      "actorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "workflow_event",
+      "id": "f5787d32-637e-548a-aa39-d8f3f30da429",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "processing_started",
+      "occurredAt": "2026-11-03T10:10:00Z",
+      "actorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "workflow_event",
+      "id": "1e3aaf34-77f8-55b5-8697-b57cc29dd50e",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "processing_completed",
+      "occurredAt": "2026-11-03T11:00:00Z",
+      "actorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "workflow_event",
+      "id": "e5bfe4a1-d523-5a9b-9c1f-ab4c5cf1c837",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "shadow-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "eventType": "reporting_started",
+      "occurredAt": "2026-11-04T09:00:00Z",
+      "actorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "artifact",
+      "id": "9a0881ad-a8e4-5fef-a071-5ee3d4c63a5f",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "sourceDataObjectId": "36026d85-e5c5-53af-be2f-c35e02fb54cc",
+      "processingRunId": "ff1a90bc-0f7c-53e7-8f05-78209f168f8e",
+      "artifactType": "chat.message",
+      "sourceLocator": {
+        "kind": "database_row",
+        "containerPath": "/AppDomain/Library/Messages/chat.db",
+        "table": "messages",
+        "recordKey": "42"
+      },
+      "timestamps": [
+        {
+          "name": "messageCreated",
+          "valueUtc": "2026-10-30T19:30:00Z",
+          "originalValue": "2026-10-30 14:30:00",
+          "originalTimezone": "America/Chicago",
+          "precision": "second"
+        }
+      ],
+      "properties": {
+        "messageText": "Demonstration message — fictional test content",
+        "direction": "outbound"
+      },
+      "parserRecordId": "example:42"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "finding",
+      "id": "f6ec640a-18fc-53a5-8bc2-d88c028788b8",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "title": "Demonstration message recovered",
+      "summary": "A fictional message record was recovered from the example backup.",
+      "analysis": "Record key 42 was parsed from the sample chat database. The timestamp was normalized to UTC.",
+      "status": "draft",
+      "evidenceIds": [
+        "1204717c-02ce-55fb-bfec-065cc524898b"
+      ],
+      "artifactIds": [
+        "9a0881ad-a8e4-5fef-a071-5ee3d4c63a5f"
+      ],
+      "authorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "report",
+      "id": "12de8717-0e88-5013-bb00-cbd0a07dbb01",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "reportNumber": "EXAM-2026-001",
+      "title": "Report of Digital Forensic Examination",
+      "purpose": "Document examination results for submitted demonstration evidence.",
+      "requestorId": "5f8887e3-7a96-58a1-9c4c-5b1776f3a796",
+      "authorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "status": "draft",
+      "version": 1,
+      "requestedAt": "2026-11-02T10:15:00Z",
+      "methodology": "Example backup processed using Example Parser 0.9.",
+      "scope": "Device data within the demonstration authority.",
+      "limitations": [
+        "Fictional training example only."
+      ],
+      "findingIds": [
+        "f6ec640a-18fc-53a5-8bc2-d88c028788b8"
+      ],
+      "disposition": "Original evidence retained in evidence storage."
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "citation",
+      "id": "f2e9725d-4c87-5535-8eb1-61d70f9a49c0",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "reportId": "12de8717-0e88-5013-bb00-cbd0a07dbb01",
+      "findingId": "f6ec640a-18fc-53a5-8bc2-d88c028788b8",
+      "artifactId": "9a0881ad-a8e4-5fef-a071-5ee3d4c63a5f",
+      "evidenceId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "dataObjectId": "36026d85-e5c5-53af-be2f-c35e02fb54cc",
+      "locator": {
+        "kind": "database_row",
+        "containerPath": "/AppDomain/Library/Messages/chat.db",
+        "table": "messages",
+        "recordKey": "42"
+      },
+      "description": "Source record for demonstration finding"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "note",
+      "id": "6a6deccd-9b58-5aca-87c3-a89b824c2d90",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "subjectType": "evidence",
+      "subjectId": "1204717c-02ce-55fb-bfec-065cc524898b",
+      "content": "Received in sealed condition. Demonstration only.",
+      "visibility": "case_team",
+      "authorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688"
+    },
+    {
+      "schemaVersion": "0.1.0",
+      "recordType": "audit_event",
+      "id": "ab047b10-608c-51a5-867d-698f64d5f405",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-11-08T15:00:00Z",
+      "sourceSystem": "artifact-matrix",
+      "subjectType": "report",
+      "subjectId": "12de8717-0e88-5013-bb00-cbd0a07dbb01",
+      "action": "created",
+      "occurredAt": "2026-11-04T09:10:00Z",
+      "actorId": "43dc41d8-0a10-5d81-86d4-17c7815ef688",
+      "changeSummary": "Created report draft",
+      "changedFields": [
+        "title",
+        "status",
+        "version"
+      ]
+    }
+  ]
+}

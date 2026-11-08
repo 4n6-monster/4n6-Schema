@@ -1,0 +1,3 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,displayName,organization,role
+0.1.0,actor,43dc41d8-0a10-5d81-86d4-17c7815ef688,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,Alex Examiner,Example Forensic Unit,examiner
+0.1.0,actor,5f8887e3-7a96-58a1-9c4c-5b1776f3a796,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,Jordan Submitter,Example Investigations,investigator

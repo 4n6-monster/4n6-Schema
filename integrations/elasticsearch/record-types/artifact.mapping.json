@@ -1,0 +1,557 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "artifact",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "artifactCategory": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "artifactSubtype": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "artifactType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "browser": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "url": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "title": {
+          "type": "text"
+        },
+        "domain": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "browserName": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "profile": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "visitCount": {
+          "type": "long"
+        },
+        "visitedAt": {
+          "type": "date"
+        },
+        "referrerUrl": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "downloadPath": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "searchQuery": {
+          "type": "text"
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "direction": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "caller": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "callee": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "startedAt": {
+          "type": "date"
+        },
+        "endedAt": {
+          "type": "date"
+        },
+        "durationMilliseconds": {
+          "type": "long"
+        },
+        "status": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "contact": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "displayName": {
+          "type": "text"
+        },
+        "organizationName": {
+          "type": "text"
+        },
+        "phoneNumbers": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "emailAddresses": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "contactId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "createdAt": {
+          "type": "date"
+        },
+        "modifiedAt": {
+          "type": "date"
+        }
+      }
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "email": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "sender": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "to": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "cc": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "bcc": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "subject": {
+          "type": "text"
+        },
+        "body": {
+          "type": "text"
+        },
+        "internetMessageId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "sentAt": {
+          "type": "date"
+        },
+        "receivedAt": {
+          "type": "date"
+        },
+        "attachmentNames": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "mailbox": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "headers": {
+          "type": "object",
+          "enabled": false
+        }
+      }
+    },
+    "evidenceId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "name": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "path": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "extension": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "sizeBytes": {
+          "type": "long"
+        },
+        "mediaType": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "hash": {
+          "type": "object",
+          "dynamic": false,
+          "properties": {
+            "sha256": {
+              "type": "keyword",
+              "ignore_above": 2048
+            },
+            "md5": {
+              "type": "keyword",
+              "ignore_above": 2048
+            }
+          }
+        },
+        "createdAt": {
+          "type": "date"
+        },
+        "modifiedAt": {
+          "type": "date"
+        },
+        "accessedAt": {
+          "type": "date"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "location": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "latitude": {
+          "type": "double"
+        },
+        "longitude": {
+          "type": "double"
+        },
+        "geo": {
+          "type": "geo_point"
+        },
+        "accuracyMeters": {
+          "type": "double"
+        },
+        "altitudeMeters": {
+          "type": "double"
+        },
+        "recordedAt": {
+          "type": "date"
+        },
+        "source": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "filename": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "mediaType": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "durationMilliseconds": {
+          "type": "long"
+        },
+        "widthPixels": {
+          "type": "long"
+        },
+        "heightPixels": {
+          "type": "long"
+        },
+        "capturedAt": {
+          "type": "date"
+        },
+        "cameraMake": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "cameraModel": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "description": {
+          "type": "text"
+        }
+      }
+    },
+    "message": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "platform": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "conversationId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "sender": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "recipients": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "body": {
+          "type": "text"
+        },
+        "direction": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "sentAt": {
+          "type": "date"
+        },
+        "receivedAt": {
+          "type": "date"
+        },
+        "isDeleted": {
+          "type": "boolean"
+        },
+        "attachmentNames": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "sourceIp": {
+          "type": "ip"
+        },
+        "destinationIp": {
+          "type": "ip"
+        },
+        "sourcePort": {
+          "type": "long"
+        },
+        "destinationPort": {
+          "type": "long"
+        },
+        "protocol": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "domain": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "ssid": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "observedAt": {
+          "type": "date"
+        }
+      }
+    },
+    "parentArtifactId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "parserRecordId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "processingRunId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "properties": {
+      "type": "object",
+      "enabled": false
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceDataObjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceLocator": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "kind": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "path": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "containerPath": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "database": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "table": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "recordKey": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "offsetBytes": {
+          "type": "long"
+        },
+        "lengthBytes": {
+          "type": "long"
+        },
+        "startTime": {
+          "type": "date"
+        },
+        "endTime": {
+          "type": "date"
+        },
+        "uri": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "description": {
+          "type": "text"
+        }
+      }
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "system": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "eventId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "provider": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "computerName": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "accountName": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "processName": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "message": {
+          "type": "text"
+        },
+        "occurredAt": {
+          "type": "date"
+        },
+        "applicationName": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "applicationVersion": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "timestamps": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "name": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "valueUtc": {
+          "type": "date"
+        },
+        "originalValue": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "originalTimezone": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "precision": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "interpretation": {
+          "type": "text"
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

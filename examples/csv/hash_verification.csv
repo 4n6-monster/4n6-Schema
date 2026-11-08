@@ -1,0 +1,2 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,algorithm,computedValue,dataObjectId,expectedValue,matched,method,verifiedAt,verifiedById
+0.1.0,hash_verification,22d2a2f5-fe3e-568b-977b-9dd0272a05cb,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,artifact-matrix,sha256,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,36026d85-e5c5-53af-be2f-c35e02fb54cc,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,True,Recomputed SHA-256 over extraction bytes,2026-11-03T10:05:00Z,43dc41d8-0a10-5d81-86d4-17c7815ef688

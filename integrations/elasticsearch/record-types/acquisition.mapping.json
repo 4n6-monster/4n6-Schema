@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "acquisition",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "alterationsDocumented": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "authorityId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "completedAt": {
+      "type": "date"
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "evidenceId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "limitations": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "method": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "operatorId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "startedAt": {
+      "type": "date"
+    },
+    "status": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "tool": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "name": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "version": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "vendor": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "configuration": {
+          "type": "text"
+        },
+        "profile": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

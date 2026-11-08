@@ -1,0 +1,2 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,authorityId,completedAt,evidenceId,method,operatorId,startedAt,status,tool
+0.1.0,acquisition,4fb4ba8c-e554-5303-9e1b-abe43cd81d08,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,artifact-matrix,edfcc73f-47db-5f3d-915e-ba0349b78038,2026-11-03T10:00:00Z,1204717c-02ce-55fb-bfec-065cc524898b,backup,43dc41d8-0a10-5d81-86d4-17c7815ef688,2026-11-03T09:00:00Z,succeeded,"{""name"":""Example Acquisition Tool"",""version"":""1.2""}"

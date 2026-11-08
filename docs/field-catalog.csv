@@ -1,0 +1,528 @@
+recordType,field,required,type_or_ref,description
+case,schemaVersion,yes,keyword (string),
+case,recordType,yes,keyword (string),
+case,id,yes,keyword (string),
+case,caseId,yes,keyword (string),
+case,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+case,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+case,createdById,no,keyword (string),
+case,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+case,externalIds,no,nested (array),
+case,externalIds[].system,no,keyword (string),
+case,externalIds[].value,no,keyword (string),
+case,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+case,caseNumber,yes,keyword (string),
+case,title,yes,text (string),
+case,status,yes,keyword (string),
+case,openedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+case,closedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+case,organization,no,keyword (string),
+case,classification,no,keyword (string),
+case,description,no,text (string),
+case,leadExaminerId,no,keyword (string),
+actor,schemaVersion,yes,keyword (string),
+actor,recordType,yes,keyword (string),
+actor,id,yes,keyword (string),
+actor,caseId,yes,keyword (string),
+actor,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+actor,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+actor,createdById,no,keyword (string),
+actor,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+actor,externalIds,no,nested (array),
+actor,externalIds[].system,no,keyword (string),
+actor,externalIds[].value,no,keyword (string),
+actor,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+actor,displayName,yes,keyword (string),
+actor,organization,no,keyword (string),
+actor,role,no,keyword (string),
+actor,employeeReference,no,keyword (string),
+authority,schemaVersion,yes,keyword (string),
+authority,recordType,yes,keyword (string),
+authority,id,yes,keyword (string),
+authority,caseId,yes,keyword (string),
+authority,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+authority,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+authority,createdById,no,keyword (string),
+authority,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+authority,externalIds,no,nested (array),
+authority,externalIds[].system,no,keyword (string),
+authority,externalIds[].value,no,keyword (string),
+authority,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+authority,authorityType,yes,keyword (string),
+authority,referenceNumber,no,keyword (string),
+authority,issuingAuthority,no,keyword (string),
+authority,signedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+authority,effectiveFrom,no,date (string),UTC RFC 3339 timestamp ending in Z
+authority,expiresAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+authority,scope,no,keyword (array),
+authority,restrictions,no,keyword (array),
+authority,documentDataObjectId,no,keyword (string),
+authority,notes,no,text (string),
+evidence,schemaVersion,yes,keyword (string),
+evidence,recordType,yes,keyword (string),
+evidence,id,yes,keyword (string),
+evidence,caseId,yes,keyword (string),
+evidence,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+evidence,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+evidence,createdById,no,keyword (string),
+evidence,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+evidence,externalIds,no,nested (array),
+evidence,externalIds[].system,no,keyword (string),
+evidence,externalIds[].value,no,keyword (string),
+evidence,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+evidence,evidenceNumber,yes,keyword (string),
+evidence,description,yes,text (string),
+evidence,category,yes,keyword (string),
+evidence,collectionMethod,no,keyword (string),
+evidence,collectedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+evidence,collectedById,no,keyword (string),
+evidence,sourceLocation,no,keyword (string),
+evidence,sourceDescription,no,text (string),
+evidence,authorityIds,no,keyword (array),
+evidence,device,no,object (object),
+evidence,device.manufacturer,no,keyword (string),
+evidence,device.model,no,keyword (string),
+evidence,device.serialNumber,no,keyword (string),
+evidence,device.imei,no,keyword (string),
+evidence,device.assetTag,no,keyword (string),
+evidence,device.poweredState,no,keyword (string),
+evidence,device.lockState,no,keyword (string),
+evidence,device.condition,no,text (string),
+evidence,device.observedTime,no,keyword (string),
+evidence,packaging,no,text (string),
+evidence,sealIdentifier,no,keyword (string),
+evidence,propertyTag,no,keyword (string),
+evidence,condition,no,text (string),
+evidence,assignedExaminerId,no,keyword (string),
+custody_event,schemaVersion,yes,keyword (string),
+custody_event,recordType,yes,keyword (string),
+custody_event,id,yes,keyword (string),
+custody_event,caseId,yes,keyword (string),
+custody_event,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+custody_event,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+custody_event,createdById,no,keyword (string),
+custody_event,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+custody_event,externalIds,no,nested (array),
+custody_event,externalIds[].system,no,keyword (string),
+custody_event,externalIds[].value,no,keyword (string),
+custody_event,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+custody_event,evidenceId,yes,keyword (string),
+custody_event,eventType,yes,keyword (string),
+custody_event,eventAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+custody_event,fromActorId,no,keyword (string),
+custody_event,toActorId,no,keyword (string),
+custody_event,location,no,text (string),
+custody_event,sealIdentifier,no,keyword (string),
+custody_event,documentedById,no,keyword (string),
+custody_event,receiptReference,no,keyword (string),
+custody_event,remarks,no,text (string),
+acquisition,schemaVersion,yes,keyword (string),
+acquisition,recordType,yes,keyword (string),
+acquisition,id,yes,keyword (string),
+acquisition,caseId,yes,keyword (string),
+acquisition,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+acquisition,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+acquisition,createdById,no,keyword (string),
+acquisition,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+acquisition,externalIds,no,nested (array),
+acquisition,externalIds[].system,no,keyword (string),
+acquisition,externalIds[].value,no,keyword (string),
+acquisition,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+acquisition,evidenceId,yes,keyword (string),
+acquisition,authorityId,no,keyword (string),
+acquisition,method,yes,keyword (string),
+acquisition,tool,no,object (object),
+acquisition,tool.name,no,keyword (string),
+acquisition,tool.version,no,keyword (string),
+acquisition,tool.vendor,no,keyword (string),
+acquisition,tool.configuration,no,text (string),
+acquisition,tool.profile,no,keyword (string),
+acquisition,operatorId,no,keyword (string),
+acquisition,startedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+acquisition,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+acquisition,status,yes,keyword (string),
+acquisition,limitations,no,keyword (array),
+acquisition,alterationsDocumented,no,keyword (string),
+data_object,schemaVersion,yes,keyword (string),
+data_object,recordType,yes,keyword (string),
+data_object,id,yes,keyword (string),
+data_object,caseId,yes,keyword (string),
+data_object,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+data_object,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+data_object,createdById,no,keyword (string),
+data_object,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+data_object,externalIds,no,nested (array),
+data_object,externalIds[].system,no,keyword (string),
+data_object,externalIds[].value,no,keyword (string),
+data_object,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+data_object,evidenceId,yes,keyword (string),
+data_object,acquisitionId,no,keyword (string),
+data_object,parentDataObjectId,no,keyword (string),
+data_object,role,yes,keyword (string),
+data_object,filename,yes,keyword (string),
+data_object,storageUri,no,keyword (string),
+data_object,mediaType,no,keyword (string),
+data_object,sizeBytes,no,long (integer),
+data_object,hashes,no,nested (array),
+data_object,hashes[].algorithm,no,keyword (string),
+data_object,hashes[].value,no,keyword (string),
+data_object,hashes[].scope,no,keyword (string),
+data_object,hashes[].computedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+data_object,hashes[].computedById,no,keyword (string),
+data_object,originalPath,no,keyword (string),
+data_object,accessClassification,no,keyword (string),
+hash_verification,schemaVersion,yes,keyword (string),
+hash_verification,recordType,yes,keyword (string),
+hash_verification,id,yes,keyword (string),
+hash_verification,caseId,yes,keyword (string),
+hash_verification,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+hash_verification,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+hash_verification,createdById,no,keyword (string),
+hash_verification,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+hash_verification,externalIds,no,nested (array),
+hash_verification,externalIds[].system,no,keyword (string),
+hash_verification,externalIds[].value,no,keyword (string),
+hash_verification,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+hash_verification,dataObjectId,yes,keyword (string),
+hash_verification,algorithm,yes,keyword (string),
+hash_verification,expectedValue,yes,keyword (string),
+hash_verification,computedValue,yes,keyword (string),
+hash_verification,matched,yes,boolean (boolean),
+hash_verification,verifiedAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+hash_verification,verifiedById,no,keyword (string),
+hash_verification,method,no,keyword (string),
+hash_verification,remarks,no,text (string),
+processing_run,schemaVersion,yes,keyword (string),
+processing_run,recordType,yes,keyword (string),
+processing_run,id,yes,keyword (string),
+processing_run,caseId,yes,keyword (string),
+processing_run,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+processing_run,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+processing_run,createdById,no,keyword (string),
+processing_run,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+processing_run,externalIds,no,nested (array),
+processing_run,externalIds[].system,no,keyword (string),
+processing_run,externalIds[].value,no,keyword (string),
+processing_run,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+processing_run,evidenceId,yes,keyword (string),
+processing_run,acquisitionId,no,keyword (string),
+processing_run,tool,yes,object (object),
+processing_run,tool.name,yes,keyword (string),
+processing_run,tool.version,no,keyword (string),
+processing_run,tool.vendor,no,keyword (string),
+processing_run,tool.configuration,no,text (string),
+processing_run,tool.profile,no,keyword (string),
+processing_run,operatorId,no,keyword (string),
+processing_run,status,yes,keyword (string),
+processing_run,startedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+processing_run,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+processing_run,inputDataObjectIds,no,keyword (array),
+processing_run,outputDataObjectIds,no,keyword (array),
+processing_run,logDataObjectId,no,keyword (string),
+processing_run,warnings,no,keyword (array),
+work_item,schemaVersion,yes,keyword (string),
+work_item,recordType,yes,keyword (string),
+work_item,id,yes,keyword (string),
+work_item,caseId,yes,keyword (string),
+work_item,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+work_item,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+work_item,createdById,no,keyword (string),
+work_item,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+work_item,externalIds,no,nested (array),
+work_item,externalIds[].system,no,keyword (string),
+work_item,externalIds[].value,no,keyword (string),
+work_item,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+work_item,subjectType,no,keyword (string),
+work_item,subjectId,no,keyword (string),
+work_item,category,yes,keyword (string),
+work_item,title,yes,text (string),
+work_item,description,no,text (string),
+work_item,priority,no,keyword (string),
+work_item,status,yes,keyword (string),
+work_item,requestedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+work_item,dueAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+work_item,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+work_item,requestedById,no,keyword (string),
+work_item,assignedToId,no,keyword (string),
+workflow_event,schemaVersion,yes,keyword (string),
+workflow_event,recordType,yes,keyword (string),
+workflow_event,id,yes,keyword (string),
+workflow_event,caseId,yes,keyword (string),
+workflow_event,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+workflow_event,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+workflow_event,createdById,no,keyword (string),
+workflow_event,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+workflow_event,externalIds,no,nested (array),
+workflow_event,externalIds[].system,no,keyword (string),
+workflow_event,externalIds[].value,no,keyword (string),
+workflow_event,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+workflow_event,subjectType,yes,keyword (string),
+workflow_event,subjectId,yes,keyword (string),
+workflow_event,eventType,yes,keyword (string),
+workflow_event,occurredAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+workflow_event,actorId,no,keyword (string),
+workflow_event,reason,no,text (string),
+workflow_event,details,no,object (object),
+artifact,schemaVersion,yes,keyword (string),
+artifact,recordType,yes,keyword (string),
+artifact,id,yes,keyword (string),
+artifact,caseId,yes,keyword (string),
+artifact,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+artifact,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+artifact,createdById,no,keyword (string),
+artifact,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+artifact,externalIds,no,nested (array),
+artifact,externalIds[].system,no,keyword (string),
+artifact,externalIds[].value,no,keyword (string),
+artifact,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+artifact,evidenceId,yes,keyword (string),
+artifact,sourceDataObjectId,no,keyword (string),
+artifact,processingRunId,no,keyword (string),
+artifact,artifactType,yes,keyword (string),
+artifact,sourceLocator,yes,object (object),
+artifact,sourceLocator.kind,yes,keyword (string),
+artifact,sourceLocator.path,no,keyword (string),
+artifact,sourceLocator.containerPath,no,keyword (string),
+artifact,sourceLocator.database,no,keyword (string),
+artifact,sourceLocator.table,no,keyword (string),
+artifact,sourceLocator.recordKey,no,keyword (string),
+artifact,sourceLocator.offsetBytes,no,long (integer),
+artifact,sourceLocator.lengthBytes,no,long (integer),
+artifact,sourceLocator.startTime,no,date (string),UTC RFC 3339 timestamp ending in Z
+artifact,sourceLocator.endTime,no,date (string),UTC RFC 3339 timestamp ending in Z
+artifact,sourceLocator.uri,no,keyword (string),
+artifact,sourceLocator.description,no,text (string),
+artifact,timestamps,no,nested (array),
+artifact,timestamps[].name,no,keyword (string),
+artifact,timestamps[].valueUtc,no,date (string),UTC RFC 3339 timestamp ending in Z
+artifact,timestamps[].originalValue,no,keyword (string),
+artifact,timestamps[].originalTimezone,no,keyword (string),
+artifact,timestamps[].precision,no,keyword (string),
+artifact,timestamps[].interpretation,no,text (string),
+artifact,properties,no,object (object),
+artifact,parserRecordId,no,keyword (string),
+artifact,parentArtifactId,no,keyword (string),
+artifact,artifactCategory,no,keyword (string),Primary standardized forensic category. Required for artifact records published with schemaVersion 0.2.0.
+artifact,artifactSubtype,no,keyword (string),Registered forensic subtype; must belong to artifactCategory.
+artifact,file,no,object (object),"Filesystem file, directory, or recovered file properties; original timestamp representations remain in artifact.timestamps."
+artifact,file.name,no,keyword (string),
+artifact,file.path,no,keyword (string),
+artifact,file.extension,no,keyword (string),
+artifact,file.sizeBytes,no,long (integer),
+artifact,file.mediaType,no,keyword (string),
+artifact,file.hash,no,object (object),"Content hashes of this individual file, not implicitly hashes of an evidence device, container or extraction."
+artifact,file.hash.sha256,no,keyword (string),SHA-256 of the logical file bytes represented by this artifact; not the source image unless it is the same byte stream.
+artifact,file.hash.md5,no,keyword (string),MD5 of the logical file bytes; not a substitute for stronger integrity validation.
+artifact,file.createdAt,no,date (string),
+artifact,file.modifiedAt,no,date (string),
+artifact,file.accessedAt,no,date (string),
+artifact,file.isDeleted,no,boolean (boolean),
+artifact,email,no,object (object),Email message or email attachment metadata.
+artifact,email.sender,no,keyword (string),
+artifact,email.to,no,keyword (array),
+artifact,email.cc,no,keyword (array),
+artifact,email.bcc,no,keyword (array),
+artifact,email.subject,no,text (string),
+artifact,email.body,no,text (string),
+artifact,email.internetMessageId,no,keyword (string),
+artifact,email.sentAt,no,date (string),
+artifact,email.receivedAt,no,date (string),
+artifact,email.attachmentNames,no,keyword (array),
+artifact,email.mailbox,no,keyword (string),
+artifact,email.headers,no,object (object),Raw provider-specific headers. Kept opaque; never treated as authoritative normalized fields.
+artifact,message,no,object (object),"Application messages, chats, SMS or MMS."
+artifact,message.platform,no,keyword (string),
+artifact,message.conversationId,no,keyword (string),
+artifact,message.sender,no,keyword (string),
+artifact,message.recipients,no,keyword (array),
+artifact,message.body,no,text (string),
+artifact,message.direction,no,keyword (string),
+artifact,message.sentAt,no,date (string),
+artifact,message.receivedAt,no,date (string),
+artifact,message.isDeleted,no,boolean (boolean),
+artifact,message.attachmentNames,no,keyword (array),
+artifact,browser,no,object (object),"Browser visit, bookmark, download, or search."
+artifact,browser.url,no,keyword (string),
+artifact,browser.title,no,text (string),
+artifact,browser.domain,no,keyword (string),
+artifact,browser.browserName,no,keyword (string),
+artifact,browser.profile,no,keyword (string),
+artifact,browser.visitCount,no,long (integer),
+artifact,browser.visitedAt,no,date (string),
+artifact,browser.referrerUrl,no,keyword (string),
+artifact,browser.downloadPath,no,keyword (string),
+artifact,browser.searchQuery,no,text (string),
+artifact,location,no,object (object),"Geographic observation, not proof that a person was at this location."
+artifact,location.latitude,no,double (number),
+artifact,location.longitude,no,double (number),
+artifact,location.geo,no,geo_point (object),Elasticsearch-ready WGS84 point; must match latitude/longitude when both representations are present.
+artifact,location.geo.lat,no,double (number),
+artifact,location.geo.lon,no,double (number),
+artifact,location.accuracyMeters,no,double (number),
+artifact,location.altitudeMeters,no,double (number),
+artifact,location.recordedAt,no,date (string),
+artifact,location.source,no,keyword (string),
+artifact,call,no,object (object),Call or voicemail metadata; no inference of speaker identity.
+artifact,call.direction,no,keyword (string),
+artifact,call.caller,no,keyword (string),
+artifact,call.callee,no,keyword (string),
+artifact,call.startedAt,no,date (string),
+artifact,call.endedAt,no,date (string),
+artifact,call.durationMilliseconds,no,long (integer),
+artifact,call.status,no,keyword (string),
+artifact,contact,no,object (object),Source-supplied address-book entry; not verified identity.
+artifact,contact.displayName,no,text (string),
+artifact,contact.organizationName,no,text (string),
+artifact,contact.phoneNumbers,no,keyword (array),
+artifact,contact.emailAddresses,no,keyword (array),
+artifact,contact.contactId,no,keyword (string),
+artifact,contact.createdAt,no,date (string),
+artifact,contact.modifiedAt,no,date (string),
+artifact,media,no,object (object),"Image, video, or audio media metadata."
+artifact,media.filename,no,keyword (string),
+artifact,media.mediaType,no,keyword (string),
+artifact,media.durationMilliseconds,no,long (integer),
+artifact,media.widthPixels,no,long (integer),
+artifact,media.heightPixels,no,long (integer),
+artifact,media.capturedAt,no,date (string),
+artifact,media.cameraMake,no,keyword (string),
+artifact,media.cameraModel,no,keyword (string),
+artifact,media.description,no,text (string),
+artifact,system,no,object (object),"Operating-system event, application, and account records."
+artifact,system.eventId,no,keyword (string),
+artifact,system.provider,no,keyword (string),
+artifact,system.computerName,no,keyword (string),
+artifact,system.accountName,no,keyword (string),
+artifact,system.processName,no,keyword (string),
+artifact,system.message,no,text (string),
+artifact,system.occurredAt,no,date (string),
+artifact,system.applicationName,no,keyword (string),
+artifact,system.applicationVersion,no,keyword (string),
+artifact,network,no,object (object),"Network connection, DNS, or Wi-Fi observation."
+artifact,network.sourceIp,no,ip (string),IPv4 or IPv6 textual address
+artifact,network.destinationIp,no,ip (string),
+artifact,network.sourcePort,no,long (integer),
+artifact,network.destinationPort,no,long (integer),
+artifact,network.protocol,no,keyword (string),
+artifact,network.domain,no,keyword (string),
+artifact,network.ssid,no,keyword (string),
+artifact,network.observedAt,no,date (string),
+finding,schemaVersion,yes,keyword (string),
+finding,recordType,yes,keyword (string),
+finding,id,yes,keyword (string),
+finding,caseId,yes,keyword (string),
+finding,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+finding,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+finding,createdById,no,keyword (string),
+finding,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+finding,externalIds,no,nested (array),
+finding,externalIds[].system,no,keyword (string),
+finding,externalIds[].value,no,keyword (string),
+finding,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+finding,title,yes,text (string),
+finding,summary,yes,text (string),
+finding,analysis,no,text (string),
+finding,conclusion,no,text (string),
+finding,status,yes,keyword (string),
+finding,evidenceIds,no,keyword (array),
+finding,artifactIds,no,keyword (array),
+finding,limitations,no,keyword (array),
+finding,authorId,no,keyword (string),
+report,schemaVersion,yes,keyword (string),
+report,recordType,yes,keyword (string),
+report,id,yes,keyword (string),
+report,caseId,yes,keyword (string),
+report,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+report,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+report,createdById,no,keyword (string),
+report,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+report,externalIds,no,nested (array),
+report,externalIds[].system,no,keyword (string),
+report,externalIds[].value,no,keyword (string),
+report,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+report,reportNumber,yes,keyword (string),
+report,title,yes,text (string),
+report,purpose,no,text (string),
+report,requestorId,no,keyword (string),
+report,authorId,no,keyword (string),
+report,status,yes,keyword (string),
+report,version,yes,long (integer),
+report,requestedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+report,issuedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+report,approverId,no,keyword (string),
+report,approvedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+report,methodology,no,text (string),
+report,scope,no,text (string),
+report,limitations,no,keyword (array),
+report,findingIds,no,keyword (array),
+report,disposition,no,text (string),
+report,sourceReportId,no,keyword (string),
+report,finalDocumentObjectId,no,keyword (string),
+citation,schemaVersion,yes,keyword (string),
+citation,recordType,yes,keyword (string),
+citation,id,yes,keyword (string),
+citation,caseId,yes,keyword (string),
+citation,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+citation,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+citation,createdById,no,keyword (string),
+citation,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+citation,externalIds,no,nested (array),
+citation,externalIds[].system,no,keyword (string),
+citation,externalIds[].value,no,keyword (string),
+citation,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+citation,reportId,yes,keyword (string),
+citation,findingId,no,keyword (string),
+citation,artifactId,no,keyword (string),
+citation,evidenceId,no,keyword (string),
+citation,dataObjectId,no,keyword (string),
+citation,locator,no,object (object),
+citation,locator.kind,no,keyword (string),
+citation,locator.path,no,keyword (string),
+citation,locator.containerPath,no,keyword (string),
+citation,locator.database,no,keyword (string),
+citation,locator.table,no,keyword (string),
+citation,locator.recordKey,no,keyword (string),
+citation,locator.offsetBytes,no,long (integer),
+citation,locator.lengthBytes,no,long (integer),
+citation,locator.startTime,no,date (string),UTC RFC 3339 timestamp ending in Z
+citation,locator.endTime,no,date (string),UTC RFC 3339 timestamp ending in Z
+citation,locator.uri,no,keyword (string),
+citation,locator.description,no,text (string),
+citation,description,no,text (string),
+note,schemaVersion,yes,keyword (string),
+note,recordType,yes,keyword (string),
+note,id,yes,keyword (string),
+note,caseId,yes,keyword (string),
+note,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+note,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+note,createdById,no,keyword (string),
+note,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+note,externalIds,no,nested (array),
+note,externalIds[].system,no,keyword (string),
+note,externalIds[].value,no,keyword (string),
+note,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+note,subjectType,yes,keyword (string),
+note,subjectId,yes,keyword (string),
+note,content,yes,text (string),
+note,visibility,no,keyword (string),
+note,authorId,no,keyword (string),
+audit_event,schemaVersion,yes,keyword (string),
+audit_event,recordType,yes,keyword (string),
+audit_event,id,yes,keyword (string),
+audit_event,caseId,yes,keyword (string),
+audit_event,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+audit_event,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+audit_event,createdById,no,keyword (string),
+audit_event,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+audit_event,externalIds,no,nested (array),
+audit_event,externalIds[].system,no,keyword (string),
+audit_event,externalIds[].value,no,keyword (string),
+audit_event,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+audit_event,subjectType,yes,keyword (string),
+audit_event,subjectId,yes,keyword (string),
+audit_event,action,yes,keyword (string),
+audit_event,occurredAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+audit_event,actorId,no,keyword (string),
+audit_event,changeSummary,no,text (string),
+audit_event,changedFields,no,keyword (array),
+audit_event,requestId,no,keyword (string),

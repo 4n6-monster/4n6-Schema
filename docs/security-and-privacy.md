@@ -1,0 +1,35 @@
+# Security, privacy, and evidence integrity
+
+4n6Schema describes *what data looks like*, not *who can access it* or whether it is true.
+
+## Mandatory implementation controls
+
+1. **Least privilege and scoped access** for case records, evidence, reports, and notes.
+2. **Secure transport and storage**, including encryption, secret management, backups,
+   and access logs under the host organization's approved policy.
+3. **Preserved source originals** and documented access to immutable acquisition data.
+4. **Append-only custody/workflow/audit history**, with protected retention and correction
+   events rather than untracked edits.
+5. **Hash verification** over clearly defined byte scopes, with verification failures retained.
+6. **Privacy / minimization** for exports, artifacts containing PII, protected work product,
+   and potentially privileged communications.
+7. **Authority and scope enforcement** in the application workflow; a `warrant` string
+   alone does not determine what a user may lawfully search or disclose.
+8. **Export audit and disclosure profiles** so recipients receive only authorized data.
+9. **Input size and depth limits** when consuming records from untrusted sources.
+10. **Signed or otherwise authenticated transport manifests** when required by policy.
+
+## Model-specific caveats
+
+- `sourceSystem` is an unauthenticated label unless the integration authenticates it.
+- `hashes` are supplied claims; validate against actual byte objects where appropriate.
+- CSV is not inherently safe for spreadsheet rendering: protect against formula execution.
+- `extensions` and `artifact.properties` may contain sensitive data; apply the same controls.
+- An open GitHub issue is public. Do not paste true evidence IDs, case numbers,
+  warrants, witness details, or extraction output into public issues/PRs.
+- The included staging SQL has no row-level-security or production retention policies.
+
+## Future protocol features
+
+Versioned signed exchange manifests, classification / disclosure labels, pseudonymization,
+stronger case-level isolation profiles, and formal audit semantics are planned for consideration.

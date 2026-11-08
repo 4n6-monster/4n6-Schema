@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "authority",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "authorityType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "documentDataObjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "effectiveFrom": {
+      "type": "date"
+    },
+    "expiresAt": {
+      "type": "date"
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "issuingAuthority": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "notes": {
+      "type": "text"
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "referenceNumber": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "restrictions": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "scope": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "signedAt": {
+      "type": "date"
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

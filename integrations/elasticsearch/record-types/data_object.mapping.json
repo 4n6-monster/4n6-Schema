@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "data_object",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "accessClassification": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "acquisitionId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "evidenceId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "filename": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "hashes": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "algorithm": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "scope": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "computedAt": {
+          "type": "date"
+        },
+        "computedById": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "mediaType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "originalPath": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "parentDataObjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "role": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sizeBytes": {
+      "type": "long"
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "storageUri": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

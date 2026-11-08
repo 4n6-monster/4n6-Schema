@@ -1,0 +1,2 @@
+﻿schemaVersion,recordType,id,caseId,createdAt,updatedAt,sourceSystem,assignedToId,category,priority,requestedAt,requestedById,status,subjectId,subjectType,title
+0.1.0,work_item,1c4610ae-0e06-51eb-b933-8481898a2488,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,,shadow-matrix,43dc41d8-0a10-5d81-86d4-17c7815ef688,reporting,normal,2026-11-02T10:15:00Z,5f8887e3-7a96-58a1-9c4c-5b1776f3a796,in_progress,1204717c-02ce-55fb-bfec-065cc524898b,evidence,Prepare examination report for E-001

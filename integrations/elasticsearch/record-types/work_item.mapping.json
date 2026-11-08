@@ -1,0 +1,109 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "work_item",
+    "4n6SchemaDataContract": "0.2.0",
+    "4n6SchemaFieldCatalog": "0.2.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "assignedToId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "category": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "completedAt": {
+      "type": "date"
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "description": {
+      "type": "text"
+    },
+    "dueAt": {
+      "type": "date"
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "priority": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "requestedAt": {
+      "type": "date"
+    },
+    "requestedById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "status": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "subjectId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "subjectType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "title": {
+      "type": "text",
+      "fields": {
+        "keyword": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}
