@@ -2,12 +2,44 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "custody_event",
-    "4n6SchemaDataContract": "0.2.0",
-    "4n6SchemaFieldCatalog": "0.2.0",
+    "4n6SchemaDataContract": "0.3.0",
+    "4n6SchemaFieldCatalog": "0.3.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
   "properties": {
+    "acknowledgment": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "acknowledgedById": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "acknowledgedAt": {
+          "type": "date"
+        },
+        "attestationType": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "documentDataObjectId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "sealCondition": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "reference": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "remarks": {
+          "type": "text"
+        }
+      }
+    },
     "caseId": {
       "type": "keyword",
       "ignore_above": 2048

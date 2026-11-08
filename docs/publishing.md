@@ -1,3 +1,5 @@
+> **Current release:** See [Publishing v0.3.0](publishing-v0.3.md). The commands below document the original v0.2.0 release and are retained for historical context.
+
 # Publish this export to GitHub
 
 The package is a complete **repository folder**. It does not create a remote GitHub

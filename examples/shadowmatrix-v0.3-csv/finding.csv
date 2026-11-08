@@ -1,0 +1,2 @@
+analysis,artifactIds,authorId,caseId,createdAt,evidenceIds,id,recordType,schemaVersion,sourceSystem,status,summary,title
+Record key 42 was parsed from the sample chat database. The timestamp was normalized to UTC.,"[""9a0881ad-a8e4-5fef-a071-5ee3d4c63a5f""]",43dc41d8-0a10-5d81-86d4-17c7815ef688,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,"[""1204717c-02ce-55fb-bfec-065cc524898b""]",f6ec640a-18fc-53a5-8bc2-d88c028788b8,finding,0.3.0,artifact-matrix,draft,A fictional message record was recovered from the example backup.,Demonstration message recovered

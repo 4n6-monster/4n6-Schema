@@ -2,6 +2,15 @@
 
 All noteworthy changes to the 4n6Schema project are documented here.
 
+## [0.3.0] — 2026-11-08
+
+- Adopt all 11 reviewed Shadow Matrix proposals in a versioned independent contract.
+- Add `collection_session` and case-scoped `organization_unit` (19 record types total).
+- Add receipt and nominal capacity, agent/unit references, device type, collection photos, storage projection, documented custody acknowledgment, phase history projections.
+- Extend typed field catalog to 590 paths and generate Elasticsearch maps for 19 record types.
+- Preserve v0.1/v0.2 records; v0.3 fields require v0.3 schemaVersion. Enforce 0.3 artifact taxonomy consistency.
+- Provide 38-record synthetic fixture, migration mappings, original proposal archive, and negative semantic regression tests.
+
 ## [0.2.0] — 2026-11-08
 
 ### Added

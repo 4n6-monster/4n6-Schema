@@ -33,3 +33,12 @@
 
 Versioned signed exchange manifests, classification / disclosure labels, pseudonymization,
 stronger case-level isolation profiles, and formal audit semantics are planned for consideration.
+
+
+## v0.3.0 data protections
+
+- `evidence.currentStorageReference` is a restricted, mutable lookup label. Do not export physical evidence locations, vault/cage details, network paths or credentials by default.
+- `collection_session.location`, case office/laboratory names, actor memberships and authority references may expose sensitive investigative metadata; redact by policy.
+- `custody_event.acknowledgment` is an assertion supported by referenced documents. No built-in signature verification, receipt authentication or nonrepudiation is provided.
+- `work_item.stageEnteredAt` and `phaseEnteredEventId` are projections of `workflow_event`. Protect original workflow histories from destructive edits.
+- Evidence-photo document metadata can contain serial numbers and other personal identifiers. Restrict access to both referenced objects and associated descriptions.

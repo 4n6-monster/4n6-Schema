@@ -20,6 +20,9 @@ case,organization,case.organization,keyword,string,string,one,False,True,False,,
 case,classification,case.classification,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 case,description,case.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 case,leadExaminerId,case.leadExaminerId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+case,caseAgentId,case.caseAgentId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Primary investigative case agent; distinct from lead examiner and createdById.
+case,officeId,case.officeId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current case office organization_unit ID; changes require audit events.
+case,laboratoryId,case.laboratoryId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current assigned laboratory organization_unit ID; distinct from office.
 actor,schemaVersion,actor.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,recordType,actor.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,id,actor.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -36,6 +39,7 @@ actor,displayName,actor.displayName,keyword,string,string,one,True,True,True,,NV
 actor,organization,actor.organization,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,role,actor.role,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,employeeReference,actor.employeeReference,keyword,employee_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+actor,organizationUnitId,actor.organizationUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current case-scoped organization_unit affiliation (not historical staffing).
 authority,schemaVersion,authority.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 authority,recordType,authority.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 authority,id,authority.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -89,11 +93,16 @@ evidence,device.poweredState,evidence.device.poweredState,keyword,controlled_voc
 evidence,device.lockState,evidence.device.lockState,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 evidence,device.condition,evidence.device.condition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 evidence,device.observedTime,evidence.device.observedTime,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+evidence,device.deviceType,evidence.device.deviceType,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"More precise device class, separate from evidence.category."
 evidence,packaging,evidence.packaging,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 evidence,sealIdentifier,evidence.sealIdentifier,keyword,seal_identifier,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 evidence,propertyTag,evidence.propertyTag,keyword,property_tag,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 evidence,condition,evidence.condition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 evidence,assignedExaminerId,evidence.assignedExaminerId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+evidence,collectionSessionId,evidence.collectionSessionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Collection session grouping this item; not an acquisition or a custody event.
+evidence,receivedAt,evidence.receivedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC date/time evidence was accepted into receiving inventory; distinct from collectedAt and documented custody events.
+evidence,nominalCapacityBytes,evidence.nominalCapacityBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,Advertised device/storage capacity in decimal bytes; not acquired image size; preserve original unit in extensions if needed.
+evidence,currentStorageReference,evidence.currentStorageReference,keyword,storage_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Opaque local storage-location key for current display only. Do not place passwords, UNC shares, secret storage paths, or sensitive physical site details in public exports."
 custody_event,schemaVersion,custody_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 custody_event,recordType,custody_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 custody_event,id,custody_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -116,6 +125,14 @@ custody_event,sealIdentifier,custody_event.sealIdentifier,keyword,seal_identifie
 custody_event,documentedById,custody_event.documentedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 custody_event,receiptReference,custody_event.receiptReference,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 custody_event,remarks,custody_event.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+custody_event,acknowledgment,custody_event.acknowledgment,object,custody_acknowledgment,object,one,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Documentary receiving acknowledgment only. Not proof of valid cryptographic signing; refer to separately preserved documentation.
+custody_event,acknowledgment.acknowledgedById,custody_event.acknowledgment.acknowledgedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,"Actor confirming receipt, ideally identical to toActorId for transfers."
+custody_event,acknowledgment.acknowledgedAt,custody_event.acknowledgment.acknowledgedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC time at which receipt acknowledgment was recorded.
+custody_event,acknowledgment.attestationType,custody_event.acknowledgment.attestationType,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Declared method of acknowledging custody (not cryptographic validation).
+custody_event,acknowledgment.documentDataObjectId,custody_event.acknowledgment.documentDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,"Preserved receipt or signature document data_object ID, not raw signature material."
+custody_event,acknowledgment.sealCondition,custody_event.acknowledgment.sealCondition,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Observed seal condition at acknowledgment.
+custody_event,acknowledgment.reference,custody_event.acknowledgment.reference,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Opaque reference to securely retained supporting attestation.
+custody_event,acknowledgment.remarks,custody_event.acknowledgment.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Context and exceptions observed during acknowledgment.
 acquisition,schemaVersion,acquisition.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 acquisition,recordType,acquisition.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 acquisition,id,acquisition.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -171,6 +188,9 @@ data_object,hashes[].computedAt,data_object.hashes[].computedAt,date,utc_datetim
 data_object,hashes[].computedById,data_object.hashes[].computedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 data_object,originalPath,data_object.originalPath,keyword,file_path,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 data_object,accessClassification,data_object.accessClassification,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+data_object,documentationCategory,data_object.documentationCategory,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Documentary photograph purpose. Required when role is documentation_photo.
+data_object,capturedAt,data_object.capturedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),"UTC photograph capture timestamp (if reliably established), distinct from import or record creation."
+data_object,documentationCaption,data_object.documentationCaption,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Caption describing documentary photograph; must not be confused with analysis findings.
 hash_verification,schemaVersion,hash_verification.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,recordType,hash_verification.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,id,hash_verification.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -244,6 +264,10 @@ work_item,dueAt,work_item.dueAt,date,utc_datetime,string,one,False,True,False,da
 work_item,completedAt,work_item.completedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
 work_item,requestedById,work_item.requestedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 work_item,assignedToId,work_item.assignedToId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+work_item,phase,work_item.phase,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Current examination/reporting lifecycle phase; orthogonal to work_item.status. Derived from workflow_event history.
+work_item,stageEnteredAt,work_item.stageEnteredAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC instant the current phase was entered. Read model: derive from canonical workflow_event; do not rewrite old events.
+work_item,phaseEnteredEventId,work_item.phaseEnteredEventId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,workflow_event ID that established the current phase; must reference this work_item.
+work_item,assignedUnitId,work_item.assignedUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Currently assigned case-scoped team or laboratory organization_unit ID.
 workflow_event,schemaVersion,workflow_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 workflow_event,recordType,workflow_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 workflow_event,id,workflow_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -263,6 +287,7 @@ workflow_event,occurredAt,workflow_event.occurredAt,date,utc_datetime,string,one
 workflow_event,actorId,workflow_event.actorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 workflow_event,reason,workflow_event.reason,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 workflow_event,details,workflow_event.details,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+workflow_event,phase,workflow_event.phase,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Phase entered by this event when applicable; append-only authoritative transition detail.
 artifact,schemaVersion,artifact.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,recordType,artifact.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,id,artifact.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -526,3 +551,41 @@ audit_event,actorId,audit_event.actorId,keyword,uuid,string,one,False,True,False
 audit_event,changeSummary,audit_event.changeSummary,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 audit_event,changedFields,audit_event.changedFields,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 audit_event,requestId,audit_event.requestId,keyword,request_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+collection_session,schemaVersion,collection_session.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+collection_session,recordType,collection_session.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+collection_session,id,collection_session.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+collection_session,caseId,collection_session.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+collection_session,createdAt,collection_session.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+collection_session,updatedAt,collection_session.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+collection_session,createdById,collection_session.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+collection_session,sourceSystem,collection_session.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+collection_session,externalIds,collection_session.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+collection_session,externalIds[].system,collection_session.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+collection_session,externalIds[].value,collection_session.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+collection_session,extensions,collection_session.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+collection_session,collectionNumber,collection_session.collectionNumber,keyword,human_identifier,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Human-readable collection session identifier unique within its case.
+collection_session,collectedAt,collection_session.collectedAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC timestamp of collection session start or documented collection instant.
+collection_session,collectorIds,collection_session.collectorIds,keyword,uuid_array,array,many,True,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Actor IDs of personnel participating in collection.
+collection_session,authorityIds,collection_session.authorityIds,keyword,uuid_array,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Case-local legal authority records applicable to this collection session.
+collection_session,evidenceIds,collection_session.evidenceIds,keyword,uuid_array,array,many,True,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Evidence IDs gathered within this collection session.
+collection_session,location,collection_session.location,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Site of collection; potentially sensitive. Redact for untrusted exports.
+collection_session,methods,collection_session.methods,keyword,controlled_vocabulary_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Collection methods used for this session, not legal authority types."
+collection_session,notes,collection_session.notes,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Collection context and exceptions. Prefer separate note records for lengthy material.
+organization_unit,schemaVersion,organization_unit.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+organization_unit,recordType,organization_unit.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+organization_unit,id,organization_unit.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+organization_unit,caseId,organization_unit.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+organization_unit,createdAt,organization_unit.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+organization_unit,updatedAt,organization_unit.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+organization_unit,createdById,organization_unit.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+organization_unit,sourceSystem,organization_unit.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+organization_unit,externalIds,organization_unit.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+organization_unit,externalIds[].system,organization_unit.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+organization_unit,externalIds[].value,organization_unit.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+organization_unit,extensions,organization_unit.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+organization_unit,unitCode,organization_unit.unitCode,keyword,human_identifier,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Case-scoped stable organizational unit code (external systems can use externalIds).
+organization_unit,name,organization_unit.name,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Name of office, laboratory, organization, team or section."
+organization_unit,unitType,organization_unit.unitType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Unit role; office and laboratory remain distinct.
+organization_unit,parentUnitId,organization_unit.parentUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Optional parent organization_unit ID in same case; no cycles.
+organization_unit,activeFrom,organization_unit.activeFrom,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),Effective date/time this unit is known to be active for this case.
+organization_unit,activeUntil,organization_unit.activeUntil,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),Date/time unit became inactive for this case.

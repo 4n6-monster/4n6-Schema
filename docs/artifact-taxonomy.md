@@ -13,7 +13,7 @@ original parser values, an artifact's forensic source locator, or tool provenanc
 
 Each `artifact` still has `artifactType` (original source/parser nomenclature) and
 `properties` (unmodified, opaque source-specific data). For records declaring
-`schemaVersion: "0.2.0"`, `artifactCategory` and `artifactSubtype` become **required**, as does
+`schemaVersion: "0.2.0"` or `schemaVersion: "0.3.0"`, `artifactCategory` and `artifactSubtype` become **required**, as does
 the corresponding category facet. Other category facets may coexist; `artifactCategory`
 selects the *primary* concept, not an exclusive representation.
 
@@ -143,3 +143,8 @@ The field catalogue `docs/artifact-field-catalog.csv` is machine-generated from 
 annotated JSON Schema as `docs/field-types.csv`. See
 [`docs/case-uco-interop.md`](case-uco-interop.md) for **proposed**, unimplemented CASE/UCO
 mapping approaches.
+
+
+## v0.3.0 compatibility
+
+The original 10 categories and 27 subtypes remain unchanged (taxonomy registry version `0.2.0`). The v0.3.0 record contract retains mandatory taxonomy facets on new v0.3 artifact records. New operational `data_object.role=documentation_photo` is **collection documentation**, not an additional parsed `artifact` category.

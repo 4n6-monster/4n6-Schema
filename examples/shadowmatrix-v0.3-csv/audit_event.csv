@@ -1,0 +1,2 @@
+action,actorId,caseId,changeSummary,changedFields,createdAt,id,occurredAt,recordType,schemaVersion,sourceSystem,subjectId,subjectType
+created,43dc41d8-0a10-5d81-86d4-17c7815ef688,f3fcca06-2c56-565a-9edb-81102b225872,Created report draft,"[""title"",""status"",""version""]",2026-11-08T15:00:00Z,ab047b10-608c-51a5-867d-698f64d5f405,2026-11-04T09:10:00Z,audit_event,0.3.0,artifact-matrix,12de8717-0e88-5013-bb00-cbd0a07dbb01,report

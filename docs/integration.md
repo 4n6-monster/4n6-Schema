@@ -124,3 +124,8 @@ For SharePoint, store low-volume artifact metadata (IDs, category, subtype) as
 individual list fields and keep large full-text content/search indices in an
 authorized database/search service. The generated SQL/SharePoint types are
 recommendations for projections, not deployable complete table definitions.
+
+
+## v0.3.0 Shadow Matrix adapter
+
+Use [the v0.3 design guide](shadowmatrix-v0.3.md) and [CSV mapping](shadowmatrix-migration-v0.3.csv). `case.caseAgentId` and `case.officeId` require stable UUID resolution; don't use display-name keys. `evidence.receivedAt` is separate from collection and custody, and nominal device capacity never substitutes for acquired byte count. Migrate `evidence.extensions.shadowmatrix.*` **only** after verifying source semantics and timestamps. Legacy JSONL streams remain accepted. For importers, `organization_unit` and `collection_session` are case-scoped records; source records keep their own local identities.

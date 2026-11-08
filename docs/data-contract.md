@@ -1,4 +1,4 @@
-# Data contract and interoperability rules (v0.2.0)
+# Data contract and interoperability rules (v0.3.0)
 
 This document explains semantics for the normative JSON Schemas in `schema/`.
 In a conflict, the published machine-readable JSON Schema determines **structural**
@@ -6,7 +6,7 @@ validity; this document provides additional **application-level** requirements.
 
 ## 1. Envelope and identity
 
-Every record declares a supported `schemaVersion` (`0.1.0` or `0.2.0`), discriminator `recordType`, stable UUID
+Every record declares a supported `schemaVersion` (`0.1.0`, `0.2.0`, or `0.3.0`), discriminator `recordType`, stable UUID
 `id`, UUID `caseId`, and RFC 3339 UTC `createdAt`. These records are case-scoped by design.
 The `case` record's `id` MUST equal its `caseId`. Identifiers must remain stable across
 imports and exports; maintain tool-specific identifiers in `externalIds`.
@@ -28,7 +28,7 @@ Avoid embedding access tokens, credentials, or actual evidence bytes.
 - JSONL: one individual record per nonempty line, UTF-8.
 - Record type is defined by the constant `recordType` discriminator.
 - Unknown top-level fields fail schema validation unless put under the optional `extensions` object.
-- Current schema IDs use `urn:4n6schema:schema:record:0.2.0` and `urn:4n6schema:schema:bundle:0.2.0`.
+- Current schema IDs use `urn:4n6schema:schema:record:0.3.0` and `urn:4n6schema:schema:bundle:0.3.0`.
   These are identities, not HTTP endpoints. Consumers should resolve packaged schemas locally.
 
 The `--check-references` CLI flag verifies internal links for self-contained exports. Because
@@ -158,3 +158,8 @@ See [Artifact taxonomy](artifact-taxonomy.md) for the controlled vocabulary, tim
 hash meanings, migration examples, and per-field indexing types. The bundled CLI
 `--check-references` includes cross-record and taxonomy consistency validation; the
 standalone `--check-taxonomy` flag supports partial exports.
+
+
+## 11. v0.3.0 collection, organizations, receipt, custody, and workflow
+
+See [the complete operational interoperability specification](shadowmatrix-v0.3.md) and the [proposal migration map](shadowmatrix-migration-v0.3.csv). The v0.3 validator accepts v0.1 and v0.2 records unchanged. New fields and the two new record types are gated to `schemaVersion=0.3.0`. Collection and organizational IDs remain case-local; custody and phase history are append-only events, while current-state references are derived projections.

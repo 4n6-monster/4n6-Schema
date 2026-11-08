@@ -2,13 +2,17 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "work_item",
-    "4n6SchemaDataContract": "0.2.0",
-    "4n6SchemaFieldCatalog": "0.2.0",
+    "4n6SchemaDataContract": "0.3.0",
+    "4n6SchemaFieldCatalog": "0.3.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
   "properties": {
     "assignedToId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "assignedUnitId": {
       "type": "keyword",
       "ignore_above": 2048
     },
@@ -58,6 +62,14 @@
       "type": "keyword",
       "ignore_above": 2048
     },
+    "phase": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "phaseEnteredEventId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "priority": {
       "type": "keyword",
       "ignore_above": 2048
@@ -80,6 +92,9 @@
     "sourceSystem": {
       "type": "keyword",
       "ignore_above": 2048
+    },
+    "stageEnteredAt": {
+      "type": "date"
     },
     "status": {
       "type": "keyword",

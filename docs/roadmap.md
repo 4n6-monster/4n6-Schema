@@ -35,3 +35,10 @@
 - Privacy/classification/export access profiles
 - Community interoperability fixtures for multiple forensic software products
 - Independent review and version 1.0 stabilization criteria
+
+
+## v0.3 — Shadow Matrix operational proposals (shipped as v0.3.0)
+
+- Two new case-scoped record types: `collection_session`, `organization_unit`.
+- Evidence intake/nominal capacity, device subtype, documentation photos, receipt acknowledgments, unit assignments and phase history.
+- Future work: global organizational directory federation, cryptographic custody attestations, access control/retention policy schema, cross-case correlation adapters, verified CASE/UCO export.

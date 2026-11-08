@@ -2,12 +2,16 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "case",
-    "4n6SchemaDataContract": "0.2.0",
-    "4n6SchemaFieldCatalog": "0.2.0",
+    "4n6SchemaDataContract": "0.3.0",
+    "4n6SchemaFieldCatalog": "0.3.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
   "properties": {
+    "caseAgentId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "caseId": {
       "type": "keyword",
       "ignore_above": 2048
@@ -55,7 +59,15 @@
       "type": "keyword",
       "ignore_above": 2048
     },
+    "laboratoryId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "leadExaminerId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "officeId": {
       "type": "keyword",
       "ignore_above": 2048
     },

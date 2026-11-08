@@ -2,8 +2,8 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "evidence",
-    "4n6SchemaDataContract": "0.2.0",
-    "4n6SchemaFieldCatalog": "0.2.0",
+    "4n6SchemaDataContract": "0.3.0",
+    "4n6SchemaFieldCatalog": "0.3.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
@@ -35,6 +35,10 @@
       "type": "keyword",
       "ignore_above": 2048
     },
+    "collectionSessionId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "condition": {
       "type": "text"
     },
@@ -42,6 +46,10 @@
       "type": "date"
     },
     "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "currentStorageReference": {
       "type": "keyword",
       "ignore_above": 2048
     },
@@ -86,6 +94,10 @@
         "observedTime": {
           "type": "keyword",
           "ignore_above": 2048
+        },
+        "deviceType": {
+          "type": "keyword",
+          "ignore_above": 2048
         }
       }
     },
@@ -115,12 +127,18 @@
       "type": "keyword",
       "ignore_above": 2048
     },
+    "nominalCapacityBytes": {
+      "type": "long"
+    },
     "packaging": {
       "type": "text"
     },
     "propertyTag": {
       "type": "keyword",
       "ignore_above": 2048
+    },
+    "receivedAt": {
+      "type": "date"
     },
     "recordType": {
       "type": "keyword",

@@ -1,6 +1,6 @@
-# 4n6Schema field data types — v0.2.0
+# 4n6Schema field data types — v0.3.0
 
-**Status:** Proposed field-typing metadata for the v0.2.0 data contract. The metadata is inspired by **Elastic Common Schema (ECS)** conventions, but is **not ECS conformance** and does not introduce ECS field names.
+**Status:** Proposed field-typing metadata for the v0.3.0 data contract. The metadata is inspired by **Elastic Common Schema (ECS)** conventions, but is **not ECS conformance** and does not introduce ECS field names.
 
 ## Why fields have two kinds of type
 
@@ -26,7 +26,7 @@ For example, a timestamp is exchanged as an RFC 3339 UTC *string* but has logica
 
 - **Authoritative record fields:** `schema/4n6-record.schema.json` (`x-4n6-*` annotations on each field).
 - **Authoritative bundle fields:** `schema/4n6-bundle.schema.json`; record `$defs` are copied verbatim from the individual record schema.
-- **Generated machine-readable registry:** `schema/4n6-field-types.json` (527 full paths across all 17 record types; includes nested paths).
+- **Generated machine-readable registry:** `schema/4n6-field-types.json` (590 full paths across all 19 record types; includes nested paths).
 - **Generated CSV registry:** `docs/field-types.csv` (same paths, useful for SQL, SharePoint, and spreadsheets).
 - **Generated Elasticsearch mappings:** `integrations/elasticsearch/record-types/*.mapping.json`, one per record type.
 
@@ -117,7 +117,7 @@ In SharePoint, prefer Date and Time columns for normalized timestamps, text colu
 
 ## Compatibility
 
-`v0.2.0` adds canonical fields to `artifact` and introduces new schema URNs. The validator accepts both old `0.1.0` records (unchanged) and new `0.2.0` records; the latter require classification fields for artifacts. Older validators cannot be assumed to accept `0.2.0` records. See [Artifact taxonomy](artifact-taxonomy.md). Field type annotations do not prove evidence authenticity, cryptographic correctness, custody completeness, or report sufficiency.
+`v0.2.0` added canonical fields to `artifact` and introduces new schema URNs. The validator accepts both old `0.1.0` records (unchanged) and new `0.2.0` records; the latter require classification fields for artifacts. Older validators cannot be assumed to accept `0.2.0` records. See [Artifact taxonomy](artifact-taxonomy.md). Field type annotations do not prove evidence authenticity, cryptographic correctness, custody completeness, or report sufficiency.
 
 ## References
 
@@ -125,3 +125,8 @@ In SharePoint, prefer Date and Time columns for normalized timestamps, text colu
 - ECS data-type conventions: https://www.elastic.co/docs/reference/ecs/ecs-conventions
 - ECS fields.csv format: https://github.com/elastic/ecs/blob/main/generated/csv/fields.csv
 - JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core
+
+
+## v0.3.0 new semantics
+
+`collection_session.collectorIds` and `organization_unit.parentUnitId` are UUID references (`keyword`); `evidence.receivedAt` and `work_item.stageEnteredAt` are UTC `date`; `evidence.nominalCapacityBytes` is nonnegative `long` in bytes; `custody_event.acknowledgment` is typed `object` with individually typed members. The physical storage reference is an **opaque sensitive keyword** and should be redacted where necessary. See [Shadow Matrix interoperability](shadowmatrix-v0.3.md).

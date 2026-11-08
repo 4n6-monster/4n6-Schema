@@ -20,6 +20,9 @@ case,organization,no,keyword (string),
 case,classification,no,keyword (string),
 case,description,no,text (string),
 case,leadExaminerId,no,keyword (string),
+case,caseAgentId,no,keyword (string),Primary investigative case agent; distinct from lead examiner and createdById.
+case,officeId,no,keyword (string),Current case office organization_unit ID; changes require audit events.
+case,laboratoryId,no,keyword (string),Current assigned laboratory organization_unit ID; distinct from office.
 actor,schemaVersion,yes,keyword (string),
 actor,recordType,yes,keyword (string),
 actor,id,yes,keyword (string),
@@ -36,6 +39,7 @@ actor,displayName,yes,keyword (string),
 actor,organization,no,keyword (string),
 actor,role,no,keyword (string),
 actor,employeeReference,no,keyword (string),
+actor,organizationUnitId,no,keyword (string),Current case-scoped organization_unit affiliation (not historical staffing).
 authority,schemaVersion,yes,keyword (string),
 authority,recordType,yes,keyword (string),
 authority,id,yes,keyword (string),
@@ -89,11 +93,16 @@ evidence,device.poweredState,no,keyword (string),
 evidence,device.lockState,no,keyword (string),
 evidence,device.condition,no,text (string),
 evidence,device.observedTime,no,keyword (string),
+evidence,device.deviceType,no,keyword (string),"More precise device class, separate from evidence.category."
 evidence,packaging,no,text (string),
 evidence,sealIdentifier,no,keyword (string),
 evidence,propertyTag,no,keyword (string),
 evidence,condition,no,text (string),
 evidence,assignedExaminerId,no,keyword (string),
+evidence,collectionSessionId,no,keyword (string),Collection session grouping this item; not an acquisition or a custody event.
+evidence,receivedAt,no,date (string),UTC date/time evidence was accepted into receiving inventory; distinct from collectedAt and documented custody events.
+evidence,nominalCapacityBytes,no,long (integer),Advertised device/storage capacity in decimal bytes; not acquired image size; preserve original unit in extensions if needed.
+evidence,currentStorageReference,no,keyword (string),"Opaque local storage-location key for current display only. Do not place passwords, UNC shares, secret storage paths, or sensitive physical site details in public exports."
 custody_event,schemaVersion,yes,keyword (string),
 custody_event,recordType,yes,keyword (string),
 custody_event,id,yes,keyword (string),
@@ -116,6 +125,14 @@ custody_event,sealIdentifier,no,keyword (string),
 custody_event,documentedById,no,keyword (string),
 custody_event,receiptReference,no,keyword (string),
 custody_event,remarks,no,text (string),
+custody_event,acknowledgment,no,object (object),Documentary receiving acknowledgment only. Not proof of valid cryptographic signing; refer to separately preserved documentation.
+custody_event,acknowledgment.acknowledgedById,no,keyword (string),"Actor confirming receipt, ideally identical to toActorId for transfers."
+custody_event,acknowledgment.acknowledgedAt,no,date (string),UTC time at which receipt acknowledgment was recorded.
+custody_event,acknowledgment.attestationType,no,keyword (string),Declared method of acknowledging custody (not cryptographic validation).
+custody_event,acknowledgment.documentDataObjectId,no,keyword (string),"Preserved receipt or signature document data_object ID, not raw signature material."
+custody_event,acknowledgment.sealCondition,no,keyword (string),Observed seal condition at acknowledgment.
+custody_event,acknowledgment.reference,no,keyword (string),Opaque reference to securely retained supporting attestation.
+custody_event,acknowledgment.remarks,no,text (string),Context and exceptions observed during acknowledgment.
 acquisition,schemaVersion,yes,keyword (string),
 acquisition,recordType,yes,keyword (string),
 acquisition,id,yes,keyword (string),
@@ -171,6 +188,9 @@ data_object,hashes[].computedAt,no,date (string),UTC RFC 3339 timestamp ending i
 data_object,hashes[].computedById,no,keyword (string),
 data_object,originalPath,no,keyword (string),
 data_object,accessClassification,no,keyword (string),
+data_object,documentationCategory,no,keyword (string),Documentary photograph purpose. Required when role is documentation_photo.
+data_object,capturedAt,no,date (string),"UTC photograph capture timestamp (if reliably established), distinct from import or record creation."
+data_object,documentationCaption,no,text (string),Caption describing documentary photograph; must not be confused with analysis findings.
 hash_verification,schemaVersion,yes,keyword (string),
 hash_verification,recordType,yes,keyword (string),
 hash_verification,id,yes,keyword (string),
@@ -244,6 +264,10 @@ work_item,dueAt,no,date (string),UTC RFC 3339 timestamp ending in Z
 work_item,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
 work_item,requestedById,no,keyword (string),
 work_item,assignedToId,no,keyword (string),
+work_item,phase,no,keyword (string),Current examination/reporting lifecycle phase; orthogonal to work_item.status. Derived from workflow_event history.
+work_item,stageEnteredAt,no,date (string),UTC instant the current phase was entered. Read model: derive from canonical workflow_event; do not rewrite old events.
+work_item,phaseEnteredEventId,no,keyword (string),workflow_event ID that established the current phase; must reference this work_item.
+work_item,assignedUnitId,no,keyword (string),Currently assigned case-scoped team or laboratory organization_unit ID.
 workflow_event,schemaVersion,yes,keyword (string),
 workflow_event,recordType,yes,keyword (string),
 workflow_event,id,yes,keyword (string),
@@ -263,6 +287,7 @@ workflow_event,occurredAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
 workflow_event,actorId,no,keyword (string),
 workflow_event,reason,no,text (string),
 workflow_event,details,no,object (object),
+workflow_event,phase,no,keyword (string),Phase entered by this event when applicable; append-only authoritative transition detail.
 artifact,schemaVersion,yes,keyword (string),
 artifact,recordType,yes,keyword (string),
 artifact,id,yes,keyword (string),
@@ -526,3 +551,41 @@ audit_event,actorId,no,keyword (string),
 audit_event,changeSummary,no,text (string),
 audit_event,changedFields,no,keyword (array),
 audit_event,requestId,no,keyword (string),
+collection_session,schemaVersion,yes,keyword (string),
+collection_session,recordType,yes,keyword (string),
+collection_session,id,yes,keyword (string),
+collection_session,caseId,yes,keyword (string),
+collection_session,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+collection_session,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+collection_session,createdById,no,keyword (string),
+collection_session,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+collection_session,externalIds,no,nested (array),
+collection_session,externalIds[].system,no,keyword (string),
+collection_session,externalIds[].value,no,keyword (string),
+collection_session,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+collection_session,collectionNumber,yes,keyword (string),Human-readable collection session identifier unique within its case.
+collection_session,collectedAt,yes,date (string),UTC timestamp of collection session start or documented collection instant.
+collection_session,collectorIds,yes,keyword (array),Actor IDs of personnel participating in collection.
+collection_session,authorityIds,no,keyword (array),Case-local legal authority records applicable to this collection session.
+collection_session,evidenceIds,yes,keyword (array),Evidence IDs gathered within this collection session.
+collection_session,location,no,text (string),Site of collection; potentially sensitive. Redact for untrusted exports.
+collection_session,methods,no,keyword (array),"Collection methods used for this session, not legal authority types."
+collection_session,notes,no,text (string),Collection context and exceptions. Prefer separate note records for lengthy material.
+organization_unit,schemaVersion,yes,keyword (string),
+organization_unit,recordType,yes,keyword (string),
+organization_unit,id,yes,keyword (string),
+organization_unit,caseId,yes,keyword (string),
+organization_unit,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+organization_unit,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+organization_unit,createdById,no,keyword (string),
+organization_unit,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+organization_unit,externalIds,no,nested (array),
+organization_unit,externalIds[].system,no,keyword (string),
+organization_unit,externalIds[].value,no,keyword (string),
+organization_unit,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+organization_unit,unitCode,yes,keyword (string),Case-scoped stable organizational unit code (external systems can use externalIds).
+organization_unit,name,yes,keyword (string),"Name of office, laboratory, organization, team or section."
+organization_unit,unitType,yes,keyword (string),Unit role; office and laboratory remain distinct.
+organization_unit,parentUnitId,no,keyword (string),Optional parent organization_unit ID in same case; no cycles.
+organization_unit,activeFrom,no,date (string),Effective date/time this unit is known to be active for this case.
+organization_unit,activeUntil,no,date (string),Date/time unit became inactive for this case.
