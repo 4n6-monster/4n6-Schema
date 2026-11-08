@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate 4n6Schema v0.2.0 JSON record, JSON bundle, or JSONL files.
+"""Validate 4n6Schema v0.3.0 JSON record, JSON bundle, or JSONL files.
 
 External foreign keys are valid for single-record transport. Optional
 --check-references requires an export with all referenced records present.
@@ -24,15 +24,16 @@ BUNDLE_SCHEMA = ROOT / "schema" / "4n6-bundle.schema.json"
 # Relationship policy lives here rather than relying on suffix heuristics.
 # A field not listed below might be an external identifier, not a GUID reference.
 REFERENCE_FIELDS: dict[str, dict[str, str]] = {
-    "case": {"leadExaminerId": "actor"},
+    "case": {"leadExaminerId": "actor", "caseAgentId": "actor", "officeId": "organization_unit", "laboratoryId": "organization_unit"},
+    "actor": {"organizationUnitId": "organization_unit"},
     "authority": {"documentDataObjectId": "data_object"},
-    "evidence": {"collectedById": "actor", "assignedExaminerId": "actor", "authorityIds": "authority"},
+    "evidence": {"collectedById": "actor", "assignedExaminerId": "actor", "authorityIds": "authority", "collectionSessionId": "collection_session"},
     "custody_event": {"evidenceId": "evidence", "fromActorId": "actor", "toActorId": "actor", "documentedById": "actor"},
     "acquisition": {"evidenceId": "evidence", "authorityId": "authority", "operatorId": "actor"},
     "data_object": {"evidenceId": "evidence", "acquisitionId": "acquisition", "parentDataObjectId": "data_object"},
     "hash_verification": {"dataObjectId": "data_object", "verifiedById": "actor"},
     "processing_run": {"evidenceId": "evidence", "acquisitionId": "acquisition", "operatorId": "actor", "inputDataObjectIds": "data_object", "outputDataObjectIds": "data_object", "logDataObjectId": "data_object"},
-    "work_item": {"requestedById": "actor", "assignedToId": "actor"},
+    "work_item": {"requestedById": "actor", "assignedToId": "actor", "assignedUnitId": "organization_unit", "phaseEnteredEventId": "workflow_event"},
     "workflow_event": {"actorId": "actor"},
     "artifact": {"evidenceId": "evidence", "sourceDataObjectId": "data_object", "processingRunId": "processing_run", "parentArtifactId": "artifact"},
     "finding": {"evidenceIds": "evidence", "artifactIds": "artifact", "authorId": "actor"},
@@ -40,6 +41,8 @@ REFERENCE_FIELDS: dict[str, dict[str, str]] = {
     "citation": {"reportId": "report", "findingId": "finding", "artifactId": "artifact", "evidenceId": "evidence", "dataObjectId": "data_object"},
     "note": {"authorId": "actor"},
     "audit_event": {"actorId": "actor"},
+    "collection_session": {"collectorIds": "actor", "authorityIds": "authority", "evidenceIds": "evidence"},
+    "organization_unit": {"parentUnitId": "organization_unit"},
 }
 DYNAMIC_SUBJECT_TYPES = ("work_item", "workflow_event", "note", "audit_event")
 
@@ -116,6 +119,40 @@ def validate_references(records: list[dict[str, Any]]) -> list[str]:
                 _ref(errors, by_id, record, field, target, target_type)
         if record_type in DYNAMIC_SUBJECT_TYPES and "subjectId" in record:
             _ref(errors, by_id, record, "subjectId", record["subjectId"], record.get("subjectType"))
+        # Nested custody acknowledgments refer to preserved actors and documents.
+        if record_type == "custody_event" and record.get("acknowledgment"):
+            ack = record["acknowledgment"]
+            _ref(errors, by_id, record, "acknowledgment.acknowledgedById", ack["acknowledgedById"], "actor")
+            if ack.get("documentDataObjectId"):
+                _ref(errors, by_id, record, "acknowledgment.documentDataObjectId", ack["documentDataObjectId"], "data_object")
+            if record.get("toActorId") and record["toActorId"] != ack["acknowledgedById"]:
+                errors.append(f"{rid}: acknowledgment.acknowledgedById must match custody_event.toActorId when supplied")
+        # Read-model phase snapshots refer to the transition that established them.
+        if record_type == "work_item" and record.get("phaseEnteredEventId"):
+            event = by_id.get(record["phaseEnteredEventId"])
+            if event and event.get("recordType") == "workflow_event":
+                if event.get("subjectType") != "work_item" or event.get("subjectId") != rid:
+                    errors.append(f"{rid}: phaseEnteredEventId must identify a workflow_event for this work_item")
+                if event.get("phase") != record.get("phase"):
+                    errors.append(f"{rid}: work_item.phase must match referenced workflow_event.phase")
+                if event.get("occurredAt") != record.get("stageEnteredAt"):
+                    errors.append(f"{rid}: stageEnteredAt must match referenced workflow_event.occurredAt")
+        if record_type == "collection_session":
+            for evidence_id in record["evidenceIds"]:
+                target = by_id.get(evidence_id)
+                if target and target.get("recordType") == "evidence":
+                    other_session = target.get("collectionSessionId")
+                    if other_session is not None and other_session != rid:
+                        errors.append(f"{rid}: evidence {evidence_id} points to a different collectionSessionId")
+        if record_type == "evidence" and record.get("collectionSessionId"):
+            session = by_id.get(record["collectionSessionId"])
+            if session and session.get("recordType") == "collection_session" and rid not in session.get("evidenceIds", []):
+                errors.append(f"{rid}: collectionSessionId does not list this evidence in evidenceIds")
+        if record_type == "case":
+            for field, unit_type in (("officeId", "office"), ("laboratoryId", "laboratory")):
+                unit = by_id.get(record.get(field))
+                if unit and unit.get("recordType") == "organization_unit" and unit.get("unitType") != unit_type:
+                    errors.append(f"{rid}: {field} must reference organization_unit.unitType {unit_type}")
         # Evidence lineage checks prevent a structurally valid record from
         # accidentally attributing bytes/artifacts to the wrong evidence item.
         expected_evidence = record.get("evidenceId")
@@ -140,6 +177,19 @@ def validate_references(records: list[dict[str, Any]]) -> list[str]:
                 target = by_id.get(record.get(field))
                 if target and target["recordType"] == target_type and target.get("evidenceId") != record["evidenceId"]:
                     errors.append(f"{rid}: {field} belongs to another evidence item")
+    # Parent organizational hierarchy must be acyclic and case-scoped.
+    for record in records:
+        if record["recordType"] != "organization_unit":
+            continue
+        seen: set[str] = set()
+        current = record
+        while current and current.get("recordType") == "organization_unit":
+            cid = current["id"]
+            if cid in seen:
+                errors.append(f"{record['id']}: organization_unit parent hierarchy contains a cycle")
+                break
+            seen.add(cid)
+            current = by_id.get(current.get("parentUnitId"))
     return errors
 
 

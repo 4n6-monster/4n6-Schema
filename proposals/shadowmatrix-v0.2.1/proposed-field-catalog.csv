@@ -1,0 +1,12 @@
+Proposal,Priority,Target,x-4n6-type,CurrentExtension,Meaning
+SM-01,P0,collection_session,object,shadowmatrix.collectionRecordId,Collection grouping record with collector and evidence IDs
+SM-02,P1,evidence.receivedAt,date,shadowmatrix.receivedAt,Receipt timestamp (distinct from collection)
+SM-03,P1,evidence.nominalCapacityBytes,long,shadowmatrix.capacityBytes,"Nominal capacity, not acquired image bytes"
+SM-04,P1,work_item.phase,keyword,shadowmatrix.examinationStatus,Granular examination lifecycle phase
+SM-05,P1,case.caseAgentId,keyword,shadowmatrix.caseAgentId,Investigative agent actor UUID
+SM-06,P1,organization_unit,object,shadowmatrix.office;shadowmatrix.lab,Office and laboratory directory/assignment
+SM-07,P2,evidence.device.deviceType,keyword,shadowmatrix.evidenceType,Device subtype
+SM-08,P2,data_object.documentationCategory,keyword,shadowmatrix.photoCategory,Photographic documentation category
+SM-09,P2,evidence.currentStorageReference,keyword,shadowmatrix.storageReference,Physical/logical storage location
+SM-10,P2,custody_event.acknowledgment,object,,Signed custody acknowledgment record
+SM-11,P2,work_item.stageEnteredAt,date,shadowmatrix.startedProcessingAt;shadowmatrix.startedReportingAt,Current phase timestamp

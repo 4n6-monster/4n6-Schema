@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:4n6schema:schema:bundle:0.2.0",
-  "title": "4n6Schema Exchange Bundle v0.2.0",
+  "$id": "urn:4n6schema:schema:bundle:0.3.0",
+  "title": "4n6Schema Exchange Bundle v0.3.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,7 +16,8 @@
       "x-4n6-semantic-type": "schema_version",
       "enum": [
         "0.1.0",
-        "0.2.0"
+        "0.2.0",
+        "0.3.0"
       ],
       "type": "string"
     },
@@ -92,6 +93,12 @@
           },
           {
             "$ref": "#/$defs/audit_event"
+          },
+          {
+            "$ref": "#/$defs/collection_session"
+          },
+          {
+            "$ref": "#/$defs/organization_unit"
           }
         ]
       },
@@ -330,6 +337,26 @@
           "type": "string",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "string"
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "More precise device class, separate from evidence.category.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary",
+          "enum": [
+            "smartphone",
+            "feature_phone",
+            "tablet",
+            "desktop",
+            "laptop",
+            "server",
+            "wearable",
+            "storage_drive",
+            "camera",
+            "network_equipment",
+            "other",
+            "unknown"
+          ]
         }
       },
       "additionalProperties": false
@@ -478,7 +505,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -604,6 +632,27 @@
           "format": "uuid",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "uuid"
+        },
+        "caseAgentId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Primary investigative case agent; distinct from lead examiner and createdById.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "officeId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Current case office organization_unit ID; changes require audit events.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "laboratoryId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Current assigned laboratory organization_unit ID; distinct from office.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
         }
       },
       "required": [
@@ -617,7 +666,45 @@
         "status"
       ],
       "additionalProperties": false,
-      "description": "Investigation/case root. caseId must equal id."
+      "description": "Investigation/case root. caseId must equal id.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "caseAgentId"
+                  ]
+                },
+                {
+                  "required": [
+                    "officeId"
+                  ]
+                },
+                {
+                  "required": [
+                    "laboratoryId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "actor": {
       "type": "object",
@@ -627,7 +714,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -715,6 +803,13 @@
           "type": "string",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "employee_reference"
+        },
+        "organizationUnitId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Current case-scoped organization_unit affiliation (not historical staffing).",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
         }
       },
       "required": [
@@ -726,7 +821,35 @@
         "displayName"
       ],
       "additionalProperties": false,
-      "description": "Person or service account with a stable identity."
+      "description": "Person or service account with a stable identity.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "organizationUnitId"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "authority": {
       "type": "object",
@@ -736,7 +859,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -902,7 +1026,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1071,6 +1196,37 @@
           "format": "uuid",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "uuid"
+        },
+        "collectionSessionId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Collection session grouping this item; not an acquisition or a custody event.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC date/time evidence was accepted into receiving inventory; distinct from collectedAt and documented custody events.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "nominalCapacityBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807,
+          "description": "Advertised device/storage capacity in decimal bytes; not acquired image size; preserve original unit in extensions if needed.",
+          "x-4n6-type": "long",
+          "x-4n6-semantic-type": "byte_count",
+          "x-4n6-unit": "byte"
+        },
+        "currentStorageReference": {
+          "type": "string",
+          "description": "Opaque local storage-location key for current display only. Do not place passwords, UNC shares, secret storage paths, or sensitive physical site details in public exports.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "storage_reference",
+          "x-4n6-privacy": "restricted"
         }
       },
       "required": [
@@ -1084,7 +1240,76 @@
         "category"
       ],
       "additionalProperties": false,
-      "description": "Logical item in evidence inventory; does not itself imply a hashable byte sequence."
+      "description": "Logical item in evidence inventory; does not itself imply a hashable byte sequence.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "collectionSessionId"
+                  ]
+                },
+                {
+                  "required": [
+                    "receivedAt"
+                  ]
+                },
+                {
+                  "required": [
+                    "nominalCapacityBytes"
+                  ]
+                },
+                {
+                  "required": [
+                    "currentStorageReference"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "properties": {
+              "device": {
+                "not": {
+                  "required": [
+                    "deviceType"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "custody_event": {
       "type": "object",
@@ -1094,7 +1319,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1231,6 +1457,79 @@
           "type": "string",
           "x-4n6-type": "text",
           "x-4n6-semantic-type": "narrative"
+        },
+        "acknowledgment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "acknowledgedById",
+            "acknowledgedAt"
+          ],
+          "description": "Documentary receiving acknowledgment only. Not proof of valid cryptographic signing; refer to separately preserved documentation.",
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "custody_acknowledgment",
+          "properties": {
+            "acknowledgedById": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Actor confirming receipt, ideally identical to toActorId for transfers.",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "uuid"
+            },
+            "acknowledgedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$",
+              "description": "UTC time at which receipt acknowledgment was recorded.",
+              "x-4n6-type": "date",
+              "x-4n6-semantic-type": "utc_datetime"
+            },
+            "attestationType": {
+              "type": "string",
+              "description": "Declared method of acknowledging custody (not cryptographic validation).",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "controlled_vocabulary",
+              "enum": [
+                "handwritten_signature",
+                "digital_signature",
+                "verbal",
+                "electronic_confirmation",
+                "other"
+              ]
+            },
+            "documentDataObjectId": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Preserved receipt or signature document data_object ID, not raw signature material.",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "uuid"
+            },
+            "sealCondition": {
+              "type": "string",
+              "description": "Observed seal condition at acknowledgment.",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "controlled_vocabulary",
+              "enum": [
+                "intact",
+                "broken",
+                "missing",
+                "not_applicable",
+                "unknown"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "description": "Opaque reference to securely retained supporting attestation.",
+              "x-4n6-type": "keyword",
+              "x-4n6-semantic-type": "string"
+            },
+            "remarks": {
+              "type": "string",
+              "description": "Context and exceptions observed during acknowledgment.",
+              "x-4n6-type": "text",
+              "x-4n6-semantic-type": "narrative"
+            }
+          }
         }
       },
       "required": [
@@ -1244,7 +1543,35 @@
         "eventAt"
       ],
       "additionalProperties": false,
-      "description": "Append-only chain-of-custody transaction; retain historical transfers."
+      "description": "Append-only chain-of-custody transaction; retain historical transfers.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "acknowledgment"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "acquisition": {
       "type": "object",
@@ -1254,7 +1581,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1424,7 +1752,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1520,7 +1849,8 @@
             "derived_export",
             "tool_log",
             "report_attachment",
-            "other"
+            "other",
+            "documentation_photo"
           ],
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "controlled_vocabulary"
@@ -1565,6 +1895,36 @@
           "type": "string",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "string"
+        },
+        "documentationCategory": {
+          "type": "string",
+          "description": "Documentary photograph purpose. Required when role is documentation_photo.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary",
+          "enum": [
+            "front",
+            "back",
+            "identifier",
+            "condition",
+            "packaging",
+            "seal",
+            "scene",
+            "other"
+          ]
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC photograph capture timestamp (if reliably established), distinct from import or record creation.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "documentationCaption": {
+          "type": "string",
+          "description": "Caption describing documentary photograph; must not be confused with analysis findings.",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
         }
       },
       "required": [
@@ -1578,7 +1938,98 @@
         "filename"
       ],
       "additionalProperties": false,
-      "description": "Actual byte object; hash values must refer to these bytes, not the abstract evidence item."
+      "description": "Actual byte object; hash values must refer to these bytes, not the abstract evidence item.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "documentationCategory"
+                  ]
+                },
+                {
+                  "required": [
+                    "capturedAt"
+                  ]
+                },
+                {
+                  "required": [
+                    "documentationCaption"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "documentation_photo"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "documentationCategory"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": "0.3.0"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "documentationCategory"
+                ]
+              },
+              {
+                "required": [
+                  "capturedAt"
+                ]
+              },
+              {
+                "required": [
+                  "documentationCaption"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "role": {
+                "const": "documentation_photo"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          }
+        }
+      ]
     },
     "hash_verification": {
       "type": "object",
@@ -1588,7 +2039,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1739,7 +2191,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -1913,7 +2366,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -2083,6 +2537,40 @@
           "format": "uuid",
           "x-4n6-type": "keyword",
           "x-4n6-semantic-type": "uuid"
+        },
+        "phase": {
+          "type": "string",
+          "description": "Current examination/reporting lifecycle phase; orthogonal to work_item.status. Derived from workflow_event history.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary",
+          "enum": [
+            "pending",
+            "examination",
+            "reporting",
+            "completed"
+          ]
+        },
+        "stageEnteredAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC instant the current phase was entered. Read model: derive from canonical workflow_event; do not rewrite old events.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "phaseEnteredEventId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workflow_event ID that established the current phase; must reference this work_item.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "assignedUnitId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Currently assigned case-scoped team or laboratory organization_unit ID.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
         }
       },
       "required": [
@@ -2096,7 +2584,75 @@
         "status"
       ],
       "additionalProperties": false,
-      "description": "Assignment or requested task; may link to case, evidence, or a report."
+      "description": "Assignment or requested task; may link to case, evidence, or a report.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "phase"
+                  ]
+                },
+                {
+                  "required": [
+                    "stageEnteredAt"
+                  ]
+                },
+                {
+                  "required": [
+                    "phaseEnteredEventId"
+                  ]
+                },
+                {
+                  "required": [
+                    "assignedUnitId"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "stageEnteredAt"
+            ]
+          },
+          "then": {
+            "required": [
+              "phase"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "phaseEnteredEventId"
+            ]
+          },
+          "then": {
+            "required": [
+              "phase",
+              "stageEnteredAt"
+            ]
+          }
+        }
+      ]
     },
     "workflow_event": {
       "type": "object",
@@ -2106,7 +2662,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -2236,6 +2793,18 @@
           "x-4n6-type": "object",
           "x-4n6-semantic-type": "opaque_json",
           "x-4n6-index": false
+        },
+        "phase": {
+          "type": "string",
+          "description": "Phase entered by this event when applicable; append-only authoritative transition detail.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary",
+          "enum": [
+            "pending",
+            "examination",
+            "reporting",
+            "completed"
+          ]
         }
       },
       "required": [
@@ -2250,7 +2819,35 @@
         "occurredAt"
       ],
       "additionalProperties": false,
-      "description": "Append-only operational milestone; use to compute Shadow Matrix stage dates."
+      "description": "Append-only operational milestone; use to compute Shadow Matrix stage dates.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schemaVersion": {
+                "enum": [
+                  "0.1.0",
+                  "0.2.0"
+                ]
+              }
+            },
+            "required": [
+              "schemaVersion"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "phase"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "artifact": {
       "type": "object",
@@ -2260,7 +2857,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -3112,7 +3710,10 @@
           "if": {
             "properties": {
               "schemaVersion": {
-                "const": "0.2.0"
+                "enum": [
+                  "0.2.0",
+                  "0.3.0"
+                ]
               }
             },
             "required": [
@@ -3393,7 +3994,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -3547,7 +4149,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -3759,7 +4362,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -3904,7 +4508,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -4034,7 +4639,8 @@
           "x-4n6-semantic-type": "schema_version",
           "enum": [
             "0.1.0",
-            "0.2.0"
+            "0.2.0",
+            "0.3.0"
           ],
           "type": "string"
         },
@@ -4174,6 +4780,314 @@
       ],
       "additionalProperties": false,
       "description": "Append-only application audit record (not equivalent to a cryptographic tamper-proof audit log)."
+    },
+    "collection_session": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.3.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "collection_session",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "collectionNumber": {
+          "type": "string",
+          "description": "Human-readable collection session identifier unique within its case.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "human_identifier"
+        },
+        "collectedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC timestamp of collection session start or documented collection instant.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "collectorIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Actor IDs of personnel participating in collection.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid_array",
+          "minItems": 1
+        },
+        "authorityIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Case-local legal authority records applicable to this collection session.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid_array"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "description": "Evidence IDs gathered within this collection session.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid_array",
+          "minItems": 1
+        },
+        "location": {
+          "type": "string",
+          "description": "Site of collection; potentially sensitive. Redact for untrusted exports.",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        },
+        "methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "seized",
+              "submitted",
+              "provided",
+              "remotely_collected",
+              "identified",
+              "other"
+            ]
+          },
+          "description": "Collection methods used for this session, not legal authority types.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary_array"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Collection context and exceptions. Prefer separate note records for lengthy material.",
+          "x-4n6-type": "text",
+          "x-4n6-semantic-type": "narrative"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "collectionNumber",
+        "collectedAt",
+        "collectorIds",
+        "evidenceIds"
+      ],
+      "additionalProperties": false,
+      "description": "Investigation/case root. caseId must equal id."
+    },
+    "organization_unit": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "schema_version",
+          "enum": [
+            "0.3.0"
+          ],
+          "type": "string"
+        },
+        "recordType": {
+          "const": "organization_unit",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "record_type"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "caseId": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "UTC RFC 3339 timestamp ending in Z",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "createdById": {
+          "type": "string",
+          "format": "uuid",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "sourceSystem": {
+          "type": "string",
+          "description": "System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "system_name"
+        },
+        "externalIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/externalId"
+          },
+          "x-4n6-type": "nested",
+          "x-4n6-semantic-type": "object_array"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Vendor- or organization-prefixed keys only (e.g. org.example.attribute).",
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)+$": {}
+          },
+          "additionalProperties": false,
+          "x-4n6-type": "object",
+          "x-4n6-semantic-type": "opaque_json",
+          "x-4n6-index": false
+        },
+        "unitCode": {
+          "type": "string",
+          "description": "Case-scoped stable organizational unit code (external systems can use externalIds).",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "human_identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of office, laboratory, organization, team or section.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "string"
+        },
+        "unitType": {
+          "type": "string",
+          "description": "Unit role; office and laboratory remain distinct.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "controlled_vocabulary",
+          "enum": [
+            "organization",
+            "office",
+            "laboratory",
+            "division",
+            "section",
+            "team",
+            "other"
+          ]
+        },
+        "parentUnitId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Optional parent organization_unit ID in same case; no cycles.",
+          "x-4n6-type": "keyword",
+          "x-4n6-semantic-type": "uuid"
+        },
+        "activeFrom": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "Effective date/time this unit is known to be active for this case.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        },
+        "activeUntil": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$",
+          "description": "Date/time unit became inactive for this case.",
+          "x-4n6-type": "date",
+          "x-4n6-semantic-type": "utc_datetime"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "recordType",
+        "id",
+        "caseId",
+        "createdAt",
+        "unitCode",
+        "name",
+        "unitType"
+      ],
+      "additionalProperties": false,
+      "description": "Investigation/case root. caseId must equal id."
     }
   },
   "description": " Field-level x-4n6-type annotations describe logical indexing and mapping types, not additional JSON Schema validation keywords."

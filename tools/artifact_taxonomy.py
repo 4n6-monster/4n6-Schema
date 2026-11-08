@@ -56,8 +56,8 @@ def validate_taxonomy_records(records: list[dict]) -> list[str]:
         rid=record.get('id','unknown')
         category=record.get('artifactCategory')
         subtype=record.get('artifactSubtype')
-        if record.get('schemaVersion')=='0.2.0' and (not category or not subtype):
-            errors.append(f'{rid}: v0.2 artifact must have artifactCategory and artifactSubtype')
+        if record.get('schemaVersion') in ('0.2.0','0.3.0') and (not category or not subtype):
+            errors.append(f'{rid}: v0.2+ artifact must have artifactCategory and artifactSubtype')
         if category:
             if category not in mapping or subtype not in mapping[category]:
                 errors.append(f'{rid}: artifact subtype {subtype!r} does not belong to {category!r}')

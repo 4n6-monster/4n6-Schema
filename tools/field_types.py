@@ -24,6 +24,7 @@ RECORD_TYPES = (
     'case', 'actor', 'authority', 'evidence', 'custody_event', 'acquisition',
     'data_object', 'hash_verification', 'processing_run', 'work_item',
     'workflow_event', 'artifact', 'finding', 'report', 'citation', 'note', 'audit_event',
+    'collection_session', 'organization_unit',
 )
 TYPE_REGISTRY = {
     'keyword': {'purpose': 'Unanalyzed exact-match identifier, label, code, hash, or string', 'elasticType': 'keyword'},
@@ -153,8 +154,8 @@ def make_catalog(schema):
     for rt in RECORD_TYPES:
         fields.extend(iter_fields(schema,rt,schema['$defs'][rt]))
     return {
-        'catalogVersion': '0.2.0',
-        'dataContractVersion': '0.2.0',
+        'catalogVersion': '0.3.0',
+        'dataContractVersion': '0.3.0',
         'sourceSchemaId': schema['$id'],
         'description': 'Generated from x-4n6-* annotations on the normative record schema. Mapping hints are not forensic evidence guarantees.',
         'types': TYPE_REGISTRY,
@@ -189,8 +190,8 @@ def make_elastic_mapping(schema,record_type):
         '_meta': {
             'generator':'tools/field_types.py',
             'recordType': record_type,
-            '4n6SchemaDataContract':'0.2.0',
-            '4n6SchemaFieldCatalog':'0.2.0',
+            '4n6SchemaDataContract':'0.3.0',
+            '4n6SchemaFieldCatalog':'0.3.0',
             'note':'Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed.'
         },
         'dynamic':False,

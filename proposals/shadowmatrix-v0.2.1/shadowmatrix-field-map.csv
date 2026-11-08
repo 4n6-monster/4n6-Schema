@@ -1,0 +1,91 @@
+ShadowMatrixField,ExportFieldPath,4n6Type,Mapping,NotesOrProposal
+CaseRecord.Id,case.id,keyword / uuid,canonical,"stable UUID, case.id == case.caseId"
+CaseRecord.Id,case.caseId,keyword / uuid,canonical,case UUID
+CaseRecord.CaseNumber,case.caseNumber,keyword,canonical,human identifier
+CaseRecord.Title,case.title,text,canonical,
+CaseRecord.Status,case.status,keyword,canonical,canonical enum
+CaseRecord.OpenedAt,case.openedAt,date,canonical,UTC
+CaseRecord.Organization,case.organization,keyword,canonical,
+CollectionRecord.Collector,actor.displayName,keyword,canonical,collector; provisional actor UUID derived from name/role/case
+CollectionRecord.CaseAgent,actor.displayName,keyword,canonical,case agent; provisional actor UUID derived from name/role/case
+EvidenceRecord.Examiner,actor.displayName,keyword,canonical,examiner
+CollectionRecord.AuthorityType,authority.authorityType,keyword,canonical,controlled legal authority
+CollectionRecord.AuthorityReference,authority.referenceNumber,keyword,canonical,
+CollectionRecord.IssuingAuthority,authority.issuingAuthority,keyword,canonical,
+CollectionRecord.AuthoritySignedAt,authority.signedAt,date,canonical,UTC
+CollectionRecord.AuthorityEffectiveFrom,authority.effectiveFrom,date,canonical,UTC
+CollectionRecord.AuthorityExpiresAt,authority.expiresAt,date,canonical,UTC
+CollectionRecord.AuthorityScope,authority.scope[],keyword[],canonical,one text value mapped to string array
+CollectionRecord.AuthorityRestrictions,authority.restrictions[],keyword[],canonical,one text value mapped to string array
+CollectionRecord.Authority,authority.notes,text,canonical,
+EvidenceRecord.Id,evidence.id,keyword / uuid,canonical,stable UUID
+EvidenceRecord.CaseId,evidence.caseId,keyword / uuid,canonical,case link
+EvidenceRecord.EvidenceNumber,evidence.evidenceNumber,keyword,canonical,
+EvidenceRecord.Description,evidence.description,text,canonical,
+EvidenceRecord.EvidenceCategory,evidence.category,keyword,canonical,controlled enum
+EvidenceRecord.CollectionMethod,evidence.collectionMethod,keyword,canonical,not legal authority
+EvidenceRecord.CollectedAt,evidence.collectedAt,date,canonical,UTC
+EvidenceRecord.SourceLocation,evidence.sourceLocation,text,canonical,
+EvidenceRecord.SourceDescription,evidence.sourceDescription,text,canonical,
+EvidenceRecord.PropertyTag,evidence.propertyTag,keyword,canonical,
+EvidenceRecord.Packaging,evidence.packaging,text,canonical,
+EvidenceRecord.SealIdentifier,evidence.sealIdentifier,keyword,canonical,
+EvidenceRecord.EvidenceCondition,evidence.condition,text,canonical,
+EvidenceRecord.Manufacturer,evidence.device.manufacturer,keyword,canonical,only device/storage
+EvidenceRecord.Model,evidence.device.model,keyword,canonical,only device/storage
+EvidenceRecord.SerialNumber,evidence.device.serialNumber,keyword,canonical,only device/storage
+EvidenceRecord.Imei,evidence.device.imei,keyword,canonical,only device/storage
+EvidenceRecord.AssetTag,evidence.device.assetTag,keyword,canonical,only device/storage
+EvidenceRecord.DevicePowerState,evidence.device.poweredState,keyword,canonical,only device/storage
+EvidenceRecord.DeviceLockState,evidence.device.lockState,keyword,canonical,only device/storage
+EvidenceRecord.ObservedDeviceTime,evidence.device.observedTime,keyword,canonical,raw observed display time; do not convert
+EvidenceRecord.Examiner,evidence.assignedExaminerId,keyword / uuid,canonical,actor UUID when supplied
+CollectionRecord.Collector,evidence.collectedById,keyword / uuid,canonical,actor UUID when collection exists
+CollectionRecord.Authority,evidence.authorityIds[],keyword[],canonical,linked authority UUIDs
+EvidenceRecord.ReceivedAt,custody_event.eventAt,date,canonical,initial receipt / collection only
+EvidenceRecord.Id,custody_event.evidenceId,keyword / uuid,canonical,
+EvidenceRecord.ReceivedAt,work_item.requestedAt,date,canonical,queue time
+EvidenceRecord.Status,work_item.status,keyword,canonical,"Pending→pending, InProgress/Reporting→in_progress, Completed→completed"
+EvidenceRecord.Priority,work_item.priority,keyword,canonical,
+EvidenceRecord.Examiner,work_item.assignedToId,keyword / uuid,canonical,actor UUID
+StatusEvent.Id,workflow_event.id,keyword / uuid,canonical,preserved
+StatusEvent.At,workflow_event.occurredAt,date,canonical,UTC
+StatusEvent.Status,workflow_event.eventType,keyword,canonical,canonical transition enum
+StatusEvent.Status,workflow_event.details.status,keyword,canonical,source phase
+EvidenceRecord.Notes,note.content,text,canonical,evidence-scoped
+CollectionRecord.Notes,note.content,text,canonical,case-scoped with collection reference extension
+AcquisitionRecord.Id,acquisition.id,keyword / uuid,canonical,stable UUID
+AcquisitionRecord.Method,acquisition.method,keyword,canonical,controlled enum
+AcquisitionRecord.Status,acquisition.status,keyword,canonical,controlled enum
+AcquisitionRecord.ToolName,acquisition.tool.name,keyword,canonical,
+AcquisitionRecord.ToolVersion,acquisition.tool.version,keyword,canonical,
+AcquisitionRecord.StartedAt,acquisition.startedAt,date,canonical,UTC
+AcquisitionRecord.CompletedAt,acquisition.completedAt,date,canonical,UTC
+AcquisitionRecord.AcquiredBytes,data_object.sizeBytes,long,canonical,"acquisition output size, NOT device nominal capacity"
+AcquisitionRecord.Sha256,data_object.hashes[].value,keyword,canonical,SHA256 only if valid 64 hex chars
+EvidencePhoto.Filename,data_object.filename,keyword,canonical,"photo attachment metadata, no image bytes"
+EvidencePhoto.ContentType,data_object.mediaType,keyword,canonical,
+EvidencePhoto.Length,data_object.sizeBytes,long,canonical,photo bytes length
+EvidencePhoto.Sha256,data_object.hashes[].value,keyword,canonical,SHA256 if valid
+AuditEntry.Action,audit_event.action,keyword,canonical,
+AuditEntry.At,audit_event.occurredAt,date,canonical,UTC
+AuditEntry.Summary,audit_event.changeSummary,text,canonical,
+EvidenceRecord.ReceivedAt,evidence.extensions.shadowmatrix.receivedAt,date,namespaced-extension,SM-02
+EvidenceRecord.CapacityGb,evidence.extensions.shadowmatrix.capacityGb,double,namespaced-extension,SM-03
+EvidenceRecord.CapacityGb,evidence.extensions.shadowmatrix.capacityBytes,long,namespaced-extension,SM-03
+EvidenceRecord.Status,work_item.extensions.shadowmatrix.examinationStatus,keyword,namespaced-extension,SM-04
+EvidenceRecord.CaseAgent,evidence.extensions.shadowmatrix.caseAgent,keyword,namespaced-extension,SM-05
+EvidenceRecord.CaseAgent,evidence.extensions.shadowmatrix.caseAgentId,keyword / uuid,namespaced-extension,SM-05
+EvidenceRecord.Office,evidence.extensions.shadowmatrix.office,keyword,namespaced-extension,SM-06
+EvidenceRecord.Lab,evidence.extensions.shadowmatrix.lab,keyword,namespaced-extension,SM-06
+EvidenceRecord.Type,evidence.extensions.shadowmatrix.evidenceType,keyword,namespaced-extension,SM-07
+EvidenceRecord.CollectionId,evidence.extensions.shadowmatrix.collectionId,keyword,namespaced-extension,SM-01
+CollectionRecord.RecordId,authority.extensions.shadowmatrix.collectionRecordId,keyword / uuid,namespaced-extension,SM-01
+EvidencePhoto.Category,data_object.extensions.shadowmatrix.photoCategory,keyword,namespaced-extension,SM-08
+EvidencePhoto.Caption,data_object.extensions.shadowmatrix.photoCaption,text,namespaced-extension,SM-08
+EvidencePhoto.CapturedAt,data_object.extensions.shadowmatrix.photoCapturedAt,date,namespaced-extension,SM-08
+EvidenceRecord.StorageReference,evidence.extensions.shadowmatrix.storageReference,keyword,namespaced-extension,SM-09
+EvidenceRecord.StartedAt,evidence.extensions.shadowmatrix.startedProcessingAt,date,namespaced-extension,SM-11
+EvidenceRecord.ReportingAt,evidence.extensions.shadowmatrix.startedReportingAt,date,namespaced-extension,SM-11
+EvidenceRecord.CompletedAt,evidence.extensions.shadowmatrix.finishedReportingAt,date,namespaced-extension,SM-11
+EvidenceRecord.Priority,evidence.extensions.shadowmatrix.priority,keyword,namespaced-extension,application index duplicate; primary maps to work_item.priority
