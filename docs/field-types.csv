@@ -23,6 +23,7 @@ case,leadExaminerId,case.leadExaminerId,keyword,uuid,string,one,False,True,False
 case,caseAgentId,case.caseAgentId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Primary investigative case agent; distinct from lead examiner and createdById.
 case,officeId,case.officeId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current case office organization_unit ID; changes require audit events.
 case,laboratoryId,case.laboratoryId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current assigned laboratory organization_unit ID; distinct from office.
+case,displayId,case.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 actor,schemaVersion,actor.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,recordType,actor.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,id,actor.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -40,6 +41,7 @@ actor,organization,actor.organization,keyword,string,string,one,False,True,False
 actor,role,actor.role,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,employeeReference,actor.employeeReference,keyword,employee_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 actor,organizationUnitId,actor.organizationUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Current case-scoped organization_unit affiliation (not historical staffing).
+actor,displayId,actor.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 authority,schemaVersion,authority.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 authority,recordType,authority.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 authority,id,authority.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -62,6 +64,7 @@ authority,scope,authority.scope,keyword,string,array,many,False,True,False,,NVAR
 authority,restrictions,authority.restrictions,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 authority,documentDataObjectId,authority.documentDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 authority,notes,authority.notes,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+authority,displayId,authority.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 evidence,schemaVersion,evidence.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 evidence,recordType,evidence.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 evidence,id,evidence.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -103,6 +106,7 @@ evidence,collectionSessionId,evidence.collectionSessionId,keyword,uuid,string,on
 evidence,receivedAt,evidence.receivedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC date/time evidence was accepted into receiving inventory; distinct from collectedAt and documented custody events.
 evidence,nominalCapacityBytes,evidence.nominalCapacityBytes,long,byte_count,integer,one,False,True,False,,BIGINT,Text for exact large integers,Advertised device/storage capacity in decimal bytes; not acquired image size; preserve original unit in extensions if needed.
 evidence,currentStorageReference,evidence.currentStorageReference,keyword,storage_reference,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Opaque local storage-location key for current display only. Do not place passwords, UNC shares, secret storage paths, or sensitive physical site details in public exports."
+evidence,displayId,evidence.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 custody_event,schemaVersion,custody_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 custody_event,recordType,custody_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 custody_event,id,custody_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -133,6 +137,7 @@ custody_event,acknowledgment.documentDataObjectId,custody_event.acknowledgment.d
 custody_event,acknowledgment.sealCondition,custody_event.acknowledgment.sealCondition,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Observed seal condition at acknowledgment.
 custody_event,acknowledgment.reference,custody_event.acknowledgment.reference,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Opaque reference to securely retained supporting attestation.
 custody_event,acknowledgment.remarks,custody_event.acknowledgment.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Context and exceptions observed during acknowledgment.
+custody_event,displayId,custody_event.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 acquisition,schemaVersion,acquisition.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 acquisition,recordType,acquisition.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 acquisition,id,acquisition.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -160,6 +165,7 @@ acquisition,completedAt,acquisition.completedAt,date,utc_datetime,string,one,Fal
 acquisition,status,acquisition.status,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 acquisition,limitations,acquisition.limitations,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 acquisition,alterationsDocumented,acquisition.alterationsDocumented,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+acquisition,displayId,acquisition.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 data_object,schemaVersion,data_object.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 data_object,recordType,data_object.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 data_object,id,data_object.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -172,7 +178,7 @@ data_object,externalIds,data_object.externalIds,nested,object_array,array,many,F
 data_object,externalIds[].system,data_object.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 data_object,externalIds[].value,data_object.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 data_object,extensions,data_object.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
-data_object,evidenceId,data_object.evidenceId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+data_object,evidenceId,data_object.evidenceId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 data_object,acquisitionId,data_object.acquisitionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 data_object,parentDataObjectId,data_object.parentDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 data_object,role,data_object.role,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
@@ -191,6 +197,8 @@ data_object,accessClassification,data_object.accessClassification,keyword,string
 data_object,documentationCategory,data_object.documentationCategory,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Documentary photograph purpose. Required when role is documentation_photo.
 data_object,capturedAt,data_object.capturedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),"UTC photograph capture timestamp (if reliably established), distinct from import or record creation."
 data_object,documentationCaption,data_object.documentationCaption,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Caption describing documentary photograph; must not be confused with analysis findings.
+data_object,displayId,data_object.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+data_object,scope,data_object.scope,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,schemaVersion,hash_verification.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,recordType,hash_verification.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,id,hash_verification.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -212,6 +220,7 @@ hash_verification,verifiedAt,hash_verification.verifiedAt,date,utc_datetime,stri
 hash_verification,verifiedById,hash_verification.verifiedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 hash_verification,method,hash_verification.method,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 hash_verification,remarks,hash_verification.remarks,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+hash_verification,displayId,hash_verification.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 processing_run,schemaVersion,processing_run.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 processing_run,recordType,processing_run.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 processing_run,id,processing_run.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -240,6 +249,7 @@ processing_run,inputDataObjectIds,processing_run.inputDataObjectIds,keyword,uuid
 processing_run,outputDataObjectIds,processing_run.outputDataObjectIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 processing_run,logDataObjectId,processing_run.logDataObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 processing_run,warnings,processing_run.warnings,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+processing_run,displayId,processing_run.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 work_item,schemaVersion,work_item.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 work_item,recordType,work_item.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 work_item,id,work_item.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -268,6 +278,7 @@ work_item,phase,work_item.phase,keyword,controlled_vocabulary,string,one,False,T
 work_item,stageEnteredAt,work_item.stageEnteredAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC instant the current phase was entered. Read model: derive from canonical workflow_event; do not rewrite old events.
 work_item,phaseEnteredEventId,work_item.phaseEnteredEventId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,workflow_event ID that established the current phase; must reference this work_item.
 work_item,assignedUnitId,work_item.assignedUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Currently assigned case-scoped team or laboratory organization_unit ID.
+work_item,displayId,work_item.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 workflow_event,schemaVersion,workflow_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 workflow_event,recordType,workflow_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 workflow_event,id,workflow_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -288,6 +299,7 @@ workflow_event,actorId,workflow_event.actorId,keyword,uuid,string,one,False,True
 workflow_event,reason,workflow_event.reason,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 workflow_event,details,workflow_event.details,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 workflow_event,phase,workflow_event.phase,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,Phase entered by this event when applicable; append-only authoritative transition detail.
+workflow_event,displayId,workflow_event.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 artifact,schemaVersion,artifact.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,recordType,artifact.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,id,artifact.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -432,6 +444,7 @@ artifact,network.protocol,artifact.network.protocol,keyword,string,string,one,Fa
 artifact,network.domain,artifact.network.domain,keyword,hostname,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,network.ssid,artifact.network.ssid,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact,network.observedAt,artifact.network.observedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact,displayId,artifact.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 finding,schemaVersion,finding.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 finding,recordType,finding.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 finding,id,finding.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -453,6 +466,20 @@ finding,evidenceIds,finding.evidenceIds,keyword,uuid,array,many,False,True,False
 finding,artifactIds,finding.artifactIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 finding,limitations,finding.limitations,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 finding,authorId,finding.authorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+finding,displayId,finding.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+finding,findingType,finding.findingType,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,observedFacts,finding.observedFacts,text,narrative,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,interpretation,finding.interpretation,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,significance,finding.significance,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,confidence,finding.confidence,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,methodology,finding.methodology,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,tags,finding.tags,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,relationships,finding.relationships,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,relationships[].type,finding.relationships[].type,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+finding,relationships[].findingId,finding.relationships[].findingId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+finding,relationships[].description,finding.relationships[].description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+finding,attachmentIds,finding.attachmentIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+finding,examinationActivityIds,finding.examinationActivityIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 report,schemaVersion,report.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 report,recordType,report.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 report,id,report.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -483,6 +510,15 @@ report,findingIds,report.findingIds,keyword,uuid,array,many,False,True,False,uui
 report,disposition,report.disposition,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 report,sourceReportId,report.sourceReportId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 report,finalDocumentObjectId,report.finalDocumentObjectId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+report,displayId,report.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+report,sections,report.sections,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,sections[].title,report.sections[].title,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+report,sections[].content,report.sections[].content,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+report,sections[].findingIds,report.sections[].findingIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,sections[].attachmentIds,report.sections[].attachmentIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,sections[].examinationActivityIds,report.sections[].examinationActivityIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,attachmentIds,report.attachmentIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+report,examinationActivityIds,report.examinationActivityIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 citation,schemaVersion,citation.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 citation,recordType,citation.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 citation,id,citation.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -514,6 +550,7 @@ citation,locator.endTime,citation.locator.endTime,date,utc_datetime,string,one,F
 citation,locator.uri,citation.locator.uri,keyword,uri,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 citation,locator.description,citation.locator.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 citation,description,citation.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+citation,displayId,citation.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 note,schemaVersion,note.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 note,recordType,note.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 note,id,note.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -531,6 +568,7 @@ note,subjectId,note.subjectId,keyword,uuid,string,one,True,True,False,uuid,UNIQU
 note,content,note.content,text,narrative,string,one,True,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 note,visibility,note.visibility,keyword,controlled_vocabulary,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 note,authorId,note.authorId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+note,displayId,note.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 audit_event,schemaVersion,audit_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 audit_event,recordType,audit_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 audit_event,id,audit_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -551,6 +589,13 @@ audit_event,actorId,audit_event.actorId,keyword,uuid,string,one,False,True,False
 audit_event,changeSummary,audit_event.changeSummary,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
 audit_event,changedFields,audit_event.changedFields,keyword,string,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
 audit_event,requestId,audit_event.requestId,keyword,request_id,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+audit_event,displayId,audit_event.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+audit_event,changes,audit_event.changes,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+audit_event,changes[].field,audit_event.changes[].field,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,JSON Pointer (RFC 6901) to changed field.
+audit_event,changes[].previousValue,audit_event.changes[].previousValue,object,opaque_json,any,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Any JSON value. Omit for an absent field; explicit null is a value.
+audit_event,changes[].newValue,audit_event.changes[].newValue,object,opaque_json,any,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Any JSON value. Omit for an absent field; explicit null is a value.
+audit_event,revisionId,audit_event.revisionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+audit_event,previousRevisionId,audit_event.previousRevisionId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
 collection_session,schemaVersion,collection_session.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 collection_session,recordType,collection_session.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 collection_session,id,collection_session.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -571,6 +616,7 @@ collection_session,evidenceIds,collection_session.evidenceIds,keyword,uuid_array
 collection_session,location,collection_session.location,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Site of collection; potentially sensitive. Redact for untrusted exports.
 collection_session,methods,collection_session.methods,keyword,controlled_vocabulary_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),"Collection methods used for this session, not legal authority types."
 collection_session,notes,collection_session.notes,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),Collection context and exceptions. Prefer separate note records for lengthy material.
+collection_session,displayId,collection_session.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 organization_unit,schemaVersion,organization_unit.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 organization_unit,recordType,organization_unit.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 organization_unit,id,organization_unit.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
@@ -589,3 +635,82 @@ organization_unit,unitType,organization_unit.unitType,keyword,controlled_vocabul
 organization_unit,parentUnitId,organization_unit.parentUnitId,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,Optional parent organization_unit ID in same case; no cycles.
 organization_unit,activeFrom,organization_unit.activeFrom,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),Effective date/time this unit is known to be active for this case.
 organization_unit,activeUntil,organization_unit.activeUntil,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),Date/time unit became inactive for this case.
+organization_unit,displayId,organization_unit.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+examination_activity,schemaVersion,examination_activity.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,recordType,examination_activity.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,id,examination_activity.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+examination_activity,caseId,examination_activity.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+examination_activity,createdAt,examination_activity.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+examination_activity,updatedAt,examination_activity.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+examination_activity,createdById,examination_activity.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+examination_activity,sourceSystem,examination_activity.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+examination_activity,externalIds,examination_activity.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,externalIds[].system,examination_activity.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,externalIds[].value,examination_activity.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,extensions,examination_activity.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+examination_activity,displayId,examination_activity.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+examination_activity,title,examination_activity.title,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,activityType,examination_activity.activityType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,examinerId,examination_activity.examinerId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+examination_activity,startedAt,examination_activity.startedAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+examination_activity,completedAt,examination_activity.completedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+examination_activity,actionsTaken,examination_activity.actionsTaken,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+examination_activity,results,examination_activity.results,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+examination_activity,tools,examination_activity.tools,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,tools[].name,examination_activity.tools[].name,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,tools[].version,examination_activity.tools[].version,keyword,report_version,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,tools[].vendor,examination_activity.tools[].vendor,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,tools[].configuration,examination_activity.tools[].configuration,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+examination_activity,tools[].profile,examination_activity.tools[].profile,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+examination_activity,evidenceIds,examination_activity.evidenceIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,artifactIds,examination_activity.artifactIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,findingIds,examination_activity.findingIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,attachmentIds,examination_activity.attachmentIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+examination_activity,limitations,examination_activity.limitations,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+timeline_event,schemaVersion,timeline_event.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,recordType,timeline_event.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,id,timeline_event.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+timeline_event,caseId,timeline_event.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+timeline_event,createdAt,timeline_event.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+timeline_event,updatedAt,timeline_event.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+timeline_event,createdById,timeline_event.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+timeline_event,sourceSystem,timeline_event.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+timeline_event,externalIds,timeline_event.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,externalIds[].system,timeline_event.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,externalIds[].value,timeline_event.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,extensions,timeline_event.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+timeline_event,displayId,timeline_event.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+timeline_event,title,timeline_event.title,keyword,string,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,description,timeline_event.description,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+timeline_event,time,timeline_event.time,object,structured_object,object,one,True,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,time.precision,timeline_event.time.precision,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.startUtc,timeline_event.time.startUtc,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+timeline_event,time.endUtc,timeline_event.time.endUtc,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+timeline_event,time.localDate,timeline_event.time.localDate,keyword,calendar_date,string,one,False,True,False,date,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.localMonth,timeline_event.time.localMonth,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.localYear,timeline_event.time.localYear,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.originalValue,timeline_event.time.originalValue,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.originalTimezone,timeline_event.time.originalTimezone,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+timeline_event,time.uncertainty,timeline_event.time.uncertainty,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),
+timeline_event,evidenceIds,timeline_event.evidenceIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,artifactIds,timeline_event.artifactIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,findingIds,timeline_event.findingIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,examinationActivityIds,timeline_event.examinationActivityIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+timeline_event,attachmentIds,timeline_event.attachmentIds,keyword,uuid,array,many,False,True,False,uuid,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+tombstone,schemaVersion,tombstone.schemaVersion,keyword,schema_version,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+tombstone,recordType,tombstone.recordType,keyword,record_type,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+tombstone,id,tombstone.id,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+tombstone,caseId,tombstone.caseId,keyword,uuid,string,one,True,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+tombstone,createdAt,tombstone.createdAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+tombstone,updatedAt,tombstone.updatedAt,date,utc_datetime,string,one,False,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+tombstone,createdById,tombstone.createdById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+tombstone,sourceSystem,tombstone.sourceSystem,keyword,system_name,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+tombstone,externalIds,tombstone.externalIds,nested,object_array,array,many,False,True,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),
+tombstone,externalIds[].system,tombstone.externalIds[].system,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+tombstone,externalIds[].value,tombstone.externalIds[].value,keyword,uninterpreted_value,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+tombstone,extensions,tombstone.extensions,object,opaque_json,object,one,False,False,False,,NVARCHAR(MAX) /* JSON */,Multiple lines of text (JSON),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+tombstone,displayId,tombstone.displayId,keyword,string,string,one,False,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+tombstone,originalRecordType,tombstone.originalRecordType,keyword,controlled_vocabulary,string,one,True,True,False,,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
+tombstone,deletedAt,tombstone.deletedAt,date,utc_datetime,string,one,True,True,False,date-time,DATETIMEOFFSET(7),Date and Time (UTC),UTC RFC 3339 timestamp ending in Z
+tombstone,deletedById,tombstone.deletedById,keyword,uuid,string,one,False,True,False,uuid,UNIQUEIDENTIFIER,Single line of text (<=255 chars); otherwise multiline,
+tombstone,reason,tombstone.reason,text,narrative,string,one,False,True,False,,NVARCHAR(MAX),Multiple lines of text (plain),

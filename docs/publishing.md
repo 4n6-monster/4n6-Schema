@@ -1,4 +1,4 @@
-> **Current release:** See [Publishing v0.3.0](publishing-v0.3.md). The commands below document the original v0.2.0 release and are retained for historical context.
+> **Current release:** See [Publishing v0.4.0](publishing-v0.4.md). The commands below document the original v0.2.0 release and are retained for historical context.
 
 # Publish this export to GitHub
 

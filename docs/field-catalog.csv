@@ -23,6 +23,7 @@ case,leadExaminerId,no,keyword (string),
 case,caseAgentId,no,keyword (string),Primary investigative case agent; distinct from lead examiner and createdById.
 case,officeId,no,keyword (string),Current case office organization_unit ID; changes require audit events.
 case,laboratoryId,no,keyword (string),Current assigned laboratory organization_unit ID; distinct from office.
+case,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 actor,schemaVersion,yes,keyword (string),
 actor,recordType,yes,keyword (string),
 actor,id,yes,keyword (string),
@@ -40,6 +41,7 @@ actor,organization,no,keyword (string),
 actor,role,no,keyword (string),
 actor,employeeReference,no,keyword (string),
 actor,organizationUnitId,no,keyword (string),Current case-scoped organization_unit affiliation (not historical staffing).
+actor,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 authority,schemaVersion,yes,keyword (string),
 authority,recordType,yes,keyword (string),
 authority,id,yes,keyword (string),
@@ -62,6 +64,7 @@ authority,scope,no,keyword (array),
 authority,restrictions,no,keyword (array),
 authority,documentDataObjectId,no,keyword (string),
 authority,notes,no,text (string),
+authority,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 evidence,schemaVersion,yes,keyword (string),
 evidence,recordType,yes,keyword (string),
 evidence,id,yes,keyword (string),
@@ -103,6 +106,7 @@ evidence,collectionSessionId,no,keyword (string),Collection session grouping thi
 evidence,receivedAt,no,date (string),UTC date/time evidence was accepted into receiving inventory; distinct from collectedAt and documented custody events.
 evidence,nominalCapacityBytes,no,long (integer),Advertised device/storage capacity in decimal bytes; not acquired image size; preserve original unit in extensions if needed.
 evidence,currentStorageReference,no,keyword (string),"Opaque local storage-location key for current display only. Do not place passwords, UNC shares, secret storage paths, or sensitive physical site details in public exports."
+evidence,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 custody_event,schemaVersion,yes,keyword (string),
 custody_event,recordType,yes,keyword (string),
 custody_event,id,yes,keyword (string),
@@ -133,6 +137,7 @@ custody_event,acknowledgment.documentDataObjectId,no,keyword (string),"Preserved
 custody_event,acknowledgment.sealCondition,no,keyword (string),Observed seal condition at acknowledgment.
 custody_event,acknowledgment.reference,no,keyword (string),Opaque reference to securely retained supporting attestation.
 custody_event,acknowledgment.remarks,no,text (string),Context and exceptions observed during acknowledgment.
+custody_event,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 acquisition,schemaVersion,yes,keyword (string),
 acquisition,recordType,yes,keyword (string),
 acquisition,id,yes,keyword (string),
@@ -160,6 +165,7 @@ acquisition,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
 acquisition,status,yes,keyword (string),
 acquisition,limitations,no,keyword (array),
 acquisition,alterationsDocumented,no,keyword (string),
+acquisition,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 data_object,schemaVersion,yes,keyword (string),
 data_object,recordType,yes,keyword (string),
 data_object,id,yes,keyword (string),
@@ -172,7 +178,7 @@ data_object,externalIds,no,nested (array),
 data_object,externalIds[].system,no,keyword (string),
 data_object,externalIds[].value,no,keyword (string),
 data_object,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
-data_object,evidenceId,yes,keyword (string),
+data_object,evidenceId,no,keyword (string),
 data_object,acquisitionId,no,keyword (string),
 data_object,parentDataObjectId,no,keyword (string),
 data_object,role,yes,keyword (string),
@@ -191,6 +197,8 @@ data_object,accessClassification,no,keyword (string),
 data_object,documentationCategory,no,keyword (string),Documentary photograph purpose. Required when role is documentation_photo.
 data_object,capturedAt,no,date (string),"UTC photograph capture timestamp (if reliably established), distinct from import or record creation."
 data_object,documentationCaption,no,text (string),Caption describing documentary photograph; must not be confused with analysis findings.
+data_object,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+data_object,scope,no,keyword (string),
 hash_verification,schemaVersion,yes,keyword (string),
 hash_verification,recordType,yes,keyword (string),
 hash_verification,id,yes,keyword (string),
@@ -212,6 +220,7 @@ hash_verification,verifiedAt,yes,date (string),UTC RFC 3339 timestamp ending in 
 hash_verification,verifiedById,no,keyword (string),
 hash_verification,method,no,keyword (string),
 hash_verification,remarks,no,text (string),
+hash_verification,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 processing_run,schemaVersion,yes,keyword (string),
 processing_run,recordType,yes,keyword (string),
 processing_run,id,yes,keyword (string),
@@ -240,6 +249,7 @@ processing_run,inputDataObjectIds,no,keyword (array),
 processing_run,outputDataObjectIds,no,keyword (array),
 processing_run,logDataObjectId,no,keyword (string),
 processing_run,warnings,no,keyword (array),
+processing_run,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 work_item,schemaVersion,yes,keyword (string),
 work_item,recordType,yes,keyword (string),
 work_item,id,yes,keyword (string),
@@ -268,6 +278,7 @@ work_item,phase,no,keyword (string),Current examination/reporting lifecycle phas
 work_item,stageEnteredAt,no,date (string),UTC instant the current phase was entered. Read model: derive from canonical workflow_event; do not rewrite old events.
 work_item,phaseEnteredEventId,no,keyword (string),workflow_event ID that established the current phase; must reference this work_item.
 work_item,assignedUnitId,no,keyword (string),Currently assigned case-scoped team or laboratory organization_unit ID.
+work_item,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 workflow_event,schemaVersion,yes,keyword (string),
 workflow_event,recordType,yes,keyword (string),
 workflow_event,id,yes,keyword (string),
@@ -288,6 +299,7 @@ workflow_event,actorId,no,keyword (string),
 workflow_event,reason,no,text (string),
 workflow_event,details,no,object (object),
 workflow_event,phase,no,keyword (string),Phase entered by this event when applicable; append-only authoritative transition detail.
+workflow_event,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 artifact,schemaVersion,yes,keyword (string),
 artifact,recordType,yes,keyword (string),
 artifact,id,yes,keyword (string),
@@ -432,6 +444,7 @@ artifact,network.protocol,no,keyword (string),
 artifact,network.domain,no,keyword (string),
 artifact,network.ssid,no,keyword (string),
 artifact,network.observedAt,no,date (string),
+artifact,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 finding,schemaVersion,yes,keyword (string),
 finding,recordType,yes,keyword (string),
 finding,id,yes,keyword (string),
@@ -453,6 +466,20 @@ finding,evidenceIds,no,keyword (array),
 finding,artifactIds,no,keyword (array),
 finding,limitations,no,keyword (array),
 finding,authorId,no,keyword (string),
+finding,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+finding,findingType,no,keyword (string),
+finding,observedFacts,no,text (array),
+finding,interpretation,no,text (string),
+finding,significance,no,text (string),
+finding,confidence,no,keyword (string),
+finding,methodology,no,text (string),
+finding,tags,no,keyword (array),
+finding,relationships,no,nested (array),
+finding,relationships[].type,no,keyword (string),
+finding,relationships[].findingId,no,keyword (string),
+finding,relationships[].description,no,text (string),
+finding,attachmentIds,no,keyword (array),
+finding,examinationActivityIds,no,keyword (array),
 report,schemaVersion,yes,keyword (string),
 report,recordType,yes,keyword (string),
 report,id,yes,keyword (string),
@@ -483,6 +510,15 @@ report,findingIds,no,keyword (array),
 report,disposition,no,text (string),
 report,sourceReportId,no,keyword (string),
 report,finalDocumentObjectId,no,keyword (string),
+report,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+report,sections,no,nested (array),
+report,sections[].title,no,keyword (string),
+report,sections[].content,no,text (string),
+report,sections[].findingIds,no,keyword (array),
+report,sections[].attachmentIds,no,keyword (array),
+report,sections[].examinationActivityIds,no,keyword (array),
+report,attachmentIds,no,keyword (array),
+report,examinationActivityIds,no,keyword (array),
 citation,schemaVersion,yes,keyword (string),
 citation,recordType,yes,keyword (string),
 citation,id,yes,keyword (string),
@@ -514,6 +550,7 @@ citation,locator.endTime,no,date (string),UTC RFC 3339 timestamp ending in Z
 citation,locator.uri,no,keyword (string),
 citation,locator.description,no,text (string),
 citation,description,no,text (string),
+citation,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 note,schemaVersion,yes,keyword (string),
 note,recordType,yes,keyword (string),
 note,id,yes,keyword (string),
@@ -531,6 +568,7 @@ note,subjectId,yes,keyword (string),
 note,content,yes,text (string),
 note,visibility,no,keyword (string),
 note,authorId,no,keyword (string),
+note,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 audit_event,schemaVersion,yes,keyword (string),
 audit_event,recordType,yes,keyword (string),
 audit_event,id,yes,keyword (string),
@@ -551,6 +589,13 @@ audit_event,actorId,no,keyword (string),
 audit_event,changeSummary,no,text (string),
 audit_event,changedFields,no,keyword (array),
 audit_event,requestId,no,keyword (string),
+audit_event,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+audit_event,changes,no,nested (array),
+audit_event,changes[].field,no,keyword (string),JSON Pointer (RFC 6901) to changed field.
+audit_event,changes[].previousValue,no,object (any),Any JSON value. Omit for an absent field; explicit null is a value.
+audit_event,changes[].newValue,no,object (any),Any JSON value. Omit for an absent field; explicit null is a value.
+audit_event,revisionId,no,keyword (string),
+audit_event,previousRevisionId,no,keyword (string),
 collection_session,schemaVersion,yes,keyword (string),
 collection_session,recordType,yes,keyword (string),
 collection_session,id,yes,keyword (string),
@@ -571,6 +616,7 @@ collection_session,evidenceIds,yes,keyword (array),Evidence IDs gathered within 
 collection_session,location,no,text (string),Site of collection; potentially sensitive. Redact for untrusted exports.
 collection_session,methods,no,keyword (array),"Collection methods used for this session, not legal authority types."
 collection_session,notes,no,text (string),Collection context and exceptions. Prefer separate note records for lengthy material.
+collection_session,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
 organization_unit,schemaVersion,yes,keyword (string),
 organization_unit,recordType,yes,keyword (string),
 organization_unit,id,yes,keyword (string),
@@ -589,3 +635,82 @@ organization_unit,unitType,yes,keyword (string),Unit role; office and laboratory
 organization_unit,parentUnitId,no,keyword (string),Optional parent organization_unit ID in same case; no cycles.
 organization_unit,activeFrom,no,date (string),Effective date/time this unit is known to be active for this case.
 organization_unit,activeUntil,no,date (string),Date/time unit became inactive for this case.
+organization_unit,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+examination_activity,schemaVersion,yes,keyword (string),
+examination_activity,recordType,yes,keyword (string),
+examination_activity,id,yes,keyword (string),
+examination_activity,caseId,yes,keyword (string),
+examination_activity,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+examination_activity,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+examination_activity,createdById,no,keyword (string),
+examination_activity,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+examination_activity,externalIds,no,nested (array),
+examination_activity,externalIds[].system,no,keyword (string),
+examination_activity,externalIds[].value,no,keyword (string),
+examination_activity,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+examination_activity,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+examination_activity,title,yes,keyword (string),
+examination_activity,activityType,yes,keyword (string),
+examination_activity,examinerId,yes,keyword (string),
+examination_activity,startedAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+examination_activity,completedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+examination_activity,actionsTaken,no,text (string),
+examination_activity,results,no,text (string),
+examination_activity,tools,no,nested (array),
+examination_activity,tools[].name,no,keyword (string),
+examination_activity,tools[].version,no,keyword (string),
+examination_activity,tools[].vendor,no,keyword (string),
+examination_activity,tools[].configuration,no,text (string),
+examination_activity,tools[].profile,no,keyword (string),
+examination_activity,evidenceIds,no,keyword (array),
+examination_activity,artifactIds,no,keyword (array),
+examination_activity,findingIds,no,keyword (array),
+examination_activity,attachmentIds,no,keyword (array),
+examination_activity,limitations,no,text (string),
+timeline_event,schemaVersion,yes,keyword (string),
+timeline_event,recordType,yes,keyword (string),
+timeline_event,id,yes,keyword (string),
+timeline_event,caseId,yes,keyword (string),
+timeline_event,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+timeline_event,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+timeline_event,createdById,no,keyword (string),
+timeline_event,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+timeline_event,externalIds,no,nested (array),
+timeline_event,externalIds[].system,no,keyword (string),
+timeline_event,externalIds[].value,no,keyword (string),
+timeline_event,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+timeline_event,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+timeline_event,title,yes,keyword (string),
+timeline_event,description,no,text (string),
+timeline_event,time,yes,object (object),
+timeline_event,time.precision,yes,keyword (string),
+timeline_event,time.startUtc,no,date (string),UTC RFC 3339 timestamp ending in Z
+timeline_event,time.endUtc,no,date (string),UTC RFC 3339 timestamp ending in Z
+timeline_event,time.localDate,no,keyword (string),
+timeline_event,time.localMonth,no,keyword (string),
+timeline_event,time.localYear,no,keyword (string),
+timeline_event,time.originalValue,no,keyword (string),
+timeline_event,time.originalTimezone,no,keyword (string),
+timeline_event,time.uncertainty,no,text (string),
+timeline_event,evidenceIds,no,keyword (array),
+timeline_event,artifactIds,no,keyword (array),
+timeline_event,findingIds,no,keyword (array),
+timeline_event,examinationActivityIds,no,keyword (array),
+timeline_event,attachmentIds,no,keyword (array),
+tombstone,schemaVersion,yes,keyword (string),
+tombstone,recordType,yes,keyword (string),
+tombstone,id,yes,keyword (string),
+tombstone,caseId,yes,keyword (string),
+tombstone,createdAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+tombstone,updatedAt,no,date (string),UTC RFC 3339 timestamp ending in Z
+tombstone,createdById,no,keyword (string),
+tombstone,sourceSystem,no,keyword (string),"System creating this record, e.g. shadow-matrix, artifact-matrix, axiom-adapter"
+tombstone,externalIds,no,nested (array),
+tombstone,externalIds[].system,no,keyword (string),
+tombstone,externalIds[].value,no,keyword (string),
+tombstone,extensions,no,object (object),Vendor- or organization-prefixed keys only (e.g. org.example.attribute).
+tombstone,displayId,no,keyword (string),"Editable human-readable identifier, scoped to case and record type; never a foreign key."
+tombstone,originalRecordType,yes,keyword (string),
+tombstone,deletedAt,yes,date (string),UTC RFC 3339 timestamp ending in Z
+tombstone,deletedById,no,keyword (string),
+tombstone,reason,no,text (string),

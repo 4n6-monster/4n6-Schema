@@ -1,6 +1,6 @@
-# 4n6Schema field data types — v0.3.0
+# 4n6Schema field data types — v0.4.0
 
-**Status:** Proposed field-typing metadata for the v0.3.0 data contract. The metadata is inspired by **Elastic Common Schema (ECS)** conventions, but is **not ECS conformance** and does not introduce ECS field names.
+**Status:** Proposed field-typing metadata for the v0.4.0 data contract. The metadata is inspired by **Elastic Common Schema (ECS)** conventions, but is **not ECS conformance** and does not introduce ECS field names.
 
 ## Why fields have two kinds of type
 
@@ -26,7 +26,7 @@ For example, a timestamp is exchanged as an RFC 3339 UTC *string* but has logica
 
 - **Authoritative record fields:** `schema/4n6-record.schema.json` (`x-4n6-*` annotations on each field).
 - **Authoritative bundle fields:** `schema/4n6-bundle.schema.json`; record `$defs` are copied verbatim from the individual record schema.
-- **Generated machine-readable registry:** `schema/4n6-field-types.json` (590 full paths across all 19 record types; includes nested paths).
+- **Generated machine-readable registry:** `schema/4n6-field-types.json` (715 full paths across all 22 record types; includes nested paths).
 - **Generated CSV registry:** `docs/field-types.csv` (same paths, useful for SQL, SharePoint, and spreadsheets).
 - **Generated Elasticsearch mappings:** `integrations/elasticsearch/record-types/*.mapping.json`, one per record type.
 
@@ -130,3 +130,7 @@ In SharePoint, prefer Date and Time columns for normalized timestamps, text colu
 ## v0.3.0 new semantics
 
 `collection_session.collectorIds` and `organization_unit.parentUnitId` are UUID references (`keyword`); `evidence.receivedAt` and `work_item.stageEnteredAt` are UTC `date`; `evidence.nominalCapacityBytes` is nonnegative `long` in bytes; `custody_event.acknowledgment` is typed `object` with individually typed members. The physical storage reference is an **opaque sensitive keyword** and should be redacted where necessary. See [Shadow Matrix interoperability](shadowmatrix-v0.3.md).
+
+## v0.4.0 new semantics
+
+`displayId` is a keyword, never a foreign key. `timeline_event.time.localDate` is a calendar-date keyword (not an invented UTC instant); normalized times retain UTC date mappings. `audit_event.changes[].previousValue` and `newValue` are arbitrary JSON values and are deliberately unindexed, including scalar and null values. Report sections and finding relationships are nested arrays. Conditional requiredness remains in the normative schema, not the flat catalog.

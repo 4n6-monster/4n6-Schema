@@ -1,4 +1,4 @@
-# Data contract and interoperability rules (v0.3.0)
+# Data contract and interoperability rules (v0.4.0)
 
 This document explains semantics for the normative JSON Schemas in `schema/`.
 In a conflict, the published machine-readable JSON Schema determines **structural**
@@ -6,7 +6,7 @@ validity; this document provides additional **application-level** requirements.
 
 ## 1. Envelope and identity
 
-Every record declares a supported `schemaVersion` (`0.1.0`, `0.2.0`, or `0.3.0`), discriminator `recordType`, stable UUID
+Every record declares a supported `schemaVersion` (`0.1.0`, `0.2.0`, `0.3.0`, or `0.4.0`), discriminator `recordType`, stable UUID
 `id`, UUID `caseId`, and RFC 3339 UTC `createdAt`. These records are case-scoped by design.
 The `case` record's `id` MUST equal its `caseId`. Identifiers must remain stable across
 imports and exports; maintain tool-specific identifiers in `externalIds`.
@@ -28,10 +28,10 @@ Avoid embedding access tokens, credentials, or actual evidence bytes.
 - JSONL: one individual record per nonempty line, UTF-8.
 - Record type is defined by the constant `recordType` discriminator.
 - Unknown top-level fields fail schema validation unless put under the optional `extensions` object.
-- Current schema IDs use `urn:4n6schema:schema:record:0.3.0` and `urn:4n6schema:schema:bundle:0.3.0`.
+- Current schema IDs use `urn:4n6schema:schema:record:0.4.0` and `urn:4n6schema:schema:bundle:0.4.0`.
   These are identities, not HTTP endpoints. Consumers should resolve packaged schemas locally.
 
-The `--check-references` CLI flag verifies internal links for self-contained exports. Because
+The `--check-references` CLI flag verifies internal links for full exports or explicitly declared partial references in v0.4 bundles. Because
 JSON Schema alone cannot check that a UUID points to an existing record, applications MUST
 implement referential checks or enforce database foreign keys separately.
 
@@ -43,8 +43,8 @@ implement referential checks or enforce database foreign keys separately.
 | Inventory, custody | `evidence`, `custody_event` | Shadow Matrix |
 | Acquisition and bytes | `acquisition`, `data_object`, `hash_verification` | Collector / shared evidence service |
 | Processing and work assignments | `processing_run`, `work_item`, `workflow_event` | Shadow Matrix / processor |
-| Examination, reporting | `artifact`, `finding`, `report`, `citation` | Artifact Matrix |
-| Cross-cutting | `note`, `audit_event` | Producer of each event |
+| Examination, reporting | `artifact`, `finding`, `report`, `citation`, `examination_activity`, `timeline_event` | Artifact Matrix |
+| Cross-cutting | `note`, `audit_event`, `tombstone` | Producer of each event |
 
 Ownership above is a **deployment recommendation** and not a requirement of the schema.
 Third parties may produce any record type with appropriate authorization and provenance.
@@ -122,9 +122,7 @@ a finding-level link. Implementers must preserve report revision/approval histor
 ## 8. Relationship and export rules
 
 **Self-contained** bundles must resolve IDs locally. **Partial** exports may use external
-references, but their completeness needs to be declared by the sending protocol. The
-v0.1 bundle schema does not yet define a dedicated `exportProfile` or external reference
-manifest; this is a known limitation.
+references, but their completeness needs to be declared by the sending protocol. The v0.4 bundle defines `profile`, `completeness`, and `externalReferences`; prior bundle versions do not. See the v0.4 specification for validation and limitations.
 
 Keep two records with the same content hash but different inventory identities distinct
 unless the application explicitly models a deduplication relationship. Never merge by
@@ -163,3 +161,8 @@ standalone `--check-taxonomy` flag supports partial exports.
 ## 11. v0.3.0 collection, organizations, receipt, custody, and workflow
 
 See [the complete operational interoperability specification](shadowmatrix-v0.3.md) and the [proposal migration map](shadowmatrix-migration-v0.3.csv). The v0.3 validator accepts v0.1 and v0.2 records unchanged. New fields and the two new record types are gated to `schemaVersion=0.3.0`. Collection and organizational IDs remain case-local; custody and phase history are append-only events, while current-state references are derived projections.
+
+
+## 12. v0.4.0 examination, reporting and exchange
+
+See [the v0.4 specification](artifactmatrix-v0.4.md). The optional package manifest is `schema/4n6-package.schema.json` and the [package profile](package-v0.4.md) defines byte integrity checking. Existing records remain supported; new fields and record types require v0.4.0.

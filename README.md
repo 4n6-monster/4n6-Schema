@@ -7,7 +7,7 @@ collection, custody, case management, examination, findings, and reporting.
 It is designed to let independent applications share the same record model instead of
 copying and translating one another's private database formats.
 
-**Status:** Early public draft · **Data contract:** `0.3.0` (also accepts `0.1.0` and `0.2.0`) · **Repository release:** `v0.3.0` · **License:** Apache-2.0
+**Status:** Early public draft · **Data contract:** `0.4.0` (also accepts `0.1.0`, `0.2.0`, and `0.3.0`) · **Repository release:** `v0.4.0` · **License:** Apache-2.0
 
 > [!IMPORTANT]
 > This is a community-oriented *proposal*, **not** an official, accredited, court-certified,
@@ -85,15 +85,15 @@ If working from the ZIP, extract it and start at `cd 4n6-schema`; `git clone` is
 > The demo case number, identities, timestamps, and all demo records are fictional.
 > Schema validation accepts a document's *structure*, not whether its claims are true.
 
-## Record model — 19 types
+## Record model — 22 types
 
 | Group | Records | Common purposes |
 | --- | --- | --- |
 | **Case & personnel** | `case`, `actor`, `authority`, `organization_unit` | Case agent, office/lab directory, assigned personnel, legal basis |
 | **Evidence & integrity** | `collection_session`, `evidence`, `custody_event`, `acquisition`, `data_object`, `hash_verification` | Collection through verified copies |
 | **Operational workflow** | `processing_run`, `work_item`, `workflow_event` | Processing, requests, assignments, milestones |
-| **Examination & reporting** | `artifact`, `finding`, `report`, `citation` | Observations, interpretations, report provenance |
-| **Cross-cutting** | `note`, `audit_event` | Authored annotations and auditable changes |
+| **Examination & reporting** | `artifact`, `finding`, `report`, `citation`, `examination_activity`, `timeline_event` | Observations, interpretations, activities, timeline, report provenance |
+| **Cross-cutting** | `note`, `audit_event`, `tombstone` | Authored annotations, auditable changes and historical identity |
 
 Each record requires `schemaVersion`, `recordType`, `id`, `caseId`, and `createdAt`
 plus fields specific to its type. A `case` record has `id == caseId`.
@@ -108,7 +108,7 @@ case
  └── report ────────────────────────────────────────────────┘
        └── citation ── artifact / data_object / evidence / finding
 
-note / audit_event can reference any supported subject type.
+note / audit_event reference supported subjects; historical audit subjects may resolve to tombstones.
 ```
 
 The graph is illustrative; read the relationship rules in [Data contract](docs/data-contract.md).
@@ -123,7 +123,10 @@ The graph is illustrative; read the relationship rules in [Data contract](docs/d
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── schema/
 │   ├── 4n6-record.schema.json       # Normative single record schema (+ field typing annotations)
-│   ├── 4n6-bundle.schema.json       # Self-contained bundle schema
+│   ├── 4n6-bundle.schema.json       # Full and partial bundle schema
+│   ├── 4n6-package.schema.json      # Optional ZIP package manifest
+│   ├── 4n6-extension-registry.json  # Informational extension registry
+│   ├── 4n6-extension-registry.schema.json # Registry format
 │   ├── 4n6-field-types.json        # Generated typed field registry
 │   └── 4n6-artifact-taxonomy.json  # Controlled artifact classification
 ├── examples/
@@ -133,6 +136,9 @@ The graph is illustrative; read the relationship rules in [Data contract](docs/d
 │   ├── artifact-taxonomy-records.jsonl # v0.2 streaming records
 │   ├── shadowmatrix-v0.3-bundle.json # v0.3 synthetic example (38 records)
 │   ├── shadowmatrix-v0.3-records.jsonl # v0.3 JSONL
+│   ├── artifactmatrix-v0.4-bundle.json # v0.4 synthetic example (45 records)
+│   ├── artifactmatrix-v0.4-partial.json # declared external references
+│   ├── artifactmatrix-v0.4-example.4n6 # optional ZIP exchange example
 │   └── csv/                         # Flat example exports
 ├── docs/
 │   ├── data-contract.md             # Normative application rules
@@ -141,6 +147,8 @@ The graph is illustrative; read the relationship rules in [Data contract](docs/d
 │   ├── field-catalog.csv            # Original structural field catalog
 │   ├── field-types.md              # ECS-inspired field type specification
 │   ├── field-types.csv             # Generated typed field catalog
+│   ├── artifactmatrix-v0.4.md      # v0.4 examination and exchange
+│   ├── package-v0.4.md            # Optional package manifest profile
 │   ├── shadowmatrix-v0.3.md      # v0.3 collection/custody/workflow specification
 │   ├── shadowmatrix-migration-v0.3.csv # Shadow Matrix field migrations
 │   ├── artifact-taxonomy.md       # Categories, subtypes, migration instructions
@@ -151,13 +159,18 @@ The graph is illustrative; read the relationship rules in [Data contract](docs/d
 │   ├── case-uco-interop.md
 │   ├── publishing.md
 │   └── roadmap.md
+├── integrations/dotnet/           # Generated typed transport preview
 ├── integrations/elasticsearch/     # Generated per-record-type search mappings
 ├── sql/sqlserver_staging.sql        # Example JSON ingestion table
 ├── tools/field_types.py            # Generate typed catalog and search mappings
 ├── tools/artifact_taxonomy.py     # Check taxonomy & generate artifact catalog
 ├── tools/reference_docs.py        # Generate/check SharePoint and schema docs
 ├── tools/validate.py               # Schema and local reference validation
+├── tools/validate_package.py       # ZIP manifest and SHA-256 validation
+├── tools/generate_dotnet.py        # Generate/check typed C# source
+├── tools/check_extension_registry.py # Check informational registry
 ├── tools/export_csv.py             # Per-record-type CSV export
+├── tests/test_artifactmatrix_v04.py # v0.4 tests
 ├── tests/test_shadowmatrix_v03.py   # v0.3 semantics and compatibility tests
 ├── proposals/shadowmatrix-v0.2.1/ # Original submitted proposals
 ├── tests/test_schema.py            # Offline record tests
@@ -186,7 +199,7 @@ Each field has both a **wire-format JSON Schema type** and an **ECS-like logical
 
 The v0.2+ artifact taxonomy now uses `double`, `ip`, and `geo_point`. The annotations are `x-4n6-type` and `x-4n6-semantic-type` on every defined schema property. They are informational mapping metadata; JSON Schema continues to control payload validation. **ECS-inspired does not mean ECS-compliant.**
 
-See [Field data type reference](docs/field-types.md), the [machine-readable field registry](schema/4n6-field-types.json), and [CSV export](docs/field-types.csv). The field registry contains **590 fully qualified paths** including nested subfields. One Elasticsearch mapping is generated per record type to avoid field name/type conflicts. Run `python tools/field_types.py check` in CI.
+See [Field data type reference](docs/field-types.md), the [machine-readable field registry](schema/4n6-field-types.json), and [CSV export](docs/field-types.csv). The field registry contains **715 fully qualified paths** including nested subfields. One Elasticsearch mapping is generated per record type to avoid field name/type conflicts. Run `python tools/field_types.py check` in CI.
 
 ## Canonical artifact taxonomy — NEW in v0.2.0
 
@@ -205,7 +218,7 @@ provenance. Categories: `file`, `email`, `message`, `browser`, `location`, `call
 | `artifact.location.geo` | `geo_point` | Geographic search coordinate |
 | `artifact.network.sourceIp` | `ip` | IPv4 or IPv6 address |
 
-When `schemaVersion` is `0.2.0` or `0.3.0`, an artifact must include `artifactCategory`,
+When `schemaVersion` is `0.2.0`, `0.3.0`, or `0.4.0`, an artifact must include `artifactCategory`,
 `artifactSubtype`, and a matching category facet. Original parser names stay in
 `artifactType`; `properties` retains opaque vendor-specific values. Both existing v0.1
 and new v0.2 records validate under the current schema.
@@ -246,8 +259,25 @@ not authenticate a signature, source device, hash, or agent identity.
 | **SharePoint** | Operational view / low-volume lists | Map GUIDs as text; not a million-artifact evidence datastore |
 
 `--check-references` additionally requires local UUID references, referenced record types,
-and case boundaries to be correct. **It is designed for self-contained bundles**; a partial
-export may legitimately reference records that reside in another trusted system.
+and case boundaries to be correct. Full bundles require local closure; v0.4 partial bundles may declare typed external references. The validator does not resolve or authenticate remote records.
+
+## Examination and exchange — NEW in v0.4.0
+
+- Editable `displayId` distinct from stable UUIDs, structured findings and typed finding relationships.
+- Case-level exhibits, `examination_activity`, `timeline_event`, `tombstone`, ordered report sections and structured audit changes.
+- Explicit partial export profiles and typed external references; optional `.4n6` ZIP manifest with SHA-256 validation.
+- Generated typed .NET 8+ transport library source preview and an informational extension registry.
+
+Read the [v0.4 specification](docs/artifactmatrix-v0.4.md), [release notes](docs/RELEASE_NOTES_v0.4.0.md), [package profile](docs/package-v0.4.md), [migration field map](docs/artifactmatrix-migration-v0.4.csv), [.NET integration](integrations/dotnet/README.md), and [publishing instructions](docs/publishing-v0.4.md).
+
+```bash
+python tools/validate.py examples/artifactmatrix-v0.4-bundle.json examples/artifactmatrix-v0.4-partial.json --check-references
+python tools/validate_package.py examples/artifactmatrix-v0.4-example.4n6
+python tools/generate_dotnet.py check
+python tools/check_extension_registry.py
+```
+
+The optional package checker verifies declared byte integrity, not signer authenticity. The .NET source preview is subject to the build/round-trip CI gate; full validation remains separate.
 
 ## Compatibility and external standards
 
@@ -261,9 +291,9 @@ See [CASE/UCO interoperability plan](docs/case-uco-interop.md).
 
 ## Versioning
 
-The v0.3.0 JSON Schema accepts `schemaVersion` values `0.1.0`, `0.2.0`, and `0.3.0`.
-Old records validate unchanged; new fields and record types require v0.3.0.
-Both v0.2 and v0.3 artifacts must include taxonomy fields.
+The v0.4.0 JSON Schema accepts `schemaVersion` values `0.1.0`, `0.2.0`, `0.3.0`, and `0.4.0`.
+Old records validate unchanged; v0.4 additions require v0.4.0.
+Artifacts in v0.2 and later must include taxonomy fields. Old validators may reject new versions.
 The `$id` values are intentionally **non-network URNs** (`urn:4n6schema:...`): they name
 schema documents without implying that an unpublished website or GitHub repository
 exists. Consumers should load the packaged schemas locally.

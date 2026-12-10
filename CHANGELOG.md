@@ -2,6 +2,15 @@
 
 All noteworthy changes to the 4n6Schema project are documented here.
 
+## [0.4.0] — 2026-12-10
+
+- Adopt 12 examination, reporting and interoperability proposals in a versioned independent contract.
+- Add `examination_activity`, `timeline_event`, and `tombstone` (22 record types total), editable display IDs, typed finding relationships, structured findings, case-level exhibits, report composition, audit changes and revision identifiers.
+- Add optional SHA-256 ZIP package manifest and integrity checker, explicit partial bundle profiles and typed external references.
+- Preserve original legacy fixtures and validators' v0.1–v0.3 support; v0.4 additions are version-gated. Extend field catalog to 715 paths and generate 22 per-record Elasticsearch maps.
+- Add 45-record synthetic sample, partial exchange, package fixture, .NET source preview/CI build gate, extension registry and migration documentation.
+- See [release notes](docs/RELEASE_NOTES_v0.4.0.md) for verification limits and publishing prerequisites.
+
 ## [0.3.0] — 2026-11-08
 
 - Adopt all 11 reviewed Shadow Matrix proposals in a versioned independent contract.

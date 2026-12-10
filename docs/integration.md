@@ -129,3 +129,7 @@ recommendations for projections, not deployable complete table definitions.
 ## v0.3.0 Shadow Matrix adapter
 
 Use [the v0.3 design guide](shadowmatrix-v0.3.md) and [CSV mapping](shadowmatrix-migration-v0.3.csv). `case.caseAgentId` and `case.officeId` require stable UUID resolution; don't use display-name keys. `evidence.receivedAt` is separate from collection and custody, and nominal device capacity never substitutes for acquired byte count. Migrate `evidence.extensions.shadowmatrix.*` **only** after verifying source semantics and timestamps. Legacy JSONL streams remain accepted. For importers, `organization_unit` and `collection_session` are case-scoped records; source records keep their own local identities.
+
+## v0.4.0 examination and reporting
+
+Use [the v0.4 specification](artifactmatrix-v0.4.md), [migration field map](artifactmatrix-migration-v0.4.csv), [optional package profile](package-v0.4.md), and [generated .NET integration](../integrations/dotnet/README.md). Keep stable UUIDs and editable `displayId` separate. Validate partial-reference declarations and resolve them before relying on remote records. Keep app-specific layout, configuration, and converters outside the standard.

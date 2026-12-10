@@ -1,0 +1,16 @@
+source_concept,target_record,target_field,migration_rule
+Finding number,finding,displayId,Retain editable number; map original ID to stable UUID separately
+Related finding,finding,relationships,Map relationship direction and type to target UUID; do not infer unsupported semantics
+Finding observations,finding,observedFacts,Map only documented factual observations
+Analysis,finding,analysis,Preserve prior analysis; use interpretation only when explicit
+Examiner assessment,finding,confidence,Do not infer confidence from wording
+Finding exhibits,finding,attachmentIds,Resolve local data_object UUIDs
+Case attachment,data_object,scope,Set case only for appropriate case-level byte object roles
+Exhibit bytes,data_object,hashes,Preserve exact bytes and verify whole-object hash independently
+Examination log,examination_activity,actionsTaken,Use only when actual examiner and start timestamp are known
+Timeline date,timeline_event,time,Use documented precision; do not invent timezone or time
+Report section,report,sections,Preserve order and UUID links; layout remains application-specific
+Renumber audit,audit_event,changes,Record previous and new displayId; permanent UUID unchanged
+Deleted record,tombstone,originalRecordType,Retain original UUID and verified deletion timestamp; preserve original evidence per retention policy
+Partial exchange,bundle,externalReferences,Declare omitted referenced UUID type and caseId; do not imply contents verified
+Legacy app-only state,extensions,namespaced key,Preserve unmapped data in documented extension without pretending it is standardized

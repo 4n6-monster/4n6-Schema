@@ -32,8 +32,7 @@ This document is a proposed governance baseline, not a claim of formal consensus
 ## Controlled vocabularies
 
 Define who can add new `eventType`, `category`, `authorityType`, and `artifactType` values.
-Reserve `extensions` for nonstandard organization-specific properties. Propose future
-registries with namespace ownership and explicit deprecation rules.
+Reserve `extensions` for nonstandard organization-specific properties. Use the [extension registry](extension-registry.md) for documented namespace ownership and explicit deprecation rules.
 
 ## Compatibility testing
 

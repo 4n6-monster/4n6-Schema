@@ -42,3 +42,7 @@ stronger case-level isolation profiles, and formal audit semantics are planned f
 - `custody_event.acknowledgment` is an assertion supported by referenced documents. No built-in signature verification, receipt authentication or nonrepudiation is provided.
 - `work_item.stageEnteredAt` and `phaseEnteredEventId` are projections of `workflow_event`. Protect original workflow histories from destructive edits.
 - Evidence-photo document metadata can contain serial numbers and other personal identifiers. Restrict access to both referenced objects and associated descriptions.
+
+## v0.4.0 protections
+
+The package validator does not extract entries and enforces path/inventory/size/hash checks, but does not authenticate detached signatures or authorize disclosure. External-reference declarations may disclose identifiers and case relationships; review them for data minimization. Structured audit change values and tombstone history may include sensitive metadata; apply access and retention policy independently. Never expose credentials or actual evidence in schema examples, registry submissions or CI logs.

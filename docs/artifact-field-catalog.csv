@@ -143,3 +143,4 @@ artifact.network.protocol,keyword,string,string,one,False,True,NVARCHAR(MAX),Sin
 artifact.network.domain,keyword,hostname,string,one,False,True,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact.network.ssid,keyword,string,string,one,False,True,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,
 artifact.network.observedAt,date,utc_datetime,string,one,False,True,DATETIMEOFFSET(7),Date and Time (UTC),
+artifact.displayId,keyword,string,string,one,False,True,NVARCHAR(MAX),Single line of text (<=255 chars); otherwise multiline,"Editable human-readable identifier, scoped to case and record type; never a foreign key."
