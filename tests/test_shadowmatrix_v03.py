@@ -22,7 +22,7 @@ class TestShadowMatrixV03(unittest.TestCase):
         for file in ('shadowmatrix-v0.3-bundle.json','shadowmatrix-v0.3-records.jsonl'):
             self.assertEqual(validate_file(ROOT/'examples'/file,check_references=True),(38,[]))
     def test_new_types_supported(self):
-        self.assertEqual({r['recordType'] for r in self.records},set(x['$ref'].removeprefix('#/$defs/') for x in self.schema['oneOf']))
+        self.assertEqual({r['recordType'] for r in self.records},set(x['$ref'].removeprefix('#/$defs/') for x in self.schema['oneOf'] if '0.3.0' in self.schema['$defs'][x['$ref'].split('/')[-1]]['properties']['schemaVersion']['enum']))
     def test_old_01_and_02_still_validate(self):
         for fn in ('demo-bundle.json','artifact-taxonomy-bundle.json'):
             self.assertFalse(validate_file(ROOT/'examples'/fn,check_references=True)[1])

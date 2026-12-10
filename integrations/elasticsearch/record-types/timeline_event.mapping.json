@@ -1,0 +1,130 @@
+{
+  "_meta": {
+    "generator": "tools/field_types.py",
+    "recordType": "timeline_event",
+    "4n6SchemaDataContract": "0.4.0",
+    "4n6SchemaFieldCatalog": "0.4.0",
+    "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
+  },
+  "dynamic": false,
+  "properties": {
+    "artifactIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "attachmentIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "caseId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "createdAt": {
+      "type": "date"
+    },
+    "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "description": {
+      "type": "text"
+    },
+    "displayId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "evidenceIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "examinationActivityIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "extensions": {
+      "type": "object",
+      "enabled": false
+    },
+    "externalIds": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "system": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "value": {
+          "type": "keyword",
+          "ignore_above": 2048
+        }
+      }
+    },
+    "findingIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "id": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "recordType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "sourceSystem": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "time": {
+      "type": "object",
+      "dynamic": false,
+      "properties": {
+        "precision": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "startUtc": {
+          "type": "date"
+        },
+        "endUtc": {
+          "type": "date"
+        },
+        "localDate": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "localMonth": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "localYear": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "originalValue": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "originalTimezone": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "uncertainty": {
+          "type": "text"
+        }
+      }
+    },
+    "title": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "updatedAt": {
+      "type": "date"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>4n6Schema.Core</AssemblyName>
+    <RootNamespace>FourN6Schema.Core</RootNamespace>
+    <PackageId>4n6Schema.Core</PackageId>
+    <Version>0.4.0-preview.1</Version>
+    <Authors>4n6Schema contributors</Authors>
+    <Description>Typed transport models and serialization helpers for the draft 4n6Schema v0.4.0 contract.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/4n6-monster/4n6-Schema</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../schema/4n6-record.schema.json" LogicalName="4n6-record.schema.json" />
+    <EmbeddedResource Include="../../../schema/4n6-bundle.schema.json" LogicalName="4n6-bundle.schema.json" />
+    <EmbeddedResource Include="../../../schema/4n6-package.schema.json" LogicalName="4n6-package.schema.json" />
+    <None Include="../README.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>

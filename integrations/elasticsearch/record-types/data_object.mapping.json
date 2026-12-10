@@ -2,8 +2,8 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "data_object",
-    "4n6SchemaDataContract": "0.3.0",
-    "4n6SchemaFieldCatalog": "0.3.0",
+    "4n6SchemaDataContract": "0.4.0",
+    "4n6SchemaFieldCatalog": "0.4.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
@@ -27,6 +27,10 @@
       "type": "date"
     },
     "createdById": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "displayId": {
       "type": "keyword",
       "ignore_above": 2048
     },
@@ -113,6 +117,10 @@
       "ignore_above": 2048
     },
     "schemaVersion": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "scope": {
       "type": "keyword",
       "ignore_above": 2048
     },

@@ -41,7 +41,7 @@ class Test4n6Schema(unittest.TestCase):
     def test_all_types_are_demonstrated(self):
         schema = json.loads((ROOT / "schema/4n6-record.schema.json").read_text(encoding="utf-8"))
         # The v0.1 demo intentionally covers only the original 17 types.
-        defined = set(schema["$defs"]) - {"externalId", "tool", "hash", "device", "sourceLocator", "artifactTime", "collection_session", "organization_unit"}
+        defined = {x["$ref"].split("/")[-1] for x in schema["oneOf"] if "0.1.0" in schema["$defs"][x["$ref"].split("/")[-1]]["properties"]["schemaVersion"]["enum"]}
         present = {record["recordType"] for record in self.bundle["records"]}
         self.assertEqual(defined, present)
         self.assertEqual(len(present), 17)

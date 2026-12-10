@@ -2,8 +2,8 @@
   "_meta": {
     "generator": "tools/field_types.py",
     "recordType": "finding",
-    "4n6SchemaDataContract": "0.3.0",
-    "4n6SchemaFieldCatalog": "0.3.0",
+    "4n6SchemaDataContract": "0.4.0",
+    "4n6SchemaFieldCatalog": "0.4.0",
     "note": "Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed."
   },
   "dynamic": false,
@@ -12,6 +12,10 @@
       "type": "text"
     },
     "artifactIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "attachmentIds": {
       "type": "keyword",
       "ignore_above": 2048
     },
@@ -26,6 +30,10 @@
     "conclusion": {
       "type": "text"
     },
+    "confidence": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "createdAt": {
       "type": "date"
     },
@@ -33,7 +41,15 @@
       "type": "keyword",
       "ignore_above": 2048
     },
+    "displayId": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "evidenceIds": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
+    "examinationActivityIds": {
       "type": "keyword",
       "ignore_above": 2048
     },
@@ -55,21 +71,54 @@
         }
       }
     },
+    "findingType": {
+      "type": "keyword",
+      "ignore_above": 2048
+    },
     "id": {
       "type": "keyword",
       "ignore_above": 2048
+    },
+    "interpretation": {
+      "type": "text"
     },
     "limitations": {
       "type": "keyword",
       "ignore_above": 2048
     },
+    "methodology": {
+      "type": "text"
+    },
+    "observedFacts": {
+      "type": "text"
+    },
     "recordType": {
       "type": "keyword",
       "ignore_above": 2048
     },
+    "relationships": {
+      "type": "nested",
+      "dynamic": false,
+      "properties": {
+        "type": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "findingId": {
+          "type": "keyword",
+          "ignore_above": 2048
+        },
+        "description": {
+          "type": "text"
+        }
+      }
+    },
     "schemaVersion": {
       "type": "keyword",
       "ignore_above": 2048
+    },
+    "significance": {
+      "type": "text"
     },
     "sourceSystem": {
       "type": "keyword",
@@ -81,6 +130,10 @@
     },
     "summary": {
       "type": "text"
+    },
+    "tags": {
+      "type": "keyword",
+      "ignore_above": 2048
     },
     "title": {
       "type": "text",

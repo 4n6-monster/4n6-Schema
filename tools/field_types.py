@@ -24,7 +24,7 @@ RECORD_TYPES = (
     'case', 'actor', 'authority', 'evidence', 'custody_event', 'acquisition',
     'data_object', 'hash_verification', 'processing_run', 'work_item',
     'workflow_event', 'artifact', 'finding', 'report', 'citation', 'note', 'audit_event',
-    'collection_session', 'organization_unit',
+    'collection_session', 'organization_unit', 'examination_activity', 'timeline_event', 'tombstone',
 )
 TYPE_REGISTRY = {
     'keyword': {'purpose': 'Unanalyzed exact-match identifier, label, code, hash, or string', 'elasticType': 'keyword'},
@@ -67,6 +67,7 @@ def json_type(node):
     if 'const' in node:
         value = node['const']
         return 'string' if isinstance(value, str) else 'boolean' if isinstance(value, bool) else 'integer' if isinstance(value, int) else 'number'
+    if node.get(INDEX_KEY) is False and node.get(TYPE_KEY) == 'object': return 'any'
     raise ValueError(f'Cannot determine JSON type: {node}')
 
 
@@ -154,8 +155,8 @@ def make_catalog(schema):
     for rt in RECORD_TYPES:
         fields.extend(iter_fields(schema,rt,schema['$defs'][rt]))
     return {
-        'catalogVersion': '0.3.0',
-        'dataContractVersion': '0.3.0',
+        'catalogVersion': '0.4.0',
+        'dataContractVersion': '0.4.0',
         'sourceSchemaId': schema['$id'],
         'description': 'Generated from x-4n6-* annotations on the normative record schema. Mapping hints are not forensic evidence guarantees.',
         'types': TYPE_REGISTRY,
@@ -190,8 +191,8 @@ def make_elastic_mapping(schema,record_type):
         '_meta': {
             'generator':'tools/field_types.py',
             'recordType': record_type,
-            '4n6SchemaDataContract':'0.3.0',
-            '4n6SchemaFieldCatalog':'0.3.0',
+            '4n6SchemaDataContract':'0.4.0',
+            '4n6SchemaFieldCatalog':'0.4.0',
             'note':'Optional Elasticsearch mapping, NOT ECS conformance. Opaque objects are not indexed.'
         },
         'dynamic':False,

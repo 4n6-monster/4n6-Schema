@@ -1,6 +1,6 @@
 # Elasticsearch search-projection mappings
 
-Files in `record-types/` are generated mapping **objects**, one for each of the 17 record types. They are not independent normative evidence formats.
+Files in `record-types/` are generated mapping **objects**, one for each of the 22 record types. They are not independent normative evidence formats.
 
 **Why separate indexes?** A field such as `scope` can have different legitimate meanings and indexing requirements in different record types. Combining all records into an unnamespaced Elasticsearch index would cause mapping conflicts or force loss of appropriate indexing semantics.
 
