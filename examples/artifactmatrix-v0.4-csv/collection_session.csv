@@ -1,0 +1,2 @@
+authorityIds,caseId,collectedAt,collectionNumber,collectorIds,createdAt,evidenceIds,id,location,methods,notes,recordType,schemaVersion,sourceSystem
+"[""edfcc73f-47db-5f3d-915e-ba0349b78038""]",f3fcca06-2c56-565a-9edb-81102b225872,2026-11-01T15:00:00Z,COL-001,"[""5f8887e3-7a96-58a1-9c4c-5b1776f3a796""]",2026-11-08T15:00:00Z,"[""1204717c-02ce-55fb-bfec-065cc524898b""]",636c32f1-c2d4-5b0b-836f-b3ac5ee4c225,Fictional collection site,"[""seized""]",Synthetic demonstration data; contains no actual evidence.,collection_session,0.3.0,shadow-matrix

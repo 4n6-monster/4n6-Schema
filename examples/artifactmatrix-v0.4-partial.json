@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "0.4.0",
+  "exportedAt": "2026-12-10T00:00:00Z",
+  "exportedBy": "synthetic-example",
+  "profile": "findings",
+  "completeness": "partial",
+  "records": [
+    {
+      "schemaVersion": "0.4.0",
+      "recordType": "finding",
+      "id": "2214708b-9a69-591b-af19-6657afdde36a",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "createdAt": "2026-12-10T00:00:00Z",
+      "sourceSystem": "synthetic-example",
+      "title": "Synthetic corroboration",
+      "summary": "Example only",
+      "status": "draft",
+      "displayId": "f0002",
+      "findingType": "observation",
+      "relationships": [
+        {
+          "type": "corroborates",
+          "findingId": "f6ec640a-18fc-53a5-8bc2-d88c028788b8"
+        }
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "id": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "recordType": "case"
+    },
+    {
+      "id": "f6ec640a-18fc-53a5-8bc2-d88c028788b8",
+      "caseId": "f3fcca06-2c56-565a-9edb-81102b225872",
+      "recordType": "finding"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "taxonomyVersion": "0.2.0",
-  "dataContractVersion": "0.3.0",
+  "dataContractVersion": "0.4.0",
   "namespace": "4n6",
   "status": "draft",
-  "sourceSchemaId": "urn:4n6schema:schema:record:0.3.0",
+  "sourceSchemaId": "urn:4n6schema:schema:record:0.4.0",
   "description": "Controlled artifact categories and subtypes; canonical field definitions and types are in schema/4n6-record.schema.json. Not a CASE/UCO or ECS ontology.",
   "categories": [
     {

@@ -1,0 +1,2 @@
+caseId,createdAt,deletedAt,deletedById,displayId,id,originalRecordType,reason,recordType,schemaVersion,sourceSystem
+f3fcca06-2c56-565a-9edb-81102b225872,2026-12-10T00:00:00Z,2026-12-10T00:00:00Z,43dc41d8-0a10-5d81-86d4-17c7815ef688,f0002,3d9f71f5-628f-5dc8-98ea-a85f7dd9c62b,finding,Synthetic deletion,tombstone,0.4.0,synthetic-example

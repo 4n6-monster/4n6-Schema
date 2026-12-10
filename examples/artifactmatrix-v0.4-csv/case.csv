@@ -1,0 +1,2 @@
+caseAgentId,caseId,caseNumber,createdAt,id,laboratoryId,leadExaminerId,officeId,openedAt,organization,recordType,schemaVersion,sourceSystem,status,title
+5f8887e3-7a96-58a1-9c4c-5b1776f3a796,f3fcca06-2c56-565a-9edb-81102b225872,DEMO-2026-001,2026-11-08T15:00:00Z,f3fcca06-2c56-565a-9edb-81102b225872,6d9a55da-f944-5946-a15d-c548bd0b965d,43dc41d8-0a10-5d81-86d4-17c7815ef688,8fda4063-3a11-5fd6-ba67-afa9e950e518,2026-11-01T14:00:00Z,Example Agency,case,0.3.0,shadow-matrix,open,Demonstration mobile-device examination

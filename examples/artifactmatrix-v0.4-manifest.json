@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.4.0",
+  "packageVersion": "1.0",
+  "packageId": "0432e38a-a8e9-542d-8393-13123df45a3a",
+  "createdAt": "2026-12-10T00:00:00Z",
+  "producer": {
+    "name": "4n6Schema example",
+    "version": "0.4.0"
+  },
+  "entries": [
+    {
+      "path": "bundle.json",
+      "role": "records",
+      "sizeBytes": 36276,
+      "sha256": "1cce2d7bd220c05d15d57bb0d55e80cccdabdc5bdb76be9353fb53cbf0624a4a"
+    },
+    {
+      "path": "attachments/synthetic.txt",
+      "role": "attachment",
+      "sizeBytes": 37,
+      "sha256": "19e37d82a6da4e79754fe52088293b163384c2e1ac50c0060d7530416886c3ee",
+      "dataObjectId": "04306e1a-6290-5d24-be39-11f1090b69da",
+      "relatedRecordIds": [
+        "f6ec640a-18fc-53a5-8bc2-d88c028788b8",
+        "12de8717-0e88-5013-bb00-cbd0a07dbb01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+caseId,createdAt,examinationActivityIds,findingIds,id,recordType,schemaVersion,sourceSystem,time,title
+f3fcca06-2c56-565a-9edb-81102b225872,2026-12-10T00:00:00Z,"[""0983d0b9-bc30-5b8f-9ece-3b3b050ed7c4""]","[""f6ec640a-18fc-53a5-8bc2-d88c028788b8""]",d2a1c2c7-bf17-5995-8a22-da07e1afc43d,timeline_event,0.4.0,synthetic-example,"{""precision"":""day"",""localDate"":""2026-11-08"",""originalValue"":""Nov 8, 2026"",""uncertainty"":""Time of day not documented""}",Date-only event

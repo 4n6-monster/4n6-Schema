@@ -1,0 +1,6 @@
+{
+  "registryVersion": "1.0",
+  "dataContractVersion": "0.4.0",
+  "description": "Informational registry; unregistered namespaced extensions remain valid under the record schema.",
+  "namespaces": []
+}

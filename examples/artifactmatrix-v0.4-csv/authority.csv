@@ -1,0 +1,2 @@
+authorityType,caseId,createdAt,id,recordType,referenceNumber,schemaVersion,scope,signedAt,sourceSystem
+warrant,f3fcca06-2c56-565a-9edb-81102b225872,2026-11-08T15:00:00Z,edfcc73f-47db-5f3d-915e-ba0349b78038,authority,DEMO-W-01,0.3.0,"[""Mobile-device contents relevant to example investigation""]",2026-11-01T12:00:00Z,shadow-matrix
